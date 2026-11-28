@@ -1,6 +1,6 @@
 
 body{
-    background: white !important;
+    background: red !important;
     border:30px red !important;
 }
 :root{
@@ -134,17 +134,31 @@ body{
 .workflow div{
     padding:2px 0;
 }
+.task-buttons{
+
+    display:flex;
+
+    gap:15px;
+
+    margin-top:15px;
+
+}
+
+.task-buttons > *{
+
+    flex:1;
+
+}
+
 .task-buttons button{
 
-    flex: 1;
+    font-size:1.3rem;
 
-    font-size: 1.3rem;
+    padding:12px;
 
-    padding: 12px;
+    font-weight:bold;
 
-    font-weight: bold;
-
-    border-radius: 8px;
+    border-radius:8px;
 
 }
 
