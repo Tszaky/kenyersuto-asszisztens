@@ -422,7 +422,7 @@ const activeBread =
 // ======================
 
 function renderWorkflowSettings(){
-
+console.log("renderWorkflowSettings fut");
     const container =
         document.getElementById(
             "workflowSettings"
@@ -433,7 +433,7 @@ function renderWorkflowSettings(){
     }
 
     container.innerHTML = "";
-
+console.log(workflow);
     workflow.forEach(
         (step,index) => {
 
