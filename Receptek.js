@@ -79,4 +79,11 @@ function renderWorkflowSettings(){
 
 }
 
+
+console.log("receptek.js betöltve");
+
+console.log(workflow);
+
+console.log("render indul");
+
 renderWorkflowSettings();
