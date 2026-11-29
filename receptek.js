@@ -79,7 +79,6 @@ function renderWorkflowSettings(){
 
 }
 
-
 console.log("receptek.js betöltve");
 
 console.log(workflow);
