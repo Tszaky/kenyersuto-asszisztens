@@ -1,6 +1,6 @@
 
 body{
-    background: red !important;
+    background: blue !important;
     border:30px red !important;
 }
 :root{
@@ -377,6 +377,9 @@ body{
     margin-top:20px;
 
 }
+.ingredients-panel{
+    padding-left:20px;
+}
 @media (max-width: 768px){
 
     .recipe-layout{
@@ -384,7 +387,5 @@ body{
         grid-template-columns:1fr;
 
     }
-.ingredients-panel{
-    padding-left:20px;
-}
+
 }
