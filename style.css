@@ -1,4 +1,6 @@
-
+/* =========================
+   VÁLTOZÓK
+   ========================= */
 body{
     background: black !important;
     border:30px red !important;
@@ -162,11 +164,6 @@ body{
 
 }
 
-.oven-panel{
-    font-size:1.8rem;
-    padding:15px;
-}
-
 .oven-panel h2{
     font-size:1.8rem;
     margin-bottom:15px;
@@ -175,10 +172,6 @@ body{
 .oven-row{
     margin-left:10px;
     margin-bottom:8px;
-}
-
-.next-task h1{
-    font-size:2.2rem;
 }
 
 .next-bread{
@@ -238,11 +231,6 @@ body{
     padding-left: 15px;
 }
 
-
-.next-task h1{
-    font-size: 2.4rem;
-}
-
 .next-bread{
     font-size: 2rem;
 }
@@ -275,24 +263,7 @@ body{
     background: #5a6268;
 
 }
-.settings-panel{
 
-    background: var(--card);
-
-    border-radius: 28px;
-
-    box-shadow: var(--shadow);
-
-    margin-top: 20px;
-
-    padding: 20px;
-
-}
-.settings-panel h2{
-
-    margin-bottom: 15px;
-
-}
 .settings-panel{
 
     background: var(--card);
