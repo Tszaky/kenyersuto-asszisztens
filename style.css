@@ -1,6 +1,6 @@
 
 body{
-    background: blue !important;
+    background: red !important;
     border:30px red !important;
 }
 :root{
@@ -378,7 +378,13 @@ body{
 
 }
 .ingredients-panel{
-    padding-left:20px;
+
+    padding:20px;
+
+    background:#f8f8f8;
+
+    border-radius:20px;
+
 }
 @media (max-width: 768px){
 
