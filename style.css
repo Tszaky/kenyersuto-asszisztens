@@ -1,6 +1,6 @@
 
 body{
-    background: red !important;
+    background: black !important;
     border:30px red !important;
 }
 :root{
@@ -370,11 +370,18 @@ body{
 
     display:grid;
 
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns:1fr 1fr;
 
     gap:30px;
 
     margin-top:20px;
+
+    align-items:start;
+
+}
+.recipe-card{
+
+    background:#f8f8f8;
 
 }
 .ingredients-panel{
