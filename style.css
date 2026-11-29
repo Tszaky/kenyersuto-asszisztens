@@ -1,6 +1,6 @@
 
 body{
-    background: orange !important;
+    background: red !important;
     border:30px red !important;
 }
 :root{
@@ -384,5 +384,7 @@ body{
         grid-template-columns:1fr;
 
     }
-
+.ingredients-panel{
+    padding-left:20px;
+}
 }
