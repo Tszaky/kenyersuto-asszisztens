@@ -676,15 +676,24 @@ setInterval(() => {
 
     breads.forEach(bread => {
 
-        if(
-            bread.started &&
-            !bread.completed &&
-            bread.remainingSeconds > 0
-        ){
+if(
+    bread.started &&
+    !bread.completed &&
+    bread.remainingSeconds > 0
+){
 
-            bread.remainingSeconds--;
+    bread.remainingSeconds--;
 
-        }
+    if(
+        bread.remainingSeconds === 0 &&
+        bread.currentStep === workflow.length - 1
+    ){
+
+        advanceBread(bread);
+
+    }
+
+}
 
     });
 
