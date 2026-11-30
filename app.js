@@ -672,73 +672,87 @@ function refreshCards(){
 // VISSZASZÁMLÁLÓ
 // ======================
 
+
 setInterval(() => {
+
 
     breads.forEach(bread => {
 
-if(
-    bread.started &&
-    !bread.completed &&
-    bread.remainingSeconds > 0
-){
 
-    bread.remainingSeconds--;
+        if(
+            bread.started &&
+            !bread.completed &&
+            bread.remainingSeconds > 0
+        ){
 
-    if(
-        bread.remainingSeconds === 0 &&
-        bread.currentStep === workflow.length - 1
-    ){
 
-        advanceBread(bread);
+            bread.remainingSeconds--;
 
-    }
 
-}
+        }
+
 
     });
 
+
     saveState();
+
 
     updateNextTask();
 
+
     updateOvenPanel();
+
 
     refreshCards();
 
+
 }, 1000);
+
 
 // ======================
 // KÉSZ GOMB
 // ======================
+
 
 const completeBtn =
     document.getElementById(
         "completeTaskBtn"
     );
 
+
 if(completeBtn){
+
 
     completeBtn.addEventListener(
         "click",
         () => {
 
+
             const nextBread =
                 getNextBread();
+
 
             if(!nextBread){
                 return;
             }
 
+
             advanceBread(nextBread);
+
 
             updateNextTask();
 
+
             updateOvenPanel();
+
 
             refreshCards();
 
+
         }
     );
+
 
 }
 const resetAllBtn =
@@ -746,11 +760,14 @@ const resetAllBtn =
         "resetAllBtn"
     );
 
+
 if(resetAllBtn){
+
 
     resetAllBtn.addEventListener(
         "click",
         () => {
+
 
             if(
                 confirm(
@@ -758,18 +775,24 @@ if(resetAllBtn){
                 )
             ){
 
+
                 resetAllBreads();
 
+
                 updateNextTask();
+
 
                 updateOvenPanel();
                 
                 refreshCards();
 
+
             }
+
 
         }
     );
+
 
 }
 // ======================
