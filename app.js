@@ -740,15 +740,20 @@ if (
     bread.remainingSeconds === 0
 ){
     console.log(
-        "currentStep:",
-        bread.currentStep,
-        "workflow.length:",
-        workflow.length
+        "LEJÁRT:",
+        bread.id,
+        "step:",
+        bread.currentStep
     );
+
     // Utolsó lépés
     if (
         bread.currentStep === workflow.length - 1
     ){
+    console.log(
+        "TOVÁBB:",
+        bread.id
+    );
 
         advanceBread(bread);
 
@@ -760,6 +765,10 @@ if (
                 `📦 Kenyér #${bread.id}\n\n${workflow[bread.currentStep].name} lejárt.\n\nMehet tovább?`
             )
         ){
+			        console.log(
+            "TOVÁBB:",
+            bread.id
+        );
             advanceBread(bread);
         }
 
