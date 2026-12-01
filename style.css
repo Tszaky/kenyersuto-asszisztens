@@ -36,6 +36,34 @@ body{
 /* ==========================
    ALAPBEÁLLÍTÁSOK
    ========================== */
+   
+.task-popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.hidden{
+    display:none;
+}
+
+.task-popup-content{
+    background:var(--card);
+    color:var(--text);
+
+    padding:24px;
+    border-radius:16px;
+    max-width:400px;
+    text-align:center;
+
+    box-shadow:var(--shadow);
+} 
 body{
     background:var(--bg);
     color:var(--text);

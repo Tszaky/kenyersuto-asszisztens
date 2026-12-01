@@ -148,7 +148,6 @@ function loadState(){
             loadedBreads[index].completed;
 
     });
-console.log("BETÖLTVE", breads);
 }
 // ======================
 // ELŐREHALADÁS
@@ -430,6 +429,13 @@ const activeBread =
         ovenStatus.textContent =
             "Foglalt";
     }
+	
+	if(ovenNextTime){
+    ovenNextTime.textContent =
+        workflow[
+            activeBread.currentStep
+        ].name;
+}
 	if(ovenBread){
     ovenBread.textContent =
         "Kenyér #" +
@@ -458,7 +464,7 @@ const activeBread =
 // ======================
 
 function renderWorkflowSettings(){
-console.log("renderWorkflowSettings fut");
+
     const container =
         document.getElementById(
             "workflowSettings"
@@ -469,7 +475,7 @@ console.log("renderWorkflowSettings fut");
     }
 
     container.innerHTML = "";
-console.log(workflow);
+
     workflow.forEach(
         (step,index) => {
 
@@ -729,9 +735,31 @@ if(
     bread.remainingSeconds > 0
 ){
 
-
-
     bread.remainingSeconds--;
+
+    if(
+        bread.remainingSeconds === 0 &&
+        bread.currentStep < workflow.length - 1
+    ){
+    // Utolsó lépés
+    if(
+        bread.currentStep === workflow.length - 1
+    ){
+
+        advanceBread(bread);
+
+    }
+    else{
+
+        if(
+            confirm(
+                `🍞 Kenyér #${bread.id}\n\n${workflow[bread.currentStep].name} lejárt.\n\nMehet tovább?`
+            )
+        ){
+            advanceBread(bread);
+        }
+
+    }
 
 }
 
