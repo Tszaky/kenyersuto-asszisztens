@@ -737,12 +737,12 @@ if(
 
     bread.remainingSeconds--;
 
-    if(
-        bread.remainingSeconds === 0 &&
-        bread.currentStep < workflow.length - 1
-    ){
+if (
+    bread.remainingSeconds === 0
+){
+
     // Utolsó lépés
-    if(
+    if (
         bread.currentStep === workflow.length - 1
     ){
 
@@ -753,19 +753,19 @@ if(
 
         if(
             confirm(
-                `🍞 Kenyér #${bread.id}\n\n${workflow[bread.currentStep].name} lejárt.\n\nMehet tovább?`
+                `📦 Kenyér #${bread.id}\n\n${workflow[bread.currentStep].name} lejárt.\n\nMehet tovább?`
             )
         ){
             advanceBread(bread);
         }
 
-    }
+    }   // <-- EZ AZ ELSE LEZÁRÁSA
 
-}
+}       // <-- bread.remainingSeconds===0
 
+}       // <-- bread.started...
 
-    });
-
+});     // <-- forEach
 
     saveState();
 
