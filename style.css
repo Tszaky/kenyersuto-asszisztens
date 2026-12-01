@@ -122,6 +122,12 @@ body{
    INDEX.HTML
    GOMBSOR
    ========================== */
+ /*ez a Tovább gomb. Ha kell, tedd a lezárást a bezáró zárójel mögé*/  
+   #completeTaskBtn{
+    display:none;
+}
+/*Ide*/
+
 .task-buttons{
 
     display:flex;

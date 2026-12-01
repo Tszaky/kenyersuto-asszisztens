@@ -215,7 +215,7 @@ function advanceBread(bread){
     bread.currentStep++;
 
     if(
-        bread.currentStep >= workflow.length
+        bread.currentStep >= workflow.length - 1
     ){
 
         bread.currentStep =
@@ -232,7 +232,6 @@ function advanceBread(bread){
         workflow[
             bread.currentStep
         ].duration * 60;
-
 }
 function resetBread(bread){
 
@@ -740,7 +739,12 @@ if(
 if (
     bread.remainingSeconds === 0
 ){
-
+    console.log(
+        "currentStep:",
+        bread.currentStep,
+        "workflow.length:",
+        workflow.length
+    );
     // Utolsó lépés
     if (
         bread.currentStep === workflow.length - 1
