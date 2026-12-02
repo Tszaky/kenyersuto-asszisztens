@@ -1,9 +1,9 @@
 
 /* ===== GITHUB SZINKRON TESZT ===== */
 
-body{
+/*body{
     border:30px solid red !important;
-}
+}*/
 /* ==========================
    VÁLTOZÓK
    ========================== */
@@ -420,9 +420,11 @@ body{
    MOBIL / TABLET
    ========================== */
 @media (max-width:768px){
-.recipe-layout{
-    grid-template-columns:1fr;
-}
+
+    .recipe-layout{
+        grid-template-columns:1fr;
+    }
+
     .bread-grid{
         grid-template-columns:1fr;
     }
@@ -434,20 +436,23 @@ body{
     .reset-btn{
         font-size:1rem;
     }
+
     .bread-image{
         height:200px;
     }
-	.task-buttons button,
+
+    .task-buttons button,
     .nav-btn{
-
         font-size:1rem;
-
         padding:4px;
-
     }
+
     .task-buttons{
-
         gap:6px;
+    }
+}
+    .setting-row{
+        gap: 6px;
+    }
 
-    }	
 }
