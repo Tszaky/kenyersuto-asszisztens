@@ -1,14 +1,16 @@
 
+
+let warningSound = null;
+
 // ======================
 // KÉPEK
 // ======================
-
 const slideshowImages = [
     "Hajtogatas_1.png",
     "Hajtogatas_4.png",
     "Hajtogatas_7.png"
 ];
-
+const OVEN_PREHEAT_SECONDS = 30 * 60;
 // ======================
 // MUNKAFOLYAMAT
 // percekben
@@ -57,6 +59,7 @@ const workflow = [
 // KENYEREK
 // ======================
 
+
 const breads = [
     {
         id: 1,
@@ -64,7 +67,11 @@ const breads = [
         currentStep: 5,
         remainingSeconds: 480,
         started: true,
-        completed: false
+        completed: false,
+
+        preheatReminderShown: false,
+        ovenPreheatStarted: false,
+        stepWarningShown: false
     },
 
     {
@@ -73,7 +80,11 @@ const breads = [
         currentStep: 1,
         remainingSeconds: 120,
         started: true,
-        completed: false
+        completed: false,
+
+        preheatReminderShown: false,
+        ovenPreheatStarted: false,
+        stepWarningShown: false
     },
 
     {
@@ -82,9 +93,12 @@ const breads = [
         currentStep: 0,
         remainingSeconds: 0,
         started: false,
-        completed: false
-    }
+        completed: false,
 
+        preheatReminderShown: false,
+        ovenPreheatStarted: false,
+        stepWarningShown: false
+    }
 ];
 
 // ======================
@@ -101,6 +115,95 @@ function formatTime(seconds){
         + String(secs).padStart(2, "0");
 
 }
+let warningBread = null;
+
+function showStepWarning(bread){
+    startWarningSound();
+    warningBread = bread;
+
+document
+    .getElementById("popupText")
+    .innerHTML =
+    `
+    <div class="popup-bread">
+        🍞${bread.name}
+    </div>
+
+    <div class="popup-step">
+        ${workflow[bread.currentStep].name}
+    </div>
+
+    <div class="popup-alert">
+        ⏰ Emeld fel a segged, meló van!
+    </div>
+    `;
+    document
+        .getElementById("taskPopup")
+        .classList.remove("hidden");
+}
+function playBeep() {
+
+    const audioContext =
+        new (
+            window.AudioContext ||
+            window.webkitAudioContext
+        )();
+
+    const oscillator =
+        audioContext.createOscillator();
+
+    const gainNode =
+        audioContext.createGain();
+
+    oscillator.type = "square";
+    oscillator.frequency.value = 1000;
+
+    gainNode.gain.value = 0.2;
+
+    oscillator.connect(gainNode);
+    gainNode.connect(audioContext.destination);
+
+    oscillator.start();
+
+    setTimeout(() => {
+
+        oscillator.stop();
+        audioContext.close();
+
+    }, 250);
+}
+// ======================
+// Hang indítása
+// ======================
+function startWarningSound(){
+
+    if(warningSound){
+        return;
+    }
+
+    warningSound =
+        setInterval(
+            playBeep,
+            2000
+        );
+}
+// ======================
+// Hang leállítása
+// ======================
+function stopWarningSound(){
+
+    if(!warningSound){
+        return;
+    }
+
+    clearInterval(
+        warningSound
+    );
+
+    warningSound = null;
+}
+
+
 // ======================
 // ÁLLAPOT MENTÉSE
 // ======================
@@ -213,6 +316,8 @@ function getNextBread(){
 function advanceBread(bread){
 
     bread.currentStep++;
+
+    bread.stepWarningShown = false;
 
     if(
         bread.currentStep >= workflow.length - 1
@@ -367,17 +472,48 @@ function updateNextTask(){
 // SÜTŐ PANEL
 // ======================
 
+function getTimeUntilBaking(bread){
+
+    const bakingStep = 4;
+
+    if (
+        !bread.started ||
+        bread.completed ||
+        bread.currentStep >= bakingStep
+    ) {
+        return 0;
+    }
+
+    let remaining =
+        bread.remainingSeconds;
+
+    for(
+        let i = bread.currentStep + 1;
+        i < bakingStep;
+        i++
+    ){
+        remaining +=
+            workflow[i].duration * 60;
+    }
+
+    return remaining;
+}
+
+
+
 function updateOvenPanel(){
 	
-const ovenBread =
-    document.getElementById(
-        "ovenBread"
-    );
 
-const ovenRemaining =
-    document.getElementById(
-        "ovenRemaining"
-    );
+    const ovenBread =
+        document.getElementById(
+            "ovenBread"
+        );
+
+    const ovenRemaining =
+        document.getElementById(
+            "ovenRemaining"
+        );
+
     const ovenStatus =
         document.getElementById(
             "ovenStatus"
@@ -387,76 +523,201 @@ const ovenRemaining =
         document.getElementById(
             "ovenNextTime"
         );
-
-const activeBread =
-    breads.find(
-        bread =>
-
-            bread.started &&
-            !bread.completed &&
-
-            (
-                bread.currentStep === 4 ||
-                bread.currentStep === 5
-            )
-
+	const ovenWorkflow =
+		document.getElementById(
+			"ovenWorkflow"
     );
 
-    if(!activeBread){
-		if(ovenBread){
-			ovenBread.textContent = "-";
+    // Sütőt használó kenyér keresése
+    const activeBread =
+        breads.find(
+            bread =>
+
+                bread.started &&
+                !bread.completed &&
+
+                (
+                    bread.currentStep === 4 ||
+                    bread.currentStep === 5
+                )
+        );
+
+
+// Legközelebbi sütés keresése
+const nextBakeBread =
+    breads
+        .filter(
+            bread =>
+                bread.started &&
+                !bread.completed &&
+                getTimeUntilBaking(bread) > 0
+        )
+        .sort(
+            (a,b) =>
+                getTimeUntilBaking(a) -
+                getTimeUntilBaking(b)
+        )[0];
+
+
+// ======================
+// Workflow lista
+// ======================
+
+if(
+    ovenWorkflow &&
+    nextBakeBread
+){
+    ovenWorkflow.innerHTML = "";
+
+    workflow.forEach((step,index) => {
+
+        let icon = "⚪";
+
+        if(
+            index <
+            nextBakeBread.currentStep
+        ){
+            icon = "✅";
+        }
+        else if(
+            index ===
+            nextBakeBread.currentStep
+        ){
+            icon = "⏳";
+        }
+
+ovenWorkflow.innerHTML +=
+    `<div class="workflow-item">
+        ${icon} ${step.name}
+    </div>`;
+    });
+}
+else if(ovenWorkflow){
+
+    ovenWorkflow.innerHTML =
+        "Nincs aktív kenyér";
 }
 
-		if(ovenRemaining){
-			ovenRemaining.textContent = "-";
-}
+
+// ----------------------
+// Sütés folyamatban
+// ----------------------
+
+    if(activeBread){
+
         if(ovenStatus){
             ovenStatus.textContent =
-                "Szabad";
+                "Foglalt";
+        }
+
+        if(ovenBread){
+            ovenBread.textContent =
+                "Kenyér #" +
+                activeBread.id;
         }
 
         if(ovenNextTime){
             ovenNextTime.textContent =
-                "-";
+                workflow[
+                    activeBread.currentStep
+                ].name;
+        }
+
+        if(ovenRemaining){
+
+            const minutes =
+                Math.floor(
+                    activeBread.remainingSeconds / 60
+                );
+
+            const seconds =
+                activeBread.remainingSeconds % 60;
+
+            ovenRemaining.textContent =
+                `${minutes}:${seconds
+                    .toString()
+                    .padStart(2,"0")}`;
         }
 
         return;
-
     }
+
+
+    // ----------------------
+    // Nincs aktív sütés,
+    // de jön a következő
+    // ----------------------
+if(nextBakeBread){
+
+    const bakeInSeconds =
+        getTimeUntilBaking(
+            nextBakeBread
+        );
+		
+	const preheatInSeconds =
+		bakeInSeconds -
+		OVEN_PREHEAT_SECONDS;
+		
+
+   if(preheatInSeconds <= 30){
+
+        ovenStatus.textContent =
+            "Melegítés";
+
+        ovenNextTime.textContent =
+            "Előmelegítés";
+
+        ovenRemaining.textContent =
+            "MOST";
+
+    }else{
+
+        ovenStatus.textContent =
+            "Szabad";
+
+        ovenNextTime.textContent =
+            "Várakozás";
+
+        if(preheatInSeconds < 60){
+
+            ovenRemaining.textContent =
+                preheatInSeconds +
+                " mp múlva";
+
+        }else{
+
+            ovenRemaining.textContent =
+                Math.ceil(
+                    preheatInSeconds / 60
+                ) +
+                " perc múlva";
+        }
+    }
+
+    return;
+}
+
+
+    // ----------------------
+    // Nincs aktív kenyér
+    // ----------------------
 
     if(ovenStatus){
         ovenStatus.textContent =
-            "Foglalt";
+            "Szabad";
     }
-	
-	if(ovenNextTime){
-    ovenNextTime.textContent =
-        workflow[
-            activeBread.currentStep
-        ].name;
-}
-	if(ovenBread){
-    ovenBread.textContent =
-        "Kenyér #" +
-        activeBread.id;
-}
 
-	if(ovenRemaining){
+    if(ovenBread){
+        ovenBread.textContent = "-";
+    }
 
-		const minutes =
-			Math.floor(
-				activeBread.remainingSeconds / 60
-			);
+    if(ovenRemaining){
+        ovenRemaining.textContent = "-";
+    }
 
-		const seconds =
-			activeBread.remainingSeconds % 60;
-
-    ovenRemaining.textContent =
-        `${minutes}:${seconds
-            .toString()
-            .padStart(2,"0")}`;
-
-}
+    if(ovenNextTime){
+        ovenNextTime.textContent = "-";
+    }
 }
 // ======================
 // WORKFLOW BEÁLLÍTÁSOK
@@ -513,6 +774,7 @@ function renderWorkflowSettings(){
     );
 
 }
+
 // ======================
 // KÁRTYÁK FRISSÍTÉSE
 // ======================
@@ -735,7 +997,16 @@ if(
 ){
 
     bread.remainingSeconds--;
+if(
+    bread.remainingSeconds <= 30 &&
+    !bread.stepWarningShown
+){
 
+    bread.stepWarningShown = true;
+
+    showStepWarning(bread);
+
+}
 if (
     bread.remainingSeconds === 0
 ){
@@ -760,17 +1031,11 @@ if (
     }
     else{
 
-        if(
-            confirm(
-                `📦 Kenyér #${bread.id}\n\n${workflow[bread.currentStep].name} lejárt.\n\nMehet tovább?`
-            )
-        ){
-			        console.log(
-            "TOVÁBB:",
-            bread.id
-        );
-            advanceBread(bread);
-        }
+if(
+    bread.currentStep === workflow.length - 1
+){
+    advanceBread(bread);
+}
 
     }   // <-- EZ AZ ELSE LEZÁRÁSA
 
@@ -942,6 +1207,43 @@ renderWorkflowSettings();
 updateNextTask();
 updateOvenPanel();
 refreshCards();
+
+const popupContinue =
+    document.getElementById(
+        "popupContinue"
+    );
+
+if(popupContinue){
+
+    popupContinue.addEventListener(
+        "click",
+        () => {
+		    stopWarningSound();
+			
+            document
+                .getElementById(
+                    "taskPopup"
+                )
+                .classList.add(
+                    "hidden"
+                );
+
+            if(warningBread){
+
+                advanceBread(
+                    warningBread
+                );
+
+                warningBread = null;
+
+                saveState();
+                updateNextTask();
+                updateOvenPanel();
+                refreshCards();
+            }
+        }
+    );
+}
 // ======================
 // START GOMBOK
 // ======================
@@ -1020,7 +1322,7 @@ const saveWorkflowBtn =
     document.getElementById(
         "saveWorkflowBtn"
     );
-console.log("SAVE BLOKK ELORELT");
+
 if(saveWorkflowBtn){
 console.log("SAVE GOMB REGISZTRALVA");
 saveWorkflowBtn.addEventListener(
