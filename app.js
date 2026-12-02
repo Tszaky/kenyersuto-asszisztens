@@ -1020,43 +1020,40 @@ const saveWorkflowBtn =
     document.getElementById(
         "saveWorkflowBtn"
     );
-
+console.log("SAVE BLOKK ELORELT");
 if(saveWorkflowBtn){
+console.log("SAVE GOMB REGISZTRALVA");
+saveWorkflowBtn.addEventListener(
+    "click",
+    () => {
 
-    saveWorkflowBtn.addEventListener(
-        "click",
-        () => {
+        console.log("CLICK");
 
-            document
-                .querySelectorAll(
-                    "#workflowSettings input"
-                )
-                .forEach(input => {
+        document
+            .querySelectorAll(
+                "#workflowSettings input"
+            )
+            .forEach(input => {
 
-                    const index =
-                        Number(
-                            input.dataset.index
-                        );
+                const index =
+                    Number(input.dataset.index);
 
-                    workflow[index].duration =
-                        Number(
-                            input.value
-                        );
+                workflow[index].duration =
+                    Number(input.value);
 
-                });
+            });
 
-            localStorage.setItem(
-                "workflowSettings",
-                JSON.stringify(workflow)
-            );
+        console.log(
+            "MENTETT:",
+            workflow[0]
+        );
 
-            alert(
-                "Workflow mentve."
-            );
-
-        }
-    );
-
+        localStorage.setItem(
+            "workflowSettings",
+            JSON.stringify(workflow)
+        );
+    }
+);
 }
 function loadWorkflowSettings(){
 
