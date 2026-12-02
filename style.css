@@ -1,15 +1,15 @@
 
 /* ===== GITHUB SZINKRON TESZT ===== */
 
-body{
+/*body{
     border:30px solid red !important;
-}
+}*/
 /* ==========================
    VÁLTOZÓK
    ========================== */
    
 :root{
-    --bg:red;
+    --bg:black;
     --card:#ffffff;
     --border:#e5e7eb;
 
@@ -82,7 +82,7 @@ body{
 
 .card{
     background:var(--card);
-    border-radius:28px;
+    border-radius:20px;
     box-shadow:var(--shadow);
 }
 
@@ -255,6 +255,7 @@ body{
 .oven-panel{
     font-size: 1.25rem;
 	min-height:220px;
+	width:100%;
 }    
 .oven-panel h2{
     font-size:1.8rem;
@@ -264,6 +265,43 @@ body{
 .oven-row{
     margin-left:10px;
     margin-bottom:8px;
+}
+.workflow-separator{
+    margin: 16px 0;
+    border: none;
+}
+.workflow-title{
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+#ovenWorkflow .done{
+    color: #4caf50;
+}
+
+#ovenWorkflow .current{
+    color: #ff9800;
+    font-weight: bold;
+}
+#ovenWorkflow{
+    margin-top: 25px;
+    padding: 10px;
+    background: #f8f8f8;
+    border-radius: 20px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.workflow-panel{
+    width:100%;
+}
+.workflow-item{
+    padding: 4px 0;
+}
+.right-column{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    width:100%;
 }
 /* ==========================
    RECEPT OLDAL
@@ -344,9 +382,48 @@ body{
 
 }
 /* ==========================
+   Popup
+   ========================== */
+
+.popup-bread{
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.popup-step{
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+.popup-alert{
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 14px;
+}
+
+#popupContinue{
+    margin-top: 15px;
+    padding: 10px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+}
+.task-popup-content{
+    text-align: center;
+    padding: 20px;
+    line-height: 1.6;
+    max-width: 320px;
+}
+/* ==========================
    MOBIL / TABLET
    ========================== */
 @media (max-width:768px){
+
+    .recipe-layout{
+        grid-template-columns:1fr;
+    }
 
     .bread-grid{
         grid-template-columns:1fr;
@@ -359,21 +436,23 @@ body{
     .reset-btn{
         font-size:1rem;
     }
+
     .bread-image{
         height:200px;
     }
-	.task-buttons button,
+
+    .task-buttons button,
     .nav-btn{
-
         font-size:1rem;
-
         padding:4px;
-
     }
+
     .task-buttons{
-
         gap:6px;
-
-    }	
+    }
 }
+    .setting-row{
+        gap: 6px;
+    }
 
+}
