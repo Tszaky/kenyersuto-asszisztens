@@ -420,7 +420,9 @@ body{
    MOBIL / TABLET
    ========================== */
 @media (max-width:768px){
-
+.recipe-layout{
+    grid-template-columns:1fr;
+}
     .bread-grid{
         grid-template-columns:1fr;
     }
