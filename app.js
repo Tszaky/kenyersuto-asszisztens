@@ -68,10 +68,11 @@ const breads = [
         remainingSeconds: 480,
         started: true,
         completed: false,
-
+		
         preheatReminderShown: false,
         ovenPreheatStarted: false,
-        stepWarningShown: false
+        stepWarningShown: false,
+		ovenAlertShown: false
     },
 
     {
@@ -81,10 +82,11 @@ const breads = [
         remainingSeconds: 120,
         started: true,
         completed: false,
-
+		
         preheatReminderShown: false,
         ovenPreheatStarted: false,
-        stepWarningShown: false
+        stepWarningShown: false,
+		ovenAlertShown: false
     },
 
     {
@@ -97,8 +99,9 @@ const breads = [
 
         preheatReminderShown: false,
         ovenPreheatStarted: false,
-        stepWarningShown: false
-    }
+        stepWarningShown: false,
+		ovenAlertShown: false	
+		}
 ];
 
 // ======================
@@ -141,6 +144,34 @@ document
         .getElementById("taskPopup")
         .classList.remove("hidden");
 }
+function showOvenPopup(bread){
+
+    startWarningSound();
+
+    warningBread = null;
+
+    document
+        .getElementById("popupText")
+        .innerHTML =
+        `
+        <div class="popup-bread">
+            🔥 Sütő
+        </div>
+
+        <div class="popup-step">
+            ${bread.name}
+        </div>
+
+        <div class="popup-alert">
+            🔥 Kapcsold be a sütőt!
+        </div>
+        `;
+
+    document
+        .getElementById("taskPopup")
+        .classList.remove("hidden");
+}
+
 function playBeep() {
 
     const audioContext =
@@ -345,6 +376,8 @@ function resetBread(bread){
     bread.remainingSeconds = 0;
 
     bread.started = false;
+	
+	bread.ovenAlertShown = false;
 
     bread.completed = false;
 
@@ -653,13 +686,23 @@ if(nextBakeBread){
         getTimeUntilBaking(
             nextBakeBread
         );
-		
-	const preheatInSeconds =
-		bakeInSeconds -
-		OVEN_PREHEAT_SECONDS;
-		
 
-   if(preheatInSeconds <= 30){
+    const preheatInSeconds =
+        bakeInSeconds -
+        OVEN_PREHEAT_SECONDS;
+
+    if(preheatInSeconds <= 0){
+
+        if(
+            !nextBakeBread.ovenAlertShown
+        ){
+
+            nextBakeBread.ovenAlertShown = true;
+
+            showOvenPopup(
+                nextBakeBread
+            );
+        }
 
         ovenStatus.textContent =
             "Melegítés";

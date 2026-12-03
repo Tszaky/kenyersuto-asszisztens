@@ -1,37 +1,34 @@
-const workflow = [
 
+const workflow = [
     {
         name: "Pihentetés 1",
         duration: 30
     },
-
     {
         name: "Hajtogatás 1 + Pihentetés 2",
         duration: 32
     },
-
     {
         name: "Hajtogatás 2 + Pihentetés 3",
         duration: 32
     },
-
     {
-        name: "Formázás + kelesztés",
+        name: "Hajtogatás 3 + Formázás + Szakajtós kelesztés",
         duration: 34
     },
-
     {
         name: "Sütés fedett fazékban",
         duration: 45
     },
-
     {
-        name: "Sütés rácson",
+        name: "Kivétel fazékból + Sütés rácson",
         duration: 10
+    },
+    {
+        name: "Kész",
+        duration: 0
     }
-
 ];
-
 function renderWorkflowSettings(){
 
     const container =
@@ -79,10 +76,5 @@ function renderWorkflowSettings(){
 
 }
 
-console.log("receptek.js betöltve");
-
-console.log(workflow);
-
-console.log("render indul");
 
 renderWorkflowSettings();
