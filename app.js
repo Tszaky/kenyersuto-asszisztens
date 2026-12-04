@@ -1359,7 +1359,7 @@ document
             }
         );
 
-    });   // <<< EZ HIÁNYZIK
+    }); 
 
 const saveWorkflowBtn =
     document.getElementById(

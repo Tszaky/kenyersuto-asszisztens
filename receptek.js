@@ -29,6 +29,30 @@ const workflow = [
         duration: 0
     }
 ];
+
+function loadWorkflowSettings(){
+
+    const saved =
+        localStorage.getItem(
+            "workflowSettings"
+        );
+
+    if(!saved){
+        return;
+    }
+
+    const loaded =
+        JSON.parse(saved);
+
+    loaded.forEach(
+        (step,index) => {
+
+            workflow[index].duration =
+                step.duration;
+
+        }
+    );
+}
 function renderWorkflowSettings(){
 
     const container =
@@ -76,5 +100,45 @@ function renderWorkflowSettings(){
 
 }
 
-
+loadWorkflowSettings();
 renderWorkflowSettings();
+
+const saveWorkflowBtn =
+    document.getElementById(
+        "saveWorkflowBtn"
+    );
+
+if(saveWorkflowBtn){
+console.log("SAVE GOMB REGISZTRALVA");
+saveWorkflowBtn.addEventListener(
+    "click",
+    () => {
+
+        console.log("CLICK");
+
+        document
+            .querySelectorAll(
+                "#workflowSettings input"
+            )
+            .forEach(input => {
+
+                const index =
+                    Number(input.dataset.index);
+
+                workflow[index].duration =
+                    Number(input.value);
+
+            });
+
+        console.log(
+            "MENTETT:",
+            workflow[0]
+        );
+
+        localStorage.setItem(
+            "workflowSettings",
+            JSON.stringify(workflow)
+        );
+    }
+);
+}
