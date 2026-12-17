@@ -6,34 +6,99 @@ let warningSound = null;
 // ======================
 
 let screenWakeLock = null;
+let screenWakeLock = null;
+let wakeLockWanted = false;
 
-async function enableScreenWakeLock(){
+function updateWakeLockStatus(text) {
+    const status = document.getElementById("wakeLockStatus");
 
-    if(!("wakeLock" in navigator)){
-        console.warn(
-            "A böngésző nem támogatja a képernyő ébren tartását."
-        );
+    if (status) {
+        status.textContent = text;
+    }
+}
+
+async function enableScreenWakeLock() {
+    wakeLockWanted = true;
+
+    if (!("wakeLock" in navigator)) {
+        updateWakeLockStatus("Nem támogatott");
+        return;
+    }
+
+    if (document.visibilityState !== "visible") {
+        updateWakeLockStatus("Az oldal nem aktív");
+        return;
+    }
+
+    if (screenWakeLock && !screenWakeLock.released) {
+        updateWakeLockStatus("✅ Aktív");
         return;
     }
 
     try {
+        const lock = await navigator.wakeLock.request("screen");
 
-        screenWakeLock =
-            await navigator.wakeLock.request("screen");
+        if (!wakeLockWanted) {
+            await lock.release();
+            return;
+        }
 
-        console.log(
-            "✅ Képernyő ébren tartása aktív"
-        );
+        screenWakeLock = lock;
+        updateWakeLockStatus("✅ Aktív");
 
-    } catch(error){
+        lock.addEventListener("release", () => {
+            if (screenWakeLock === lock) {
+                screenWakeLock = null;
+            }
 
-        console.warn(
-            "Nem sikerült ébren tartani a képernyőt:",
-            error
-        );
+            if (wakeLockWanted) {
+                updateWakeLockStatus("⚠️ Ébren tartás megszakadt");
+            } else {
+                updateWakeLockStatus("Kikapcsolva");
+            }
+        });
 
+    } catch (error) {
+        updateWakeLockStatus("⚠️ Nem sikerült");
+        console.warn("Wake Lock hiba:", error);
     }
 }
+
+async function disableScreenWakeLock() {
+    wakeLockWanted = false;
+
+    const lock = screenWakeLock;
+    screenWakeLock = null;
+
+    if (lock && !lock.released) {
+        await lock.release();
+    }
+
+    updateWakeLockStatus("Kikapcsolva");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+    const toggle = document.getElementById("wakeLockToggle");
+
+    if (!toggle) return;
+
+    toggle.addEventListener("change", () => {
+        if (toggle.checked) {
+            enableScreenWakeLock();
+        } else {
+            disableScreenWakeLock();
+        }
+    });
+});
+
+document.addEventListener("visibilitychange", () => {
+    if (
+        document.visibilityState === "visible" &&
+        wakeLockWanted
+    ) {
+        enableScreenWakeLock();
+    }
+});
 // ======================
 // KÉPEK
 // ======================
