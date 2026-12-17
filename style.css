@@ -423,11 +423,12 @@ body {
 
 .recipe-image {
     width: 100%;
-    height: auto;
+    height: 400px;
+    object-fit: cover;
+    object-position: center;
     border-radius: 16px;
     display: block;
 }
-
 .recipe-image-overlay {
     position: absolute;
     left: 0;
