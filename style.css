@@ -722,7 +722,10 @@ body {
     .recipe-layout{
         grid-template-columns:1fr;
     }
-
+.recipe-header h1 {
+    font-size: clamp(28px, 8vw, 48px);
+    overflow-wrap: anywhere;
+}
     .bread-grid{
         grid-template-columns:1fr;
     }
@@ -753,8 +756,8 @@ body {
     }
 }
 
-@media (max-width:768px){
-    .recipe-layout{
-        grid-template-columns:minmax(0, 1fr);
+@media (max-width: 1024px) {
+    .recipe-layout {
+        grid-template-columns: minmax(0, 1fr);
     }
 }
