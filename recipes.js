@@ -11,44 +11,34 @@ const defaultRecipes = [
 
         workflow: [
             {
-                name: "Pihentetés 1",
-				type: "timer",
-                duration: 30
+                name: "Alapanyagok előkészítése",
+				type: "manual",
+  
             },
             {
-                name: "Hajtogatás 1 + Pihentetés 2",
+                name: "1. Hajtogatás + Pihentetés",
 				type: "timer",
                 duration: 35
             },
             {
-                name: "Sütés fedett fazékban",
-				type: "timer",
-                duration: 45
-            }
-        ]
-    },
-
-    {
-        id: 2,
-        name: "Kovászos fehérkenyér",
-        image: "foto/index/index2.png",
-        pdf: "receptek/Dagasztas_nelkuli_rozsos_hutos_verzio.pdf",
-
-        workflow: [
-            {
-                name: "Pihentetés 1",
-				type: "timer",
-                duration: 30
-            },
-            {
-                name: "Hajtogatás 1 + Pihentetés 2",
+                name: "2. Hajtogatás + Pihentetés",
 				type: "timer",
                 duration: 35
             },
-            {
+			{
+                name: "3. Hajtogatás + Pihentetés szakajtóban",
+				type: "timer",
+                duration: 35
+            },
+			{
                 name: "Sütés fedett fazékban",
 				type: "timer",
                 duration: 45
+            },
+			{
+                name: "Sütés rácson",
+				type: "timer",
+                duration: 10
             }
         ]
     }
@@ -75,6 +65,12 @@ const recipesContainer =
         "recipesContainer"
     );
 
+// ======================
+// RECEPT SZERKESZTÉSI ÁLLAPOT
+// ======================
+
+// null = jelenleg egyik receptet sem szerkesztjük
+let editingRecipeId = null;
 
 // ======================
 // MENTÉS
@@ -114,7 +110,8 @@ if(openedCard){
     recipesContainer.innerHTML = "";
 
     recipes.forEach(recipe => {
-
+	const isEditing =
+		editingRecipeId === recipe.id;
         recipesContainer.innerHTML += `
 
 <details
@@ -133,23 +130,30 @@ if(openedCard){
     <div class="recipe-layout">
 
         <div class="recipe-image-panel">
-        <div class="recipe-info">
+<div class="recipe-info">
 
-            <label>Recept neve:</label>
+    <label>Recept neve:</label>
 
-            <input
-                type="text"
-                value="${recipe.name}"
-                onchange="
-                    updateRecipeName(
-                        ${recipe.id},
-                        this.value
-                    )
-                "
-            >
+    ${isEditing ? `
+        <input
+            type="text"
+            value="${recipe.name}"
+            onchange="
+                updateRecipeName(
+                    ${recipe.id},
+                    this.value
+                )
+            "
+        >
+    ` : `
+        <span class="recipe-name-view">
+            ${recipe.name}
+        </span>
+    `}
 
-        </div>
-            <a
+</div>
+ <div class="recipe-image-wrapper">
+			<a
                 href="${recipe.pdf}"
                 target="_blank"
                 title="Recept megnyitása"
@@ -166,6 +170,36 @@ if(openedCard){
                 </div>
 
             </a>
+</div>		
+${isEditing ? `
+    <div class="recipe-file-selectors">
+
+        <label>
+            🖼️ Kép kiválasztása
+            <input
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onchange="previewRecipeImage(
+                    ${recipe.id},
+                    this.files[0]
+                )"
+            >
+        </label>
+
+        <label>
+            📄 PDF kiválasztása
+            <input
+                type="file"
+                accept=".pdf,application/pdf"
+                onchange="selectRecipePdf(
+                    ${recipe.id},
+                    this.files[0]
+                )"
+            >
+        </label>
+
+    </div>
+` : ""}
 
         </div>
 <div class="recipe-side-panel">
@@ -180,164 +214,227 @@ if(openedCard){
             <ul>
 
                 ${recipe.workflow
-                    .map((step, index) => `
+.map((step, index) => {
 
-<li>
+    const icon =
+        step.type === "manual" ? "🔧" :
+        step.type === "baking" ? "🔥" : "⏳";
 
-    <input
-        type="text"
-        value="${step.name}"
-        onchange="
-            updateStepName(
-                ${recipe.id},
-                ${index},
-                this.value
-            )
-        "
-        style="
-            width:190px;
-            margin-right:5px;
-        "
-    >
+    if(!isEditing){
 
-${(
-    step.type === "timer" ||
-    step.type === "baking"
-) ? `
-<input
-    type="number"
-    min="0"
-    value="${step.duration ?? 0}"
-    onchange="
-        updateStepDuration(
-            ${recipe.id},
-            ${index},
-            this.value
-        )
-    "
->
-` : ""}
+        return `
+            <li class="workflow-view-row">
 
-<select
-    ${index === 0 ? "disabled" : ""}
-    onchange="
-        updateStepType(
-            ${recipe.id},
-            ${index},
-            this.value
-        )
-    "
->
-<option
-    value="timer"
-    ${step.type === "timer" ? "selected" : ""}
->
-    ⏳
-</option>
+                <span class="workflow-view-name">
+                    ${step.name}
+                </span>
 
-<option
-    value="manual"
-    ${step.type === "manual" ? "selected" : ""}
->
-    🔧
-</option>
+                <span class="workflow-view-duration">
+                    ${step.type === "manual"
+                        ? ""
+                        : step.duration ?? 0}
+                </span>
 
-<option
-    value="baking"
-    ${step.type === "baking" ? "selected" : ""}
->
-    🔥
-</option>
+                <span class="workflow-view-icon">
+                    ${icon}
+                </span>
 
-</select>
-    <button
-        class="insert-step-btn"
-        onclick="
-            insertStep(
-                ${recipe.id},
-                ${index}
-            )
-        "
-    >
-        ➕
-    </button>
+            </li>
+        `;
+    }
 
-${index > 0 ? `
-<button
-    class="delete-step-btn"
-    onclick="
-        deleteStep(
-            ${recipe.id},
-            ${index}
-        )
-    "
->
-    🗑
-</button>
-` : ""}
-</li>
+    return `
+        <li>
 
-                    `)
-                    .join("")}
+            <input
+                type="text"
+                value="${step.name}"
+                onchange="
+                    updateStepName(
+                        ${recipe.id},
+                        ${index},
+                        this.value
+                    )
+                "
+                style="
+                    width:350px;
+                    margin-right:5px;
+                "
+            >
+
+            ${(
+                step.type === "timer" ||
+                step.type === "baking"
+            ) ? `
+                <input
+                    type="number"
+                    min="0"
+                    value="${step.duration ?? 0}"
+                    onchange="
+                        updateStepDuration(
+                            ${recipe.id},
+                            ${index},
+                            this.value
+                        )
+                    "
+                    style="
+                        width:50px;
+                        margin-right:5px;
+                    "
+                >
+            ` : ""}
+
+            <select
+                ${index === 0 ? "disabled" : ""}
+                onchange="
+                    updateStepType(
+                        ${recipe.id},
+                        ${index},
+                        this.value
+                    )
+                "
+            >
+
+                <option
+                    value="timer"
+                    ${step.type === "timer" ? "selected" : ""}
+                >
+                    ⏳
+                </option>
+
+                <option
+                    value="manual"
+                    ${step.type === "manual" ? "selected" : ""}
+                >
+                    🔧
+                </option>
+
+                <option
+                    value="baking"
+                    ${step.type === "baking" ? "selected" : ""}
+                >
+                    🔥
+                </option>
+
+            </select>
+
+            <button
+                class="insert-step-btn"
+                onclick="
+                    insertStep(
+                        ${recipe.id},
+                        ${index}
+                    )
+                "
+            >
+                ➕
+            </button>
+
+            ${index > 0 ? `
+                <button
+                    class="delete-step-btn"
+                    onclick="
+                        deleteStep(
+                            ${recipe.id},
+                            ${index}
+                        )
+                    "
+                >
+                    🗑
+                </button>
+            ` : ""}
+
+        </li>
+    `;
+
+})
+.join("")}
 
             </ul>
-			<button
+			
+<button
     type="button"
-    class="save-recipe-btn"
-    onclick="saveCurrentRecipe(${recipe.id})"
+    class="edit-recipe-btn"
+    onclick="toggleRecipeEdit(${recipe.id})"
 >
-    💾 Recept mentése
+    ${isEditing
+        ? "💾 Mentés és bezárás"
+        : "✏️ Recept szerkesztése"}
 </button>
-</div>			
+</div>	
+
+
+
+
+		
 <div class="oven-settings">
 <br>
     <h3>🔥 Sütő beállítások</h3>
 	<br>
-    <div class="oven-settings-fields">
-	
-    <label>Előmelegítés (perc):</label>
+<div class="oven-settings-fields">
 
-<input
-    type="number"
-	style="width:60px;"
-    value="${recipe.oven?.preheatMinutes || 40}"
-    onchange="
-        updateOvenPreheat(
-            ${recipe.id},
-            this.value
-        )
-    "
->
+    <div class="oven-setting-row">
 
-<br>
+        <span>Előmelegítés (perc):</span>
 
-<label>Hőmérséklet (°C):</label>
-<input
-    type="number"
-	style="width:60px;"
-    value="${recipe.oven?.temperature || 250}"
-    onchange="
-        updateOvenTemperature(
-            ${recipe.id},
-            this.value
-        )
-    "
->
+        ${isEditing ? `
+            <input
+                type="number"
+                min="0"
+                value="${recipe.oven?.preheatMinutes ?? 40}"
+                onchange="
+                    updateOvenPreheat(
+                        ${recipe.id},
+                        this.value
+                    )
+                "
+            >
+        ` : `
+            <span>
+                ${recipe.oven?.preheatMinutes ?? 40}
+            </span>
+        `}
 
+    </div>
+
+    <div class="oven-setting-row">
+
+        <span>Hőmérséklet (°C):</span>
+
+        ${isEditing ? `
+            <input
+                type="number"
+                min="0"
+                value="${recipe.oven?.temperature ?? 250}"
+                onchange="
+                    updateOvenTemperature(
+                        ${recipe.id},
+                        this.value
+                    )
+                "
+            >
+        ` : `
+            <span>
+                ${recipe.oven?.temperature ?? 250}
+            </span>
+        `}
+
+    </div>
 
 </div>
  
 </div>
 <div class="recipe-actions">
 
-    <button
-        class="select-recipe-btn"
-        onclick="
-            selectRecipe(${recipe.id})
-        "
-    >
-        ▶ Recept kiválasztása
-    </button>
+<button
+    class="select-recipe-btn"
+    onclick="selectRecipe(${recipe.id})"
+    style="${isEditing ? 'visibility:hidden;' : ''}"
+>
+    🔥 Süssük meg!
+</button>
+
+
 
     <button
         class="delete-recipe-btn"
@@ -714,6 +811,50 @@ function selectRecipe(recipeId){
         JSON.stringify(recipe)
     );
 
-    location.href = "index.html";
+    location.href = "sutes.html";
 
+}
+function toggleRecipeEdit(recipeId){
+
+    const wasEditing =
+        editingRecipeId === recipeId;
+
+    if(wasEditing){
+        saveRecipes();
+        editingRecipeId = null;
+    }
+    else{
+        editingRecipeId = recipeId;
+    }
+
+    renderRecipes();
+}
+function previewRecipeImage(recipeId, file){
+
+    if(!file){
+        return;
+    }
+
+    if(!["image/png", "image/jpeg", "image/webp"].includes(file.type)){
+        alert("PNG, JPG vagy WebP képet válassz!");
+        return;
+    }
+
+    const card = document.querySelector(
+        `.recipe-card[data-id="${recipeId}"]`
+    );
+
+    const image = card?.querySelector(".recipe-image");
+
+    if(!image){
+        return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(){
+        image.src = reader.result;
+    };
+
+    reader.readAsDataURL(file);
 }
