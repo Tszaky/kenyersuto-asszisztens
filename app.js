@@ -1,7 +1,39 @@
 
 
 let warningSound = null;
+// ======================
+// KÉPERNYŐ ÉBREN TARTÁSA
+// ======================
 
+let screenWakeLock = null;
+
+async function enableScreenWakeLock(){
+
+    if(!("wakeLock" in navigator)){
+        console.warn(
+            "A böngésző nem támogatja a képernyő ébren tartását."
+        );
+        return;
+    }
+
+    try {
+
+        screenWakeLock =
+            await navigator.wakeLock.request("screen");
+
+        console.log(
+            "✅ Képernyő ébren tartása aktív"
+        );
+
+    } catch(error){
+
+        console.warn(
+            "Nem sikerült ébren tartani a képernyőt:",
+            error
+        );
+
+    }
+}
 // ======================
 // KÉPEK
 // ======================
