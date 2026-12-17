@@ -118,7 +118,47 @@ async function loadAvailableRecipeFiles(){
 
     }
 }
+// ======================
+// RECEPTFÁJLOK KIVÁLASZTÁSA
+// ======================
 
+function selectRecipeImageFromList(recipeId, path){
+
+    if(!path){
+        return;
+    }
+
+    const recipe = recipes.find(
+        r => r.id === recipeId
+    );
+
+    if(!recipe){
+        return;
+    }
+
+    recipe.image = path;
+
+    renderRecipes();
+}
+
+function selectRecipePdfFromList(recipeId, path){
+
+    if(!path){
+        return;
+    }
+
+    const recipe = recipes.find(
+        r => r.id === recipeId
+    );
+
+    if(!recipe){
+        return;
+    }
+
+    recipe.pdf = path;
+
+    renderRecipes();
+}
 // ======================
 // MENTÉS
 // ======================
@@ -222,31 +262,58 @@ ${isEditing ? `
     <div class="recipe-file-selectors">
 
         <label>
-            🖼️ Kép kiválasztása
-            <input
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onchange="previewRecipeImage(
+            🖼️ Receptkép kiválasztása
+
+            <select
+                onchange="selectRecipeImageFromList(
                     ${recipe.id},
-                    this.files[0]
+                    this.value
                 )"
             >
+                <option value="">
+                    -- Válassz képet --
+                </option>
+
+                ${availableRecipeFiles.images.map(path => `
+                    <option
+                        value="${path}"
+                        ${recipe.image === path ? "selected" : ""}
+                    >
+                        ${path.split("/").pop()}
+                    </option>
+                `).join("")}
+
+            </select>
         </label>
 
         <label>
-            📄 PDF kiválasztása
-            <input
-                type="file"
-                accept=".pdf,application/pdf"
-                onchange="selectRecipePdf(
+            📄 Recept PDF kiválasztása
+
+            <select
+                onchange="selectRecipePdfFromList(
                     ${recipe.id},
-                    this.files[0]
+                    this.value
                 )"
             >
+                <option value="">
+                    -- Válassz PDF-et --
+                </option>
+
+                ${availableRecipeFiles.pdfs.map(path => `
+                    <option
+                        value="${path}"
+                        ${recipe.pdf === path ? "selected" : ""}
+                    >
+                        ${path.split("/").pop()}
+                    </option>
+                `).join("")}
+
+            </select>
         </label>
 
     </div>
 ` : ""}
+
 
         </div>
 <div class="recipe-side-panel">
@@ -823,7 +890,12 @@ if(newRecipeBtn){
 // INDÍTÁS
 // ======================
 
-renderRecipes();
+// Először betöltjük a GitHubon lévő fájllistát,
+// majd megjelenítjük a recepteket.
+
+loadAvailableRecipeFiles().then(() => {
+    renderRecipes();
+});
 
 // ======================
 // Recept kiválasztása gomb
