@@ -78,6 +78,47 @@ let editingRecipeId = null;
 
 // A mentésre váró képek és PDF-ek
 const pendingRecipeFiles = new Map();
+
+// ======================
+// ELÉRHETŐ RECEPTFÁJLOK
+// ======================
+
+let availableRecipeFiles = {
+    images: [],
+    pdfs: []
+};
+
+async function loadAvailableRecipeFiles(){
+
+    try {
+
+        const response = await fetch(
+            "recept-fajlok.json"
+        );
+
+        if(!response.ok){
+            throw new Error(
+                "A receptfájl-lista nem érhető el."
+            );
+        }
+
+        availableRecipeFiles = await response.json();
+
+        console.log(
+            "Receptfájlok betöltve:",
+            availableRecipeFiles
+        );
+
+    } catch(error){
+
+        console.error(
+            "Hiba a receptfájlok betöltésekor:",
+            error
+        );
+
+    }
+}
+
 // ======================
 // MENTÉS
 // ======================
