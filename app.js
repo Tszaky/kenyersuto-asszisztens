@@ -6,7 +6,7 @@ let warningSound = null;
 // ======================
 
 let screenWakeLock = null;
-let screenWakeLock = null;
+
 let wakeLockWanted = false;
 
 function updateWakeLockStatus(text) {
