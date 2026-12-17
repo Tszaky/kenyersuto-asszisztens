@@ -73,6 +73,12 @@ const recipesContainer =
 let editingRecipeId = null;
 
 // ======================
+// KIVÁLASZTOTT RECEPTFÁJLOK
+// ======================
+
+// A mentésre váró képek és PDF-ek
+const pendingRecipeFiles = new Map();
+// ======================
 // MENTÉS
 // ======================
 
@@ -849,7 +855,12 @@ function previewRecipeImage(recipeId, file){
     if(!image){
         return;
     }
+const pending =
+    pendingRecipeFiles.get(recipeId) || {};
 
+pending.image = file;
+
+pendingRecipeFiles.set(recipeId, pending);
     const reader = new FileReader();
 
     reader.onload = function(){
@@ -857,4 +868,67 @@ function previewRecipeImage(recipeId, file){
     };
 
     reader.readAsDataURL(file);
+}
+// ======================
+// RECEPTKÉP ELŐKÉSZÍTÉSE
+// ======================
+
+function downloadRecipeImage(recipeId){
+
+    const pending =
+        pendingRecipeFiles.get(recipeId);
+
+    if(!pending || !pending.image){
+        alert("Nincs kiválasztott receptkép!");
+        return;
+    }
+
+    const file = pending.image;
+
+    const url = URL.createObjectURL(file);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = file.name;
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(() => {
+        URL.revokeObjectURL(url);
+    }, 1000);
+}
+// ======================
+// RECEPT PDF KIVÁLASZTÁSA
+// ======================
+
+function selectRecipePdf(recipeId, file){
+
+    if(!file){
+        return;
+    }
+
+    if(
+        file.type !== "application/pdf" &&
+        !file.name.toLowerCase().endsWith(".pdf")
+    ){
+        alert("PDF-fájlt válassz!");
+        return;
+    }
+
+    const pending =
+        pendingRecipeFiles.get(recipeId) || {};
+
+    pending.pdf = file;
+
+    pendingRecipeFiles.set(recipeId, pending);
+
+    console.log(
+        "Kiválasztott PDF:",
+        file.name
+    );
 }
