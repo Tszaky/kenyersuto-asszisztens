@@ -4,7 +4,7 @@ let warningSound = null;
 // ======================
 // KÉPERNYŐ ÉBREN TARTÁSA
 // ======================
-
+const APP_VERSION = "2026-12-11 14:40";
 let screenWakeLock = null;
 
 let wakeLockWanted = false;
