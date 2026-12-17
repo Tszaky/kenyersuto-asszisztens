@@ -1,0 +1,60 @@
+name: Receptfajlok listajanak frissitese
+
+on:
+  push:
+    paths:
+      - 'foto/index/**'
+      - 'receptek/**'
+      - '.github/workflows/recept-fajllista.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  fajllista:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Projekt letoltese
+        uses: actions/checkout@v4
+
+      - name: Fajllista eloallitasa
+        shell: bash
+        run: |
+          python3 - <<'PYTHON'
+          import json
+          from pathlib import Path
+
+          def collect(folder, extensions):
+              root = Path(folder)
+              if not root.is_dir():
+                  return []
+              return sorted(
+                  (p.as_posix() for p in root.rglob('*')
+                   if p.is_file() and p.suffix.lower() in extensions),
+                  key=str.casefold
+              )
+
+          manifest = {
+              'images': collect('foto/index', {'.png', '.jpg', '.jpeg', '.webp'}),
+              'pdfs': collect('receptek', {'.pdf'})
+          }
+          Path('recept-fajlok.json').write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + '\n',
+              encoding='utf-8'
+          )
+          print('Kepek:', len(manifest['images']), 'PDF-ek:', len(manifest['pdfs']))
+          PYTHON
+
+      - name: Valtozasok mentese a repositoryba
+        shell: bash
+        run: |
+          git add recept-fajlok.json
+          if git diff --cached --quiet; then
+            echo "A fajllista nem valtozott."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Receptfajlok jegyzekenek frissitese"
+          git push
