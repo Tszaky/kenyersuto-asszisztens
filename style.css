@@ -318,6 +318,8 @@ background-color: #4A2B18;
     gap: 20px;
     width: 100%;
     margin-bottom: 20px;
+	align-items: stretch;
+
 }
 /* ============================================================
    06. FELUGRO ERTESITESEK
@@ -416,10 +418,23 @@ background-color: #4A2B18;
 }
 
 .recipe-header {
-    background: var(--card);
-    border-radius: 28px;
-    box-shadow: var(--shadow);
-    padding: 20px;
+    background-image: url("design/fejlec-recept.png");
+    background-color: #4A2B18;
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border: 3px solid #E8D5B5;
+    border-radius: 24px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+
+    width: 100%;
+    aspect-ratio: 3.4 / 1;
+    height: auto;
+    min-height: 0;
+
+    padding: 0;
     margin-bottom: 20px;
     position: relative;
 }
@@ -475,8 +490,33 @@ background-color: #4A2B18;
     text-align: center;
 }
 
+/* Recept neve barna fejlécben */
 .recipe-info {
+    width: 100%;
+	min-height: 52px;
+display: flex;
+align-items: center;
+justify-content: center;
+    padding: 10px 15px;
     margin-bottom: 20px;
+
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+
+    border: 3px solid #E8C47A;
+    border-radius: 12px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-align: center;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
 }
 
 .recipe-info input {
@@ -488,12 +528,33 @@ background-color: #4A2B18;
     flex-direction: column;
     min-height: 100%;
     box-sizing: border-box;
-}
 
+    /* Aranykeret */
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+
+    /* Belső térköz */
+    padding: 12px;
+}
+/* Receptoldal jobb oldali paneljének kerete */
+.recipe-card .recipe-side-panel {
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 12px;
+}
 .recipe-header h1 {
     text-align: center;
     margin: 0;
     font-size: 80px;
+}
+/* A képen már szerepel a Receptek felirat */
+.recipe-header h1 {
+    display: none;
+}
+
+/* A régi alcím elrejtése */
+.recipe-header p {
+    display: none;
 }
 .recipe-file-selectors {
     display: flex;
@@ -516,7 +577,28 @@ background-color: #4A2B18;
 	min-height: 250px;
     box-sizing: border-box;
 }
+/* Receptoldal munkafolyamat címe */
+.recipe-card .workflow-panel h3 {
+    width: 100%;
+    padding: 10px 15px;
 
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+
+    border: 3px solid #E8C47A;
+    border-radius: 12px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    text-align: center;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
 .settings-panel {
     background: var(--card);
     border-radius: 28px;
@@ -664,13 +746,25 @@ background-color: #4A2B18;
 
 .new-recipe-btn {
     display: block;
-    margin: 30px auto;
-    padding: 15px 40px;
-    font-size: 1.6rem;
-    background: #1f6c94;
-    color: white;
-    border: 3px solid #083854;
-    border-radius: 15px;
+    margin: 25px auto;
+    padding: 12px 35px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.3rem;
+    font-weight: bold;
+
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+
+    border: 3px solid #E8C47A;
+    border-radius: 14px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
     cursor: pointer;
 }
 
@@ -708,9 +802,65 @@ background-color: #4A2B18;
     margin-top: 15px;
 }
 
+/* Süssük meg! gomb */
 .select-recipe-btn {
     position: static;
     transform: none;
+
+    background: linear-gradient(
+        180deg,
+        #5FAE24 0%,
+        #247000 100%
+    );
+
+    color: #FFF4E6;
+    border: 3px solid #E8C47A;
+    border-radius: 12px;
+
+    padding: 5px 15px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1rem;
+    font-weight: bold;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+/* Recept szerkesztése gomb */
+.edit-recipe-btn {
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+    border: 2px solid #E8C47A;
+    border-radius: 10px;
+
+    padding: 5px 10px;
+
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.90rem;
+    font-weight: bold;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    cursor: pointer;
+}
+
+.edit-recipe-btn:hover {
+    background: linear-gradient(
+        180deg,
+        #91603C 0%,
+        #63391F 100%
+    );
+}
+.select-recipe-btn:hover {
+    background: linear-gradient(
+        180deg,
+        #70C52C 0%,
+        #328A08 100%
+    );
 }
 
 .forward-btn {
@@ -1013,7 +1163,7 @@ background-color: #4A2B18;
     background-color: transparent;
     border: none;
     box-shadow: none;
-    min-height: 0;
+    height: 150px;
     padding: 15px;
     margin-bottom: 0;
     color: #4A2B18;
@@ -1217,4 +1367,76 @@ background-color: #4A2B18;
 /* Nem aktív felirat igazítása */
 .bread-card.is-completed .process-title {
     margin-top: 0;
+}
+/* =====================================
+   KENYÉR #3 KÉTOSZLOPOS ELRENDEZÉSE
+   ===================================== */
+
+#bread3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: stretch;
+    min-height: 0;
+}
+
+#bread3 .bread-left,
+#bread3 .bread-right {
+    min-width: 0;
+}
+
+#bread3 .bread-right {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+#bread3 .bread-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: auto;
+    width: 100%;
+}
+
+#bread3 .bread-image {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin: 0 auto;
+}
+
+#bread3 .reset-btn {
+    width: 110px;
+    min-height: 0;
+    padding: 6px 10px;
+    font-size: 16px;
+    margin-top: auto;
+    margin-left: auto;
+    border-radius: 8px;
+}
+
+#bread3 .bread-complete-btn {
+    width: 110px;
+    height: 32px;
+    padding: 4px 10px;
+    font-size: 16px;
+    border-radius: 8px;
+    margin-left: auto;
+    cursor: pointer;
+}
+/* Képernyő ébren tartása kapcsoló igazítása */
+.wake-lock-panel {
+    max-width: 1200px;
+    margin: 15px auto 20px;
+    padding: 0 16px;
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 14px;
 }

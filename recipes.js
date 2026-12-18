@@ -574,6 +574,14 @@ ${isEditing ? `
 // RECEPT TÖRLÉSE
 // ======================
 function deleteRecipe(recipeId){
+	    // Az alaprecept nem törölhető
+    if (recipeId === 1) {
+        alert(
+            "🍞 Az alaprecept nem törölhető!\n" +
+            "Ha szeretnéd, a Recept szerkesztése gombbal módosíthatod."
+        );
+        return;
+    }
     const recipe = recipes.find(
         r => r.id === recipeId
     );

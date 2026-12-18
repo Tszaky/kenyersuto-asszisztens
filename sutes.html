@@ -26,7 +26,12 @@
         ▶ START
 
     </button>
-
+<button
+    type="button"
+    id="newBakingBtn"
+>
+    🔄 Új sütés
+</button>
     <button id="completeTaskBtn">
 
         ✅ Kész
@@ -235,44 +240,63 @@
 </div> <!-- bread-right vége -->
         </article>
 
-        <!-- Kenyér #3 -->
+<!-- Kenyér #3 -->
+<article class="bread-card waiting-card" id="bread3">
 
-        <article class="bread-card waiting-card" id="bread3">
+    <div class="bread-left">
 
-            <div class="bread-header">
+        <div class="bread-header">
+            <h2>🍞 Kenyér #3</h2>
 
-                <h2>🍞 Kenyér #3</h2>
-
-                <div class="finish-time">
-                    🏁 --:--
-                </div>
-
+            <div class="finish-time">
+                🏁 --:--
             </div>
+        </div>
 
-<div class="image-wrapper">
+        <div class="image-wrapper">
+            <img
+                id="bread3Image"
+                class="bread-image"
+                src="Hajtogatas_7.png"
+                alt="Kenyér #3"
+            >
+        </div>
 
-    <img
-        id="bread3Image"
-        class="bread-image"
-        src="Hajtogatas_7.png"
-        alt="Kenyér #3">
+    </div> <!-- bread-left vége -->
 
-</div>
+    <div class="bread-right">
 
-<div class="process-title">
-    Még nem indult
-</div>
+        <div class="process-title">
+            Még nem indult
+        </div>
 
-<div class="remaining-time"></div>
+        <div class="remaining-time"></div>
 
-<div class="progress">
-    <div class="progress-bar"></div>
-</div>
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
 
-<div class="workflow"></div>
-<button class="reset-btn">
-    🔄 Reset
-</button>
+        <div class="workflow"></div>
+
+        <div class="bread-actions">
+
+            <button
+                type="button"
+                class="bread-complete-btn"
+                data-bread-id="3"
+                disabled
+            >
+                ✅ Kész
+            </button>
+
+            <button class="reset-btn">
+                🔄 Reset
+            </button>
+
+        </div>
+
+    </div> <!-- bread-right vége -->
+
 </article>
 </section>
 
