@@ -925,10 +925,15 @@ function selectRecipe(recipeId){
         return;
     }
 
-    localStorage.setItem(
-        "selectedRecipe",
-        JSON.stringify(recipe)
-    );
+localStorage.setItem(
+    "selectedRecipe",
+    JSON.stringify(recipe)
+);
+
+// Új sütésnél a korábbi kenyérállapot törlése
+localStorage.removeItem("breadState");
+
+location.href = "sutes.html";
 
     location.href = "sutes.html";
 

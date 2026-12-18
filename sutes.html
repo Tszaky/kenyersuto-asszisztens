@@ -26,7 +26,12 @@
         ▶ START
 
     </button>
-
+<button
+    type="button"
+    id="newBakingBtn"
+>
+    🔄 Új sütés
+</button>
     <button id="completeTaskBtn">
 
         ✅ Kész
@@ -43,56 +48,7 @@
     </section>
 
 
-    <!-- FELSŐ SOR -->
-
-    <section class="bread-grid">
-
-        <!-- Kenyér #1 -->
-
-        <article class="bread-card active-bread" id="bread1">
-
-            <div class="bread-header">
-
-                <h2>🍞 Kenyér #1</h2>
-
-                <div class="finish-time">
-                    🏁 00:12
-                </div>
-
-            </div>
-
-            <div class="image-wrapper">
-
-                <img
-                    id="bread1Image"
-                    class="bread-image"
-                    src="Hajtogatas_1.png"
-                    alt="Kenyér #1">
-
-            </div>
-
-            <div class="process-title">
-                Kivétel fazékból + Sütés rácson
-            </div>
-
-            <div class="remaining-time">
-                ⏳ 8 perc
-            </div>
-
-            <div class="progress">
-                <div class="progress-bar" style="width:90%"></div>
-            </div>
-
-            <div class="workflow"></div>
-<button class="reset-btn">
-    🔄 Reset
-</button>
-        </article>
-
-        <!-- SÜTŐ PANEL -->
-		
-	
-
+<!-- FELSŐ VEZÉRLŐPANELEK -->
 <div class="right-column">
 
 
@@ -148,12 +104,71 @@
     <span id="ovenNextTime">-</span>
 </div>
     
+	
+	
     </article>
-
-
-
-
 </div>
+<section class="bread-grid">
+
+		<!-- Kenyér #1 -->
+			<article class="bread-card active-bread" id="bread1">
+			
+				<div class="bread-left">
+				
+				<div class="bread-header">
+					<h2>🍞 Kenyér #1</h2>
+					<div class="finish-time">
+						🏁 00:12
+					</div>
+				</div>
+
+            <div class="image-wrapper">
+
+                <img
+                    id="bread1Image"
+                    class="bread-image"
+                    src="Hajtogatas_1.png"
+                    alt="Kenyér #1">
+
+            </div>
+</div> <!-- bread-left vége -->
+
+<div class="bread-right">
+            <div class="process-title">
+                Kivétel fazékból + Sütés rácson
+            </div>
+
+            <div class="remaining-time">
+                ⏳ 8 perc
+            </div>
+
+            <div class="progress">
+                <div class="progress-bar" style="width:90%"></div>
+            </div>
+
+            <div class="workflow"></div>
+<div class="bread-actions">
+    <button
+        type="button"
+        class="bread-complete-btn"
+        data-bread-id="1"
+        disabled
+    >
+        ✅ Kész
+    </button>
+
+    <button class="reset-btn">
+        🔄 Reset
+    </button>
+</div>
+</div> <!-- bread-right vége -->
+        </article>
+
+        <!-- SÜTŐ PANEL -->
+		
+	
+
+
 		
 		
 </section>
@@ -166,7 +181,9 @@
         <!-- Kenyér #2 -->
 
         <article class="bread-card" id="bread2">
-
+		
+			<div class="bread-left">
+			
             <div class="bread-header">
 
                 <h2>🍞 Kenyér #2</h2>
@@ -185,7 +202,11 @@
                     src="Hajtogatas_4.png"
                     alt="Kenyér #2">
 
-            </div>
+</div> <!-- image-wrapper vége -->
+
+</div> <!-- bread-left vége -->
+
+<div class="bread-right">
 
             <div class="process-title">
                 Hajtogatás 1 + Pihentetés 2
@@ -200,59 +221,82 @@
             </div>
 
             <div class="workflow">
+			</div>
+<div class="bread-actions">
 
-                <div class="done"></div>
-                <div class="done"></div>
-                <div class="done"></div>
-                <div class="done"></div>
-                <div class="done"></div>
-                <div class="current"></div>
-                <div></div>
+    <button
+        type="button"
+        class="bread-complete-btn"
+        data-bread-id="2"
+        disabled
+    >
+        ✅ Kész
+    </button>
 
-            </div>
-<button class="reset-btn">
-    🔄 Reset
-</button>
+    <button class="reset-btn">
+        🔄 Reset
+    </button>
+
+</div> <!-- bread-right vége -->
         </article>
 
-        <!-- Kenyér #3 -->
+<!-- Kenyér #3 -->
+<article class="bread-card waiting-card" id="bread3">
 
-        <article class="bread-card waiting-card" id="bread3">
+    <div class="bread-left">
 
-            <div class="bread-header">
+        <div class="bread-header">
+            <h2>🍞 Kenyér #3</h2>
 
-                <h2>🍞 Kenyér #3</h2>
-
-                <div class="finish-time">
-                    🏁 --:--
-                </div>
-
+            <div class="finish-time">
+                🏁 --:--
             </div>
+        </div>
 
-<div class="image-wrapper">
+        <div class="image-wrapper">
+            <img
+                id="bread3Image"
+                class="bread-image"
+                src="Hajtogatas_7.png"
+                alt="Kenyér #3"
+            >
+        </div>
 
-    <img
-        id="bread3Image"
-        class="bread-image"
-        src="Hajtogatas_7.png"
-        alt="Kenyér #3">
+    </div> <!-- bread-left vége -->
 
-</div>
+    <div class="bread-right">
 
-<div class="process-title">
-    Még nem indult
-</div>
+        <div class="process-title">
+            Még nem indult
+        </div>
 
-<div class="remaining-time"></div>
+        <div class="remaining-time"></div>
 
-<div class="progress">
-    <div class="progress-bar"></div>
-</div>
+        <div class="progress">
+            <div class="progress-bar"></div>
+        </div>
 
-<div class="workflow"></div>
-<button class="reset-btn">
-    🔄 Reset
-</button>
+        <div class="workflow"></div>
+
+        <div class="bread-actions">
+
+            <button
+                type="button"
+                class="bread-complete-btn"
+                data-bread-id="3"
+                disabled
+            >
+                ✅ Kész
+            </button>
+
+            <button class="reset-btn">
+                🔄 Reset
+            </button>
+
+        </div>
+
+    </div> <!-- bread-right vége -->
+
 </article>
 </section>
 

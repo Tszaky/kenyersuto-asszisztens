@@ -201,10 +201,10 @@ const breads = [
     {
         id: 1,
         name: "Kenyér #1",
-        currentStep: 5,
-        remainingSeconds: 480,
+        currentStep: 0,
+        remainingSeconds: 0,
 		stepEndTime: null,
-        started: true,
+        started: false,
         completed: false,
 		
         preheatReminderShown: false,
@@ -216,10 +216,10 @@ const breads = [
     {
         id: 2,
         name: "Kenyér #2",
-        currentStep: 1,
-        remainingSeconds: 120,
+        currentStep: 0,
+        remainingSeconds: 0,
 		stepEndTime: null,
-        started: true,
+        started: false,
         completed: false,
 		
         preheatReminderShown: false,
@@ -274,7 +274,7 @@ document
     </div>
 
     <div class="popup-step">
-        ${workflow[bread.currentStep].name}
+        ${activeWorkflow[bread.currentStep].name}
     </div>
 
     <div class="popup-alert">
@@ -464,7 +464,8 @@ function loadState(){
 
         bread.completed =
             loadedBreads[index].completed;
-
+bread.awaitingCompletion =
+    loadedBreads[index].awaitingCompletion === true;
     });
 }
 // ======================
@@ -508,10 +509,10 @@ function getTotalRemainingMinutes(bread){
     ){
 
         if(
-            workflow[i].type === "timer"
+            activeWorkflow[i].type === "timer"
         ){
             total += activeWorkflow[i].duration;
-        }
+        }console.log("MEGNYOMTAM");
 
     }
 
@@ -547,19 +548,19 @@ function advanceBread(bread){
 
     bread.stepWarningShown = false;
 
-if(
+if (
     bread.currentStep >= activeWorkflow.length
-){
+) {
+    bread.currentStep =
+        activeWorkflow.length - 1;
 
-        bread.currentStep =
-            activeWorkflow.length - 1;
+    bread.awaitingCompletion = true;
 
-        bread.completed = true;
+    bread.remainingSeconds = 0;
+    bread.stepEndTime = null;
 
-        bread.remainingSeconds = 0;
-		bread.stepEndTime = null;
-        return;
-    }
+    return;
+}
 
     bread.remainingSeconds =
         activeWorkflow[
@@ -584,7 +585,7 @@ function resetBread(bread){
 	bread.ovenAlertShown = false;
 
     bread.completed = false;
-
+	bread.awaitingCompletion = false;
 }
 function resetAllBreads(){
 
@@ -597,7 +598,58 @@ function resetAllBreads(){
     saveState();
 
 }
+// ======================
+// KENYÉR BEFEJEZÉSE
+// ======================
+
+function completeBread(breadId) {
+
+    const bread = breads.find(
+        b => b.id === breadId
+    );
+
+    if (!bread) return;
+
+// Csak a befejezésre váró kenyér zárható le
+if (
+    !bread.started ||
+    bread.completed ||
+    bread.awaitingCompletion !== true
+) {
+    return;
+}
+
+bread.completed = true;
+bread.awaitingCompletion = false;
+bread.remainingSeconds = 0;
+bread.stepEndTime = null;
+
+    // Csak a saját figyelmeztetését nyugtázzuk
+    if (warningBread === bread) {
+
+        stopWarningSound();
+        warningBread = null;
+
+        document
+            .getElementById("taskPopup")
+            ?.classList.add("hidden");
+    }
+
+    saveState();
+    updateNextTask();
+    updateOvenPanel();
+    refreshCards();
+}
 function resetFromBread(breadId){
+
+    stopWarningSound();
+
+    warningBread = null;
+    ovenWarningBread = null;
+
+    document
+        .getElementById("taskPopup")
+        .classList.add("hidden");
 
     breads.forEach(bread => {
 
@@ -697,7 +749,7 @@ function updateNextTask(){
 
         if(taskProcess){
             taskProcess.textContent =
-                "Várakozás";
+                "📋 Várakozás";
         }
 
         return;
@@ -1321,6 +1373,76 @@ function refreshCards(){
                 ".start-btn"
             );
 
+// A kenyérkártya összecsukása
+const shouldCollapse =
+    bread.completed === true ||
+    (bread.id > 1 && !bread.started);
+
+card.classList.toggle(
+    "is-completed",
+    shouldCollapse
+);		
+			
+	// Befejezett kenyér megjelenítése
+if (bread.completed) {
+
+    const processTitle =
+        card.querySelector(".process-title");
+
+    const remainingTime =
+        card.querySelector(".remaining-time");
+
+    const finishTime =
+        card.querySelector(".finish-time");
+
+    const workflowContainer =
+        card.querySelector(".workflow");
+
+    if (processTitle) {
+        processTitle.textContent = "Nem aktív";
+    }
+
+    if (remainingTime) {
+        remainingTime.textContent = "";
+    }
+
+    if (finishTime) {
+        finishTime.textContent = "";
+    }
+
+    if (workflowContainer) {
+        workflowContainer.innerHTML = "";
+    }
+
+    return;
+}
+// Lezárt kenyér gombjainak letiltása
+const completeBtn =
+    card.querySelector(".bread-complete-btn");
+
+const resetBtn =
+    card.querySelector(".reset-btn");
+
+if (completeBtn) {
+    completeBtn.disabled = true;
+}
+
+if (resetBtn) {
+    resetBtn.disabled = bread.completed === true;
+}
+// Kész gomb állapotának frissítése
+const completeButton =
+    card.querySelector(".bread-complete-btn");
+
+if (completeButton) {
+
+    completeButton.disabled = !(
+        bread.started &&
+        !bread.completed &&
+        bread.awaitingCompletion === true
+    );
+
+}
         // Folyamat neve
 
         if(processTitle){
@@ -1478,18 +1600,15 @@ if(remainingTime){
 
     }
 
-        if(progressBar){
+			if(progressBar){
 
-            progressBar.style.width =
-                getProgress(bread) + "%";
+				progressBar.style.width =
+					getProgress(bread) + "%";
 
-        }
-}
+			}
+	}
 
-                        workflowContainer
-                            .appendChild(
-                                item
-                            );
+                        workflowContainer.appendChild(item);
 
                     }
                 );
@@ -1512,11 +1631,12 @@ setInterval(() => {
 
     breads.forEach(bread => {
 
-        if (
-            bread.started &&
-            !bread.completed &&
-            bread.remainingSeconds > 0
-        ) {
+if (
+    bread.started &&
+    !bread.completed &&
+    !bread.awaitingCompletion &&
+    bread.remainingSeconds > 0
+) {
 
             // Régi mentés esetén, ha nincs időbélyeg
             if (!bread.stepEndTime) {
@@ -1625,18 +1745,17 @@ if(manualNextBtn){
         "click",
         () => {
 			console.log("MEGNYOMTAM");
-const nextBread =
-    breads.find(
-        bread =>
-            bread.started &&
-            !bread.completed
-    );
+const nextBread = getNextBread();
 
 
 
-           if(!nextBread){
-                return;
-            }
+           if (
+    !nextBread ||
+    nextBread.completed ||
+    nextBread.awaitingCompletion
+) {
+    return;
+}
 
             advanceBread(nextBread);
 
@@ -1791,6 +1910,36 @@ if(popupContinue){
     );
 }
 // ======================
+// ÚJ SÜTÉS GOMB
+// ======================
+const newBakingBtn =
+    document.getElementById("newBakingBtn");
+
+if (newBakingBtn) {
+    newBakingBtn.addEventListener("click", () => {
+
+        const hasActiveBread = breads.some(
+            bread => bread.started && !bread.completed
+        );
+
+        if (hasActiveBread) {
+            const confirmed = confirm(
+                "Van még folyamatban lévő kenyér! Biztosan új sütést kezdesz?"
+            );
+
+            if (!confirmed) {
+                return;
+            }
+        }
+
+        resetAllBreads();
+
+        updateNextTask();
+        updateOvenPanel();
+        refreshCards();
+    });
+}
+// ======================
 // START GOMBOK
 // ======================
 
@@ -1876,6 +2025,25 @@ document
         );
 
     }); 
+// ======================
+// KÉSZ GOMBOK
+// ======================
+
+document
+    .querySelectorAll(".bread-complete-btn")
+    .forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const breadId = Number(
+                button.dataset.breadId
+            );
+
+            completeBread(breadId);
+
+        });
+
+    });
 
 const saveWorkflowBtn =
     document.getElementById(
@@ -1937,3 +2105,4 @@ function loadWorkflowSettings(){
     );
 
 }
+
