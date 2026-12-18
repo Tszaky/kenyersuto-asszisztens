@@ -761,3 +761,84 @@ body {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+/* Mobilos munkafolyamat javítása */
+@media (max-width: 768px) {
+    .workflow-view-row {
+        grid-template-columns: minmax(0, 1fr) 40px 25px;
+        width: 100%;
+        height: auto;
+        min-height: 29px;
+        column-gap: 5px;
+    }
+
+    .workflow-panel ul {
+        width: 100%;
+    }
+
+    .workflow-view-name {
+        overflow-wrap: anywhere;
+    }
+}
+/* Mobilos receptoldal teljes szélességben */
+@media (max-width: 768px) {
+
+    body:has(.recipe-container) {
+        padding: 0;
+        background: white;
+    }
+
+    .recipe-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .recipe-card {
+        width: 100%;
+        margin: 0 0 15px 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+}
+/* Mobilos munkafolyamat-szerkesztő */
+@media (max-width: 768px) {
+
+    .workflow-panel li {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .workflow-panel li > input[type="text"] {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        margin: 0 0 6px 0 !important;
+        padding: 6px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .workflow-panel li > input[type="number"] {
+        width: 65px !important;
+        padding: 5px;
+        font-size: 16px;
+    }
+
+    .workflow-panel li > select,
+    .workflow-panel li > button {
+        min-height: 30px;
+        font-size: 16px;
+    }
+}
+/* Új recept gomb kisebb méretben mobilon */
+@media (max-width: 768px) {
+    .new-recipe-btn {
+        font-size: 1rem;
+        padding: 8px 20px;
+        border-width: 2px;
+        border-radius: 10px;
+        margin: 20px auto;
+    }
+}
