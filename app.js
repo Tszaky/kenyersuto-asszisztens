@@ -4,7 +4,7 @@ let warningSound = null;
 // ======================
 // KÉPERNYŐ ÉBREN TARTÁSA
 // ======================
-
+const APP_VERSION = "2026-12-11 14:40";
 let screenWakeLock = null;
 
 let wakeLockWanted = false;
@@ -203,6 +203,7 @@ const breads = [
         name: "Kenyér #1",
         currentStep: 5,
         remainingSeconds: 480,
+		stepEndTime: null,
         started: true,
         completed: false,
 		
@@ -217,6 +218,7 @@ const breads = [
         name: "Kenyér #2",
         currentStep: 1,
         remainingSeconds: 120,
+		stepEndTime: null,
         started: true,
         completed: false,
 		
@@ -231,6 +233,7 @@ const breads = [
         name: "Kenyér #3",
         currentStep: 0,
         remainingSeconds: 0,
+		stepEndTime: null,
         started: false,
         completed: false,
 
@@ -554,7 +557,7 @@ if(
         bread.completed = true;
 
         bread.remainingSeconds = 0;
-
+		bread.stepEndTime = null;
         return;
     }
 
@@ -562,13 +565,20 @@ if(
         activeWorkflow[
             bread.currentStep
         ].duration * 60;
+		
+		// Az új lépés tervezett befejezési időpontja
+bread.stepEndTime =
+    bread.remainingSeconds > 0
+        ? Date.now() + bread.remainingSeconds * 1000
+        : null;
 }
 function resetBread(bread){
 
     bread.currentStep = 0;
 
     bread.remainingSeconds = 0;
-
+	bread.stepEndTime = null;
+	
     bread.started = false;
 	
 	bread.ovenAlertShown = false;
@@ -1493,66 +1503,71 @@ if(remainingTime){
 }
 
 // ======================
-// VISSZASZÁMLÁLÓ
+// VISSZASZÁMLÁLÓ - VALÓS IDŐ
 // ======================
-
 
 setInterval(() => {
 
+    const now = Date.now();
 
     breads.forEach(bread => {
 
+        if (
+            bread.started &&
+            !bread.completed &&
+            bread.remainingSeconds > 0
+        ) {
 
+            // Régi mentés esetén, ha nincs időbélyeg
+            if (!bread.stepEndTime) {
+                bread.stepEndTime =
+                    now + bread.remainingSeconds * 1000;
+            }
 
-if(
-    bread.started &&
-    !bread.completed &&
-    bread.remainingSeconds > 0
-){
+            // Valós hátralévő idő kiszámítása
+            bread.remainingSeconds = Math.max(
+                0,
+                Math.ceil(
+                    (bread.stepEndTime - now) / 1000
+                )
+            );
 
-    bread.remainingSeconds--;
-if(
-    bread.remainingSeconds <= 30 &&
-    !bread.stepWarningShown
-){
+            // 30 másodperces figyelmeztetés
+            if (
+                bread.remainingSeconds <= 30 &&
+                !bread.stepWarningShown
+            ) {
+                bread.stepWarningShown = true;
+                showStepWarning(bread);
+            }
 
-    bread.stepWarningShown = true;
+            // Lépés lejárata
+            if (bread.remainingSeconds === 0) {
 
-    showStepWarning(bread);
+                console.log(
+                    "LEJÁRT:",
+                    bread.id,
+                    "step:",
+                    bread.currentStep
+                );
 
-}
-if (
-    bread.remainingSeconds === 0
-){
-    console.log(
-        "LEJÁRT:",
-        bread.id,
-        "step:",
-        bread.currentStep
-    );
+                advanceBread(bread);
+            }
+        }
 
-    advanceBread(bread);
-}
+    });
 
-    }   // <-- EZ AZ ELSE LEZÁRÁSA
+    checkNextBreadSchedule();
 
-});     // <-- forEach
-checkNextBreadSchedule();
     saveState();
-
 
     updateNextTask();
 
-
     updateOvenPanel();
-
 
     refreshCards();
 
-
 }, 1000);
-
-
 // ======================
 // KÉSZ GOMB
 // ======================
@@ -1814,7 +1829,11 @@ else{
         activeWorkflow[1].duration * 60;
 
 }
-
+// Az indított lépés tervezett befejezési időpontja
+bread.stepEndTime =
+    bread.remainingSeconds > 0
+        ? Date.now() + bread.remainingSeconds * 1000
+        : null;
             saveState();
 
             updateNextTask();

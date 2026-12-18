@@ -78,11 +78,34 @@ body {
     padding: 24px;
     margin-bottom: 20px;
     text-align: center;
+	min-height: 300px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+    /* Meleg, csokoládébarna háttér */
+background-image: url("design/fejlec.jpg");
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+background-color: #4A2B18;
+
+    /* Krémszínű keret */
+    border: 3px solid #E8D5B5;
+    border-radius: 24px;
+
+    /* Finom térhatás */
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+
+    color: #FFF4E6;
 }
 
 .next-task h1 {
-    color: var(--primary);
+    color: #FFF4E6;
     margin-bottom: 20px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
 }
 
 .next-bread {
@@ -107,12 +130,14 @@ body {
 
 .task-buttons {
     display: flex;
-    gap: 15px;
+    justify-content: center;
+    gap: 20px;
     margin-top: 15px;
 }
 
 .task-buttons > * {
-    flex: 1;
+    flex: 0 1 240px;
+    min-width: 0;
 }
 
 .task-buttons button {
@@ -123,7 +148,7 @@ body {
 }
 
 .nav-btn {
-    flex: 1;
+    flex: 0 1 240px;
     text-decoration: none;
     text-align: center;
     padding: 12px;
@@ -722,7 +747,10 @@ body {
     .recipe-layout{
         grid-template-columns:1fr;
     }
-
+.recipe-header h1 {
+    font-size: clamp(28px, 8vw, 48px);
+    overflow-wrap: anywhere;
+}
     .bread-grid{
         grid-template-columns:1fr;
     }
@@ -753,8 +781,225 @@ body {
     }
 }
 
-@media (max-width:768px){
-    .recipe-layout{
-        grid-template-columns:minmax(0, 1fr);
+@media (max-width: 1024px) {
+    .recipe-layout {
+        grid-template-columns: minmax(0, 1fr);
     }
+}
+/* ============================================================
+   13. MOBILOS FINOMITASOK (max-width: 768px)
+   A sorrend megtartva a jelenlegi megjelenes megorzesehez.
+   ============================================================ */
+@media (max-width: 768px) {
+    /* Mobilos munkafolyamat lista */
+    .workflow-view-row {
+        grid-template-columns: minmax(0, 1fr) 40px 25px;
+        width: 100%;
+        height: auto;
+        min-height: 29px;
+        column-gap: 5px;
+    }
+
+    .workflow-panel ul {
+        width: 100%;
+    }
+
+    .workflow-view-name {
+        overflow-wrap: anywhere;
+    }
+
+    /* Mobilos receptoldal teljes szelessegben */
+    body:has(.recipe-container) {
+        padding: 0;
+        background: white;
+    }
+
+    .recipe-container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .recipe-card {
+        width: 100%;
+        margin: 0 0 15px 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    /* Mobilos munkafolyamat szerkeszto */
+    .workflow-panel li {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .workflow-panel li > input[type="text"] {
+        display: block;
+        width: 100% !important;
+        max-width: 100%;
+        margin: 0 0 6px 0 !important;
+        padding: 6px;
+        font-size: 16px;
+        box-sizing: border-box;
+    }
+
+    .workflow-panel li > input[type="number"] {
+        width: 65px !important;
+        padding: 5px;
+        font-size: 16px;
+    }
+
+    .workflow-panel li > select,
+    .workflow-panel li > button {
+        min-height: 30px;
+        font-size: 16px;
+    }
+
+    /* Uj recept gomb */
+    .new-recipe-btn {
+        font-size: 1rem;
+        padding: 8px 20px;
+        border-width: 2px;
+        border-radius: 10px;
+        margin: 20px auto;
+    }
+
+    /* Sutesvezerlo oldal hattere */
+    body:not(:has(.recipe-container)) {
+        background: white;
+        padding: 0;
+    }
+
+    body:not(:has(.recipe-container)) .container {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+}
+/* Pékség stílusú fejlécgombok */
+
+/* START gomb */
+.next-task .task-buttons button {
+    background: linear-gradient(
+        180deg,
+        #5FAE24 0%,
+        #247000 100%
+    );
+    color: #FFF4E6;
+    border: 3px solid #FFF4E6;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    cursor: pointer;
+}
+
+/* Receptek gomb */
+.next-task .task-buttons .nav-btn {
+    background: linear-gradient(
+        180deg,
+        #E88A0C 0%,
+        #91400A 100%
+    );
+    color: #FFF4E6;
+    border: 3px solid #FFF4E6;
+    border-radius: 16px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+/* Fejléc tartalmának finom igazítása PC-n */
+@media (min-width: 1025px) {
+
+    .next-task h1 {
+        position: relative;
+        left: 50px;
+        top: 15px;
+    }
+
+    .next-task .task-buttons {
+        position: relative;
+        left: 100px;
+        top: 40px;
+    }
+
+    .next-task .task-buttons > *,
+    .next-task .task-buttons .nav-btn {
+        flex: 0 1 200px;
+    }
+/* Kompakt fejlécgombok PC-n */
+.next-task .task-buttons > *,
+.next-task .task-buttons .nav-btn {
+    flex: 0 0 160px;
+    width: 160px;
+    height: 40px;
+    min-height: 40px;
+    padding: 4px 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+}
+
+.next-task .task-buttons button {
+    font-size: 16px;
+    padding: 4px 10px;
+}
+}
+/* Mobilos pékség fejléc */
+
+
+@media (max-width: 768px) {
+
+    .next-task {
+        background-image: url("design/fejlec-mobil.png");
+        background-size: 100% 100%;
+        background-position: center;
+        background-repeat: no-repeat;
+
+        min-height: 600px;
+        padding: 20px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+    }
+/* Mobilos fejléc felirat és gombok */
+.next-task h1 {
+    margin-top: 120px;
+    margin-bottom: 20px;
+    font-size: 28px;
+    line-height: 1.2;
+}
+
+.next-task .task-buttons {
+    margin-top: 15px;
+}
+/* Mobilos fejléc lépcsőzetes gombjai */
+
+.next-task .task-buttons {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 140px;
+    margin-top: 30px;
+}
+
+.next-task .task-buttons button {
+    position: absolute;
+    top: 0;
+    left: 50%;
+	transform: translateX(-50%);
+    width: 160px;
+    height: 40px;
+    font-size: 16px;
+    padding: 4px 10px;
+}
+
+.next-task .task-buttons .nav-btn {
+    position: absolute;
+    top: 80px;
+    right: 5%;
+    left: auto;
+    width: 140px;
+    height: 30px;
+    font-size: 12px;
+    padding: 4px 10px;
+}
 }
