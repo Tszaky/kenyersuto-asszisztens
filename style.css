@@ -318,8 +318,6 @@ background-color: #4A2B18;
     gap: 20px;
     width: 100%;
     margin-bottom: 20px;
-	align-items: stretch;
-
 }
 /* ============================================================
    06. FELUGRO ERTESITESEK
@@ -418,23 +416,10 @@ background-color: #4A2B18;
 }
 
 .recipe-header {
-    background-image: url("design/fejlec-recept.png");
-    background-color: #4A2B18;
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    border: 3px solid #E8D5B5;
-    border-radius: 24px;
-    box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-
-    width: 100%;
-    aspect-ratio: 3.4 / 1;
-    height: auto;
-    min-height: 0;
-
-    padding: 0;
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    padding: 20px;
     margin-bottom: 20px;
     position: relative;
 }
@@ -509,15 +494,6 @@ background-color: #4A2B18;
     text-align: center;
     margin: 0;
     font-size: 80px;
-}
-/* A képen már szerepel a Receptek felirat */
-.recipe-header h1 {
-    display: none;
-}
-
-/* A régi alcím elrejtése */
-.recipe-header p {
-    display: none;
 }
 .recipe-file-selectors {
     display: flex;
@@ -1037,7 +1013,7 @@ background-color: #4A2B18;
     background-color: transparent;
     border: none;
     box-shadow: none;
-    height: 150px;
+    min-height: 0;
     padding: 15px;
     margin-bottom: 0;
     color: #4A2B18;
@@ -1241,64 +1217,4 @@ background-color: #4A2B18;
 /* Nem aktív felirat igazítása */
 .bread-card.is-completed .process-title {
     margin-top: 0;
-}
-/* =====================================
-   KENYÉR #3 KÉTOSZLOPOS ELRENDEZÉSE
-   ===================================== */
-
-#bread3 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    align-items: stretch;
-    min-height: 0;
-}
-
-#bread3 .bread-left,
-#bread3 .bread-right {
-    min-width: 0;
-}
-
-#bread3 .bread-right {
-    display: flex;
-    flex-direction: column;
-    min-height: 100%;
-}
-
-#bread3 .bread-actions {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 10px;
-    margin-top: auto;
-    width: 100%;
-}
-
-#bread3 .bread-image {
-    width: 100%;
-    max-width: 300px;
-    height: auto;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    margin: 0 auto;
-}
-
-#bread3 .reset-btn {
-    width: 110px;
-    min-height: 0;
-    padding: 6px 10px;
-    font-size: 16px;
-    margin-top: auto;
-    margin-left: auto;
-    border-radius: 8px;
-}
-
-#bread3 .bread-complete-btn {
-    width: 110px;
-    height: 32px;
-    padding: 4px 10px;
-    font-size: 16px;
-    border-radius: 8px;
-    margin-left: auto;
-    cursor: pointer;
 }

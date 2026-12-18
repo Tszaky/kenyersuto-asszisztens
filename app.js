@@ -1372,16 +1372,11 @@ function refreshCards(){
             card.querySelector(
                 ".start-btn"
             );
-
-// A kenyérkártya összecsukása
-const shouldCollapse =
-    bread.completed === true ||
-    (bread.id > 1 && !bread.started);
-
-card.classList.toggle(
-    "is-completed",
-    shouldCollapse
-);		
+	// Kenyérkártya összecsukott állapota
+		card.classList.toggle(
+			"is-completed",
+			bread.completed === true
+			);		
 			
 	// Befejezett kenyér megjelenítése
 if (bread.completed) {
@@ -1908,36 +1903,6 @@ if(popupContinue){
             }
         }
     );
-}
-// ======================
-// ÚJ SÜTÉS GOMB
-// ======================
-const newBakingBtn =
-    document.getElementById("newBakingBtn");
-
-if (newBakingBtn) {
-    newBakingBtn.addEventListener("click", () => {
-
-        const hasActiveBread = breads.some(
-            bread => bread.started && !bread.completed
-        );
-
-        if (hasActiveBread) {
-            const confirmed = confirm(
-                "Van még folyamatban lévő kenyér! Biztosan új sütést kezdesz?"
-            );
-
-            if (!confirmed) {
-                return;
-            }
-        }
-
-        resetAllBreads();
-
-        updateNextTask();
-        updateOvenPanel();
-        refreshCards();
-    });
 }
 // ======================
 // START GOMBOK
