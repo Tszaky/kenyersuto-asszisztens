@@ -12,41 +12,53 @@
 
 <div class="container">
 
-    <!-- KÖVETKEZŐ TEENDŐ -->
+<!-- FEJLÉC -->
+<section class="next-task card">
+    <h1>Kenyérsütési folyamat vezérlése</h1>
+</section>
 
-    <section class="next-task card">
-       <h1>Kenyérsütési folyamat vezérlése</h1>
+<!-- SÜTÉSVEZÉRLŐ GOMBSÁV -->
+<nav class="baking-toolbar">
 
-<div class="task-buttons">
+    <div class="bread-count-buttons">
 
+        <button type="button"
+                class="bread-count-btn"
+                data-count="1">
+            🥖 1 kenyér
+        </button>
 
+        <button type="button"
+                class="bread-count-btn"
+                data-count="2">
+            🥖 2 kenyér
+        </button>
 
-    <button id="startBtn">
+        <button type="button"
+                class="bread-count-btn"
+                data-count="3">
+            🥖 3 kenyér
+        </button>
 
-        ▶ START
+    </div>
 
-    </button>
-<button
-    type="button"
-    id="newBakingBtn"
->
-    🔄 Új sütés
+    <div class="toolbar-actions">
+
+        <button type="button" id="newBakingBtn">
+            🔄 Új sütés
+        </button>
+
+        <a href="index.html" class="nav-btn">
+            📖 Receptek
+        </a>
+
+    </div>
+
+</nav>
+
+<button type="button" id="completeTaskBtn" hidden>
+    ✅ Kész
 </button>
-    <button id="completeTaskBtn">
-
-        ✅ Kész
-
-    </button>
-    <a
-        href="index.html"
-        class="nav-btn">
-
-        📖 Receptek
-
-    </a>
-</div>
-    </section>
-
 
 <!-- FELSŐ VEZÉRLŐPANELEK -->
 <div class="right-column">
@@ -148,6 +160,15 @@
 
             <div class="workflow"></div>
 <div class="bread-actions">
+
+    <button
+        type="button"
+        id="startBread1Btn"
+        class="bread-start-btn"
+    >
+        ▶ Indítás
+    </button>
+
     <button
         type="button"
         class="bread-complete-btn"
@@ -160,6 +181,7 @@
     <button class="reset-btn">
         🔄 Reset
     </button>
+
 </div>
 </div> <!-- bread-right vége -->
         </article>

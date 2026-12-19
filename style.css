@@ -522,7 +522,17 @@ justify-content: center;
 .recipe-info input {
     width: 250px;
 }
-
+/* Receptoldal jobb oldali paneljének kerete */
+.recipe-card .recipe-side-panel {
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 12px;
+}
+.recipe-header h1 {
+    text-align: center;
+    margin: 0;
+    font-size: 80px;
+}
 .recipe-side-panel {
     display: flex;
     flex-direction: column;
@@ -536,17 +546,7 @@ justify-content: center;
     /* Belső térköz */
     padding: 12px;
 }
-/* Receptoldal jobb oldali paneljének kerete */
-.recipe-card .recipe-side-panel {
-    border: 2px solid #E8C47A;
-    border-radius: 16px;
-    padding: 12px;
-}
-.recipe-header h1 {
-    text-align: center;
-    margin: 0;
-    font-size: 80px;
-}
+
 /* A képen már szerepel a Receptek felirat */
 .recipe-header h1 {
     display: none;
@@ -1261,6 +1261,42 @@ justify-content: center;
     margin-left: auto;
     border-radius: 8px;
 }
+/* Kenyér #1 már elindítva */
+#bread1 .bread-start-btn.started:disabled {
+    background: linear-gradient(
+        180deg,
+        #C89542 0%,
+        #80501D 100%
+    );
+
+    color: #FFF4E6;
+    border-color: #4A2B18;
+    cursor: default;
+}
+
+/* Kenyér #1 Indítás gomb */
+#bread1 .bread-start-btn {
+    width: 110px;
+    height: 32px;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: bold;
+
+    background: linear-gradient(
+        180deg,
+        #5FAE24 0%,
+        #247000 100%
+    );
+
+    color: #FFF4E6;
+    border: 2px solid #E8C47A;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#bread1 .bread-start-btn:hover {
+    background: #328A08;
+}
 /* Kenyér #1 Kész gomb */
 
 #bread1 .bread-complete-btn {
@@ -1361,7 +1397,8 @@ justify-content: center;
 }
 /* Lezárt kenyér gombjainak elrejtése */
 .bread-card.is-completed .bread-complete-btn,
-.bread-card.is-completed .reset-btn {
+.bread-card.is-completed .reset-btn,
+.bread-card.is-completed .bread-start-btn {
     display: none;
 }
 /* Nem aktív felirat igazítása */
@@ -1439,4 +1476,198 @@ justify-content: center;
     gap: 8px;
 
     font-size: 14px;
+}
+/* =====================================
+   SÜTÉSVEZÉRLŐ GOMBSÁV
+   ===================================== */
+
+.baking-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 12px 20px;
+    margin: 0 0 20px;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.bread-count-buttons,
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.baking-toolbar button,
+.baking-toolbar .nav-btn {
+    flex: none;
+    min-width: 120px;
+    padding: 10px 15px;
+
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+
+    border: 2px solid #E8C47A;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* Kenyérválasztó gombok */
+.bread-count-btn {
+    background: linear-gradient(#5FAE24, #247000);
+    color: #FFF4E6;
+}
+
+/* Kiválasztott kenyérszám */
+.bread-count-btn.selected {
+    background: linear-gradient(#C89542, #80501D);
+    color: white;
+    border-color: #4A2B18;
+}
+
+/* Új sütés */
+#newBakingBtn {
+    background: linear-gradient(#75472A, #4A2B18);
+    color: #FFF4E6;
+}
+
+/* Receptek */
+.baking-toolbar .nav-btn {
+    background: linear-gradient(#E88A0C, #91400A);
+    color: white;
+    text-decoration: none;
+}
+
+/* Mobilnézet */
+@media (max-width: 768px) {
+    .baking-toolbar {
+        justify-content: center;
+        padding: 12px;
+    }
+
+    .bread-count-buttons,
+    .toolbar-actions {
+        justify-content: center;
+        width: 100%;
+    }
+
+    .baking-toolbar button,
+    .baking-toolbar .nav-btn {
+        min-width: 0;
+        font-size: 14px;
+        padding: 8px 10px;
+    }
+}
+/* =====================================
+   VISSZA A SÜTÉSHEZ GOMB
+   ===================================== */
+
+.return-baking-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin: -8px 0 12px;
+    padding: 0 10px;
+	width: 100%;
+	clear: both;
+}
+/* Sütés állapotkijelző */
+
+.baking-status {
+    margin-left: auto;
+    padding: 8px 12px;
+
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+    border: 2px solid #E8C47A;
+    border-radius: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    text-align: center;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+}
+.return-baking-btn {
+    display: inline-block;
+    padding: 8px 18px;
+
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+    border: 2px solid #E8C47A;
+    border-radius: 10px;
+
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+
+    box-shadow: 0 3px 8px rgba(0,0,0,0.18);
+    cursor: pointer;
+}
+
+.return-baking-btn:hover {
+    background: linear-gradient(
+        180deg,
+        #91603C 0%,
+        #63391F 100%
+    );
+}
+/* Munkafolyamat fejléc kiemelése a keret fölé */
+
+.recipe-card .recipe-side-panel {
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 12px;
+    margin-top: 71px;
+    position: relative;
+    min-height: calc(100% - 71px);
+}
+
+.recipe-card .workflow-panel h3 {
+    position: absolute;
+   top: -76px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+}
+/* Vezérlősáv finom igazítása PC-n */
+@media (min-width: 769px) {
+
+    .return-baking-btn {
+        margin-left: 50px;
+    }
+
+    .baking-status {
+        margin-right: 50px;
+    }
+
+}
+#recipesContainer {
+    display: block;
+    width: 100%;
+    clear: both;
 }

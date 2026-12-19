@@ -1058,3 +1058,126 @@ function selectRecipePdf(recipeId, file){
         file.name
     );
 }
+// ======================
+// VISSZA A FOLYAMATBAN LÉVŐ SÜTÉSHEZ
+// ======================
+
+function updateReturnToBakingButton() {
+
+    const button =
+        document.getElementById("returnToBakingBtn");
+
+    if (!button) return;
+
+    const savedState =
+        localStorage.getItem("breadState");
+
+    if (!savedState) {
+        button.style.display = "none";
+        return;
+    }
+
+    try {
+        const breads = JSON.parse(savedState);
+
+        const hasActiveBaking =
+            Array.isArray(breads) &&
+            breads.some(bread =>
+                bread.started &&
+                !bread.completed
+            );
+
+        button.style.display =
+            hasActiveBaking ? "inline-block" : "none";
+
+    } catch (error) {
+        button.style.display = "none";
+        console.warn("Sütési állapot olvasási hiba:", error);
+    }
+}
+
+updateReturnToBakingButton();
+// ======================
+// RECEPTOLDALI SÜTÉSFIGYELŐ
+// ======================
+
+function updateBakingStatus() {
+
+    const status =
+        document.getElementById("bakingStatus");
+
+    if (!status) return;
+
+    const savedState =
+        localStorage.getItem("breadState");
+
+    if (!savedState) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    let breads;
+
+    try {
+        breads = JSON.parse(savedState);
+    } catch (error) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    if (!Array.isArray(breads)) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    const activeBreads = breads.filter(bread =>
+        bread.started && !bread.completed
+    );
+
+    if (activeBreads.length === 0) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    // A legközelebb lejáró időzített lépés
+    const timedBreads = activeBreads
+        .filter(bread =>
+            Number.isFinite(Number(bread.stepEndTime)) &&
+            Number(bread.stepEndTime) > 0
+        )
+        .sort((a, b) =>
+            Number(a.stepEndTime) -
+            Number(b.stepEndTime)
+        );
+
+    if (timedBreads.length === 0) {
+        status.textContent = "🔧 Kézi műveletre vár";
+        return;
+    }
+
+    const nextBread = timedBreads[0];
+
+    const remainingSeconds = Math.max(
+        0,
+        Math.ceil(
+            (Number(nextBread.stepEndTime) - Date.now()) / 1000
+        )
+    );
+
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+
+    const formattedTime =
+        String(minutes).padStart(2, "0") +
+        ":" +
+        String(seconds).padStart(2, "0");
+
+    status.textContent =
+        `🥖 Kenyér #${nextBread.id} ⏳ ${formattedTime}`;
+}
+
+// Első megjelenítés
+updateBakingStatus();
+
+// Frissítés másodpercenként
+setInterval(updateBakingStatus, 1000);

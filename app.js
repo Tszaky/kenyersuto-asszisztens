@@ -1,6 +1,9 @@
 
 
 let warningSound = null;
+// Kiválasztott kenyerek száma
+let selectedBreadCount =
+    Number(localStorage.getItem("selectedBreadCount")) || 0;
 // ======================
 // KÉPERNYŐ ÉBREN TARTÁSA
 // ======================
@@ -457,10 +460,13 @@ function loadState(){
             loadedBreads[index].currentStep;
 
         bread.remainingSeconds =
-            loadedBreads[index].remainingSeconds;
+			loadedBreads[index].remainingSeconds;
 
-        bread.started =
-            loadedBreads[index].started;
+		bread.stepEndTime =
+			loadedBreads[index].stepEndTime ?? null;
+
+		bread.started =
+			loadedBreads[index].started;
 
         bread.completed =
             loadedBreads[index].completed;
@@ -635,10 +641,11 @@ bread.stepEndTime = null;
             ?.classList.add("hidden");
     }
 
-    saveState();
-    updateNextTask();
-    updateOvenPanel();
-    refreshCards();
+saveState();
+updateNextTask();
+updateOvenPanel();
+refreshCards();
+updateStartBread1Button();
 }
 function resetFromBread(breadId){
 
@@ -662,15 +669,13 @@ function resetFromBread(breadId){
     });
 
     saveState();
-
     updateNextTask();
-
     updateOvenPanel();
-
-
     refreshCards();
-
+    updateStartBread1Button();
 }
+
+
 // ======================
 // KÖVETKEZŐ TEENDŐ PANEL
 // ======================
@@ -1376,7 +1381,11 @@ function refreshCards(){
 // A kenyérkártya összecsukása
 const shouldCollapse =
     bread.completed === true ||
-    (bread.id > 1 && !bread.started);
+    (
+        bread.id > 1 &&
+        !bread.started &&
+        bread.id > selectedBreadCount
+    );
 
 card.classList.toggle(
     "is-completed",
@@ -1618,7 +1627,7 @@ if(remainingTime){
         }
 
     });
-
+      updateStartBread1Button();
 }
 
 // ======================
@@ -1861,11 +1870,27 @@ setInterval(
 // ======================
 // INDULÁS
 // ======================
-
-
 loadWorkflowSettings();
-
 loadState();
+
+// Van folyamatban lévő sütés?
+const hasRunningBaking = breads.some(
+    bread =>
+        bread.started &&
+        !bread.completed
+);
+
+// Ha nincs, tiszta lappal indulunk
+if (!hasRunningBaking) {
+
+    resetAllBreads();
+
+    selectedBreadCount = 0;
+
+    localStorage.removeItem(
+        "selectedBreadCount"
+    );
+}
 
 renderWorkflowSettings();
 
@@ -1931,12 +1956,17 @@ if (newBakingBtn) {
                 return;
             }
         }
+resetAllBreads();
 
-        resetAllBreads();
+// Kenyérszám-választás törlése
+selectedBreadCount = 0;
+localStorage.removeItem("selectedBreadCount");
+updateBreadCountButtons();
 
-        updateNextTask();
-        updateOvenPanel();
-        refreshCards();
+updateNextTask();
+updateOvenPanel();
+refreshCards();
+updateStartBread1Button();
     });
 }
 // ======================
@@ -2105,4 +2135,94 @@ function loadWorkflowSettings(){
     );
 
 }
+// ======================
+// ELSŐ KENYÉR INDÍTÁSA
+// ======================
 
+function updateStartBread1Button() {
+    if (!startBread1Btn) return;
+
+    const bread = breads[0];
+    const isRunning = bread.started && !bread.completed;
+
+    startBread1Btn.classList.toggle(
+        "started",
+        isRunning
+    );
+
+    startBread1Btn.textContent =
+        isRunning ? "✓ Elindítva" : "▶ Indítás";
+
+    startBread1Btn.disabled =
+        bread.started || bread.completed;
+}
+
+if (startBread1Btn) {
+    startBread1Btn.addEventListener("click", () => {
+        const bread = breads[0];
+
+        if (bread.started || bread.completed) return;
+
+        bread.started = true;
+        bread.currentStep = 0;
+        bread.remainingSeconds = 0;
+        bread.stepEndTime = null;
+
+        saveState();
+        updateStartBread1Button();
+        updateNextTask();
+        updateOvenPanel();
+        refreshCards();
+    });
+}
+
+updateStartBread1Button();
+// ======================
+// KENYÉRSZÁM KIVÁLASZTÁSA
+// ======================
+
+
+const breadCountButtons =
+    document.querySelectorAll(".bread-count-btn");
+
+// Kiválasztott gomb megjelenítése
+function updateBreadCountButtons() {
+
+    breadCountButtons.forEach(button => {
+
+        const count = Number(button.dataset.count);
+
+        button.classList.toggle(
+            "selected",
+            count === selectedBreadCount
+        );
+
+        button.setAttribute(
+            "aria-pressed",
+            String(count === selectedBreadCount)
+        );
+
+    });
+}
+
+// Gombok kezelése
+breadCountButtons.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        selectedBreadCount =
+            Number(button.dataset.count);
+
+        localStorage.setItem(
+            "selectedBreadCount",
+            selectedBreadCount
+        );
+
+        updateBreadCountButtons();
+		refreshCards();
+    });
+
+});
+
+// Mentett választás visszaállítása
+updateBreadCountButtons();
