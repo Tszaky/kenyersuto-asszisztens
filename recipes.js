@@ -71,7 +71,41 @@ const recipesContainer =
 
 // null = jelenleg egyik receptet sem szerkesztjük
 let editingRecipeId = null;
+// ======================
+// RECEPTKÁRTYÁK NYITOTT ÁLLAPOTA
+// ======================
 
+const savedOpenRecipes =
+    sessionStorage.getItem("openRecipeIds");
+
+let openRecipeIds = savedOpenRecipes !== null
+    ? new Set(JSON.parse(savedOpenRecipes).map(Number))
+    : new Set([1]);
+
+function saveOpenRecipeIds() {
+    sessionStorage.setItem(
+        "openRecipeIds",
+        JSON.stringify([...openRecipeIds])
+    );
+}
+
+document.addEventListener("toggle", (event) => {
+    const card = event.target;
+
+    if (!card.matches(".recipe-card")) {
+        return;
+    }
+
+    const recipeId = Number(card.dataset.id);
+
+    if (card.open) {
+        openRecipeIds.add(recipeId);
+    } else {
+        openRecipeIds.delete(recipeId);
+    }
+
+    saveOpenRecipeIds();
+}, true);
 // ======================
 // KIVÁLASZTOTT RECEPTFÁJLOK
 // ======================
@@ -178,18 +212,20 @@ function saveRecipes(){
 // ======================
 
 function renderRecipes(){
-	
-let openedRecipeId = null;
 
-const openedCard =
-    document.querySelector(
-        ".recipe-card[open]"
-    );
+    const existingCards =
+        document.querySelectorAll(".recipe-card");
 
-if(openedCard){
-    openedRecipeId =
-        openedCard.dataset.id;
-}
+    if(existingCards.length > 0){
+        openRecipeIds = new Set(
+            [...existingCards]
+                .filter(card => card.open)
+                .map(card => Number(card.dataset.id))
+        );
+    }
+
+    saveOpenRecipeIds();
+
     if(!recipesContainer){
         return;
     }
@@ -204,11 +240,11 @@ if(openedCard){
 <details
     class="recipe-card"
     data-id="${recipe.id}"
-    ${
-        recipe.id == openedRecipeId
-            ? "open"
-            : ""
-    }
+${
+openRecipeIds.has(recipe.id)
+        ? "open"
+        : ""
+}
 >
 <summary>
     🍞 ${recipe.name}
@@ -853,11 +889,20 @@ const newRecipe = {
 
 };
     recipes.push(newRecipe);
+    saveRecipes();
+    renderRecipes();
 
-saveRecipes();
-renderRecipes();
+    const newCard = document.querySelector(
+        `.recipe-card[data-id="${newRecipe.id}"]`
+    );
 
+if(newCard){
+    newCard.open = true;
+    openRecipeIds.add(newRecipe.id);
+    saveOpenRecipeIds();
 }
+}
+
 
 
 // ======================
@@ -1063,37 +1108,12 @@ function selectRecipePdf(recipeId, file){
 // ======================
 
 function updateReturnToBakingButton() {
-
     const button =
         document.getElementById("returnToBakingBtn");
 
     if (!button) return;
 
-    const savedState =
-        localStorage.getItem("breadState");
-
-    if (!savedState) {
-        button.style.display = "none";
-        return;
-    }
-
-    try {
-        const breads = JSON.parse(savedState);
-
-        const hasActiveBaking =
-            Array.isArray(breads) &&
-            breads.some(bread =>
-                bread.started &&
-                !bread.completed
-            );
-
-        button.style.display =
-            hasActiveBaking ? "inline-block" : "none";
-
-    } catch (error) {
-        button.style.display = "none";
-        console.warn("Sütési állapot olvasási hiba:", error);
-    }
+    button.style.display = "inline-block";
 }
 
 updateReturnToBakingButton();

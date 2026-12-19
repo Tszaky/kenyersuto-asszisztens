@@ -237,16 +237,28 @@ background-color: #4A2B18;
 }
 
 .manual-next-btn {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    font-size: 11px;
-    padding: 4px 8px;
-    background: #888;
-    color: white;
-    border: none;
-    border-radius: 4px;
+    position: static;
+    width: 120px;
+    height: 32px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: bold;
+	white-space: nowrap;
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+    border: 2px solid #E8C47A;
+    border-radius: 8px;
     cursor: pointer;
+}
+
+.manual-next-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
 }
 
 /* ============================================================
@@ -412,9 +424,9 @@ background-color: #4A2B18;
 }
 
 .recipe-container {
-    max-width: 1250px;
-    margin: 20px auto;
-    padding: 0 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0;
 }
 
 .recipe-header {
@@ -521,12 +533,6 @@ justify-content: center;
 
 .recipe-info input {
     width: 250px;
-}
-/* Receptoldal jobb oldali paneljének kerete */
-.recipe-card .recipe-side-panel {
-    border: 2px solid #E8C47A;
-    border-radius: 16px;
-    padding: 12px;
 }
 .recipe-header h1 {
     text-align: center;
@@ -1236,9 +1242,6 @@ justify-content: center;
     flex-direction: column;
 }
 
-#bread1 .reset-btn {
-    margin-top: auto;
-}
 
 /* Kenyér #1 képének méretezése */
 
@@ -1254,12 +1257,16 @@ justify-content: center;
 
 #bread1 .reset-btn {
     width: 110px;
+    height: 32px;
     min-height: 0;
-    padding: 6px 10px;
+    padding: 4px 10px;
     font-size: 16px;
-    margin-top: auto;
-    margin-left: auto;
+    font-weight: bold;
+    margin-top: 0;
+    margin-left: 0;
     border-radius: 8px;
+    box-sizing: border-box;
+    cursor: pointer;
 }
 /* Kenyér #1 már elindítva */
 #bread1 .bread-start-btn.started:disabled {
@@ -1312,11 +1319,15 @@ justify-content: center;
 
 #bread1 .bread-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     align-items: center;
     gap: 10px;
     margin-top: auto;
     width: 100%;
+}
+
+#bread1 .bread-complete-btn {
+    margin-left: auto;
 }
 /* Kenyér #2 kétoszlopos elrendezése */
 
@@ -1339,15 +1350,57 @@ justify-content: center;
     min-height: 100%;
 }
 
-#bread2 .bread-actions {
+/* Kenyér #2 és #3 gombjainak elrendezése */
+
+#bread2 .bread-actions,
+#bread3 .bread-actions {
     display: flex;
-    justify-content: flex-end;
+    justify-content: space-between;
     align-items: center;
     gap: 10px;
     margin-top: auto;
     width: 100%;
+    padding: 0;
 }
 
+/* Kész gomb */
+
+#bread2 .bread-complete-btn,
+#bread3 .bread-complete-btn {
+    width: 110px;
+    height: 32px;
+    margin-left: 0;
+    padding: 4px 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Reset gomb */
+
+#bread2 .reset-btn,
+#bread3 .reset-btn {
+    width: 110px;
+    height: 32px;
+    min-height: 0;
+    padding: 4px 10px;
+    font-size: 16px;
+    font-weight: bold;
+    margin-top: 0;
+    margin-left: 0;
+    border-radius: 8px;
+    box-sizing: border-box;
+	display: flex;
+align-items: center;
+justify-content: center;
+}
+#bread3 .bread-complete-btn {
+    margin-left: 0;
+    margin-right: auto;
+}
 #bread2 .bread-image {
     width: 100%;
     max-width: 300px;
@@ -1355,25 +1408,6 @@ justify-content: center;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     margin: 0 auto;
-}
-
-#bread2 .reset-btn {
-    width: 110px;
-    min-height: 0;
-    padding: 6px 10px;
-    font-size: 16px;
-    margin-top: auto;
-    margin-left: auto;
-    border-radius: 8px;
-}
-#bread2 .bread-complete-btn {
-    width: 110px;
-    height: 32px;
-    padding: 4px 10px;
-    font-size: 16px;
-    border-radius: 8px;
-    margin-left: auto;
-    cursor: pointer;
 }
 
 /* =====================================
@@ -1446,25 +1480,6 @@ justify-content: center;
     margin: 0 auto;
 }
 
-#bread3 .reset-btn {
-    width: 110px;
-    min-height: 0;
-    padding: 6px 10px;
-    font-size: 16px;
-    margin-top: auto;
-    margin-left: auto;
-    border-radius: 8px;
-}
-
-#bread3 .bread-complete-btn {
-    width: 110px;
-    height: 32px;
-    padding: 4px 10px;
-    font-size: 16px;
-    border-radius: 8px;
-    margin-left: auto;
-    cursor: pointer;
-}
 /* Képernyő ébren tartása kapcsoló igazítása */
 .wake-lock-panel {
     max-width: 1200px;
@@ -1576,13 +1591,19 @@ justify-content: center;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 15px;
 
-    margin: -8px 0 12px;
-    padding: 0 10px;
-	width: 100%;
-	clear: both;
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 12px 20px;
+
+    margin: 0 0 20px;
+    width: 100%;
+
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
 }
+
 /* Sütés állapotkijelző */
 
 .baking-status {
@@ -1649,7 +1670,7 @@ justify-content: center;
 
 .recipe-card .workflow-panel h3 {
     position: absolute;
-   top: -76px;
+   top: -85px;
     left: 0;
     width: 100%;
     margin: 0;
@@ -1670,4 +1691,18 @@ justify-content: center;
     display: block;
     width: 100%;
     clear: both;
+}
+/* =====================================
+   FEJLÉCEK EGYSÉGES MÉRETE PC-N
+   ===================================== */
+
+@media (min-width: 1025px) {
+
+    .container > .next-task,
+    .recipe-header {
+        height: 300px;
+        min-height: 300px;
+        aspect-ratio: auto;
+    }
+
 }

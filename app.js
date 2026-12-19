@@ -518,7 +518,7 @@ function getTotalRemainingMinutes(bread){
             activeWorkflow[i].type === "timer"
         ){
             total += activeWorkflow[i].duration;
-        }console.log("MEGNYOMTAM");
+		}
 
     }
 
@@ -1030,18 +1030,7 @@ const activeBread =
                 bread.currentStep
             ]?.type === "baking"
     );
-console.log(
-    "SÜTŐ TESZT:",
-    breads.map(bread => ({
-        id: bread.id,
-        started: bread.started,
-        completed: bread.completed,
-        currentStep: bread.currentStep,
-        type: activeWorkflow[
-            bread.currentStep
-        ]?.type
-    }))
-);
+
 
 // Legközelebbi sütés keresése
 const nextBakeBread =
@@ -1071,14 +1060,6 @@ if(
 
     activeWorkflow.forEach((step,index) => {
 		
-		console.log(
-    "STEP:",
-    index,
-    "type:",
-    step.type,
-    step
-);
-
         let icon = "⚪";
 
         if(
@@ -1464,12 +1445,7 @@ if (completeButton) {
             }
 else{
 
-    console.log(
-        "bread.currentStep:",
-        bread.currentStep,
-        "workflow hossz:",
-        activeWorkflow.length
-    );
+
 
     processTitle.textContent =
         activeWorkflow[
@@ -1641,11 +1617,11 @@ setInterval(() => {
     breads.forEach(bread => {
 
 if (
-    bread.started &&
-    !bread.completed &&
-    !bread.awaitingCompletion &&
-    bread.remainingSeconds > 0
-) {
+		bread.started &&
+		!bread.completed &&
+		!bread.awaitingCompletion &&
+		bread.remainingSeconds > 0
+	) {
 
             // Régi mentés esetén, ha nincs időbélyeg
             if (!bread.stepEndTime) {
@@ -1673,18 +1649,12 @@ if (
             // Lépés lejárata
             if (bread.remainingSeconds === 0) {
 
-                console.log(
-                    "LEJÁRT:",
-                    bread.id,
-                    "step:",
-                    bread.currentStep
-                );
 
-                advanceBread(bread);
-            }
-        }
+						advanceBread(bread);
+					}
+		}
 
-    });
+	});
 
     checkNextBreadSchedule();
 
@@ -1753,7 +1723,7 @@ if(manualNextBtn){
     manualNextBtn.addEventListener(
         "click",
         () => {
-			console.log("MEGNYOMTAM");
+
 const nextBread = getNextBread();
 
 
@@ -2081,7 +2051,7 @@ const saveWorkflowBtn =
     );
 
 if(saveWorkflowBtn){
-console.log("SAVE GOMB REGISZTRALVA");
+
 saveWorkflowBtn.addEventListener(
     "click",
     () => {
