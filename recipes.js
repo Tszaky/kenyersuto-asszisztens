@@ -32,12 +32,12 @@ const defaultRecipes = [
             },
 			{
                 name: "Sütés fedett fazékban",
-				type: "timer",
+				type: "baking",
                 duration: 45
             },
 			{
                 name: "Sütés rácson",
-				type: "timer",
+				type: "baking",
                 duration: 10
             }
         ]

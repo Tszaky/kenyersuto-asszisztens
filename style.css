@@ -1439,6 +1439,13 @@ justify-content: center;
 .bread-card.is-completed .process-title {
     margin-top: 0;
 }
+/* Összecsukott kenyérkártyák gombjainak elrejtése */
+/* Összecsukott kenyérkártyák gombjainak elrejtése */
+#bread1.is-completed .bread-actions,
+#bread2.is-completed .bread-actions,
+#bread3.is-completed .bread-actions {
+    display: none;
+}
 /* =====================================
    KENYÉR #3 KÉTOSZLOPOS ELRENDEZÉSE
    ===================================== */
@@ -1705,4 +1712,10 @@ justify-content: center;
         aspect-ratio: auto;
     }
 
+}
+/* Kenyérválasztó gombok nagyobb felirata */
+.baking-toolbar .bread-count-btn {
+    font-size: 18px;
+    font-weight: bold;
+	line-height: 1.2;
 }

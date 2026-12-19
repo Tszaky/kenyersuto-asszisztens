@@ -263,69 +263,122 @@ function formatTime(seconds){
 }
 let warningBread = null;
 let ovenWarningBread = null;
+let pendingStartBreadId = null;
 
-function showStepWarning(bread){
+// ======================
+// ÉRTESÍTÉSEK SORBA ÁLLÍTÁSA
+// ======================
+
+// Várakozó értesítések
+const notificationQueue = [];
+
+// Jelenleg megjelenített értesítés
+let activeNotification = null;
+
+// Új értesítés felvétele
+function queueNotification(notification) {
+
+    notificationQueue.push(notification);
+
+    showNextNotification();
+}
+
+// Következő értesítés megjelenítése
+function showNextNotification() {
+
+    // Ha már van nyitott értesítés, várunk
+    if (activeNotification !== null) {
+        return;
+    }
+
+    // Ha nincs várakozó értesítés
+    if (notificationQueue.length === 0) {
+        return;
+    }
+
+    // Következő értesítés kivétele a sorból
+    activeNotification = notificationQueue.shift();
+
+    const popup = document.getElementById("taskPopup");
+    const text = document.getElementById("popupText");
+    const button = document.getElementById("popupContinue");
+
+    text.innerHTML = activeNotification.message;
+
+    button.textContent = activeNotification.buttonText;
+
+    popup.classList.remove("hidden");
+
     startWarningSound();
-    warningBread = bread;
-
-document
-    .getElementById("popupText")
-    .innerHTML =
-    `
-    <div class="popup-bread">
-        🍞${bread.name}
-    </div>
-
-    <div class="popup-step">
-        ${activeWorkflow[bread.currentStep].name}
-    </div>
-
-    <div class="popup-alert">
-        ⏰ Emeld fel a segged, meló van!
-    </div>
-    `;
-    document
-        .getElementById("taskPopup")
-        .classList.remove("hidden");
 }
-function showOvenPopup(bread){
+// Értesítések alaphelyzetbe állítása
+function resetNotifications() {
 
- startWarningSound();
-warningBread = null;
-ovenWarningBread = bread;
+    notificationQueue.length = 0;
+    activeNotification = null;
 
-    document
-        .getElementById("popupText")
-        .innerHTML =
-        `
-        <div class="popup-bread">
-            🔥 Sütő
-        </div>
-
-        <div class="popup-step">
-            ${bread.name}
-        </div>
-
-        <div class="popup-alert">
-            🔥 Kapcsold be a sütőt!
-        </div>
-        `;
-
-    document
-        .getElementById("taskPopup")
-        .classList.remove("hidden");
-		
-		if(ovenWarningBread){
-
-    ovenWarningBread.ovenPreheatStarted = true;
-
+    warningBread = null;
     ovenWarningBread = null;
+    pendingStartBreadId = null;
 
-    saveState();
-    updateOvenPanel();
+    stopWarningSound();
 
-    return;
+    document.getElementById("taskPopup")
+        ?.classList.add("hidden");
+
+    nextBreadAlerts[2].warningShown = false;
+    nextBreadAlerts[2].startShown = false;
+
+    nextBreadAlerts[3].warningShown = false;
+    nextBreadAlerts[3].startShown = false;
 }
+function showStepWarning(bread) {
+
+    queueNotification({
+        type: "step",
+        breadId: bread.id,
+
+        message: `
+            <div class="popup-bread">
+                🍞 ${bread.name}
+            </div>
+
+            <div class="popup-step">
+                ${activeWorkflow[bread.currentStep].name}
+            </div>
+
+            <div class="popup-alert">
+                ⏰ Emeld fel a segged, meló van!
+            </div>
+        `,
+
+        buttonText: "✅ Értettem"
+    });
+
+}
+function showOvenPopup(bread) {
+
+    queueNotification({
+        type: "oven",
+        breadId: bread.id,
+
+        message: `
+            <div class="popup-bread">
+                🔥 Sütő
+            </div>
+
+            <div class="popup-step">
+                ${bread.name}
+            </div>
+
+            <div class="popup-alert">
+                🔥 Kapcsold be a sütőt!
+            </div>
+        `,
+
+        buttonText: "✅ Értettem"
+    });
+
 
 }
 
@@ -333,30 +386,41 @@ ovenWarningBread = bread;
 // KÖVETKEZŐ KENYÉR FIGYELMEZTETÉS
 // ======================
 
-function showNextBreadPopup(breadId, isStart){
+function showNextBreadPopup(breadId, isStart) {
 
-    // Az ablak bezárása ne léptessen kenyeret!
-    warningBread = null;
+    // Csak kiválasztott kenyér kaphat értesítést
+    if (
+        breadId < 2 ||
+        breadId > selectedBreadCount
+    ) {
+        return;
+    }
 
     const message = isStart
         ? "🍞 Kezdheted a kenyér előkészítését!"
         : "🔔 Két perc múlva kezdheted az előkészítést!";
 
-    document.getElementById("popupText").innerHTML = `
-        <div class="popup-bread">
-            🍞 Kenyér #${breadId}
-        </div>
+    queueNotification({
 
-        <div class="popup-alert">
-            ${message}
-        </div>
-    `;
+        type: isStart ? "start" : "warning",
 
-    document
-        .getElementById("taskPopup")
-        .classList.remove("hidden");
+        breadId: breadId,
 
-    startWarningSound();
+        message: `
+            <div class="popup-bread">
+                🍞 Kenyér #${breadId}
+            </div>
+
+            <div class="popup-alert">
+                ${message}
+            </div>
+        `,
+
+        buttonText: isStart
+            ? `▶ Kenyér #${breadId} indítása`
+            : "✅ Értettem"
+
+    });
 }
 
 function playBeep() {
@@ -561,12 +625,33 @@ if (
         activeWorkflow.length - 1;
 
     bread.awaitingCompletion = true;
-
     bread.remainingSeconds = 0;
     bread.stepEndTime = null;
 
+    queueNotification({
+        type: "complete",
+        breadId: bread.id,
+
+        message: `
+            <div class="popup-bread">
+                🍞 Kenyér #${bread.id}
+            </div>
+
+            <div class="popup-alert">
+                ✅ A kenyér elkészült!
+            </div>
+
+            <div class="popup-step">
+                Vedd ki a sütőből!
+            </div>
+        `,
+
+        buttonText: `✅ Kenyér #${bread.id} kész`
+    });
+
     return;
 }
+
 
     bread.remainingSeconds =
         activeWorkflow[
@@ -589,7 +674,9 @@ function resetBread(bread){
     bread.started = false;
 	
 	bread.ovenAlertShown = false;
-
+bread.stepWarningShown = false;
+bread.ovenPreheatStarted = false;
+bread.preheatReminderShown = false;
     bread.completed = false;
 	bread.awaitingCompletion = false;
 }
@@ -699,8 +786,9 @@ function updateNextTask(){
       //  manualNextBtn.style.display =
         //    showManualButton ? "" : "none";
    // }
-	if(manualNextBtn){
-    manualNextBtn.style.display = "";
+if (manualNextBtn) {
+    manualNextBtn.style.display =
+        showManualButton ? "" : "none";
 }
     const countdown =
         document.getElementById(
@@ -905,13 +993,10 @@ for(
 ){
     const step = activeWorkflow[i];
 
-    if(step.type === "manual"){
-        preparationSeconds += 1 * 60;
-    }
-    else{
-        preparationSeconds +=
-            Number(step.duration || 0) * 60;
-    }
+	if(step.type !== "manual"){
+		preparationSeconds +=
+			Number(step.duration || 0) * 60;
+	}
 }
 
     // 3 perc sütőváltás
@@ -933,7 +1018,7 @@ for(
 
 function checkNextBreadSchedule(){
 
-    for(let i = 1; i < breads.length; i++){
+        for(let i = 1; i < Math.min(selectedBreadCount, breads.length); i++){
 
         const previousBread = breads[i - 1];
         const nextBread = breads[i];
@@ -1724,14 +1809,16 @@ if(manualNextBtn){
         "click",
         () => {
 
-const nextBread = getNextBread();
+const nextBread = breads[0];
 
 
 
-           if (
+if (
     !nextBread ||
+    !nextBread.started ||
     nextBread.completed ||
-    nextBread.awaitingCompletion
+    nextBread.awaitingCompletion ||
+    activeWorkflow[nextBread.currentStep]?.type !== "manual"
 ) {
     return;
 }
@@ -1873,28 +1960,57 @@ const popupContinue =
         "popupContinue"
     );
 
-if(popupContinue){
 
-    popupContinue.addEventListener(
-        "click",
-        () => {
-		    stopWarningSound();
-			
-            document
-                .getElementById(
-                    "taskPopup"
-                )
-                .classList.add(
-                    "hidden"
-                );
 
-            if(warningBread){
+if (popupContinue) {
+    popupContinue.addEventListener("click", () => {
 
-                advanceBread(
-                    warningBread
-                );
+        // Az éppen megjelenített értesítés
+        const notification = activeNotification;
 
-                warningBread = null;
+        // Hang leállítása
+        stopWarningSound();
+
+        // Ablak bezárása
+        document.getElementById("taskPopup")
+            .classList.add("hidden");
+
+        // Aktuális értesítés lezárása
+        activeNotification = null;
+
+        // Csak indítási értesítés indíthat kenyeret
+        if (notification?.type === "start") {
+
+            const breadId = notification.breadId;
+
+            const bread = breads.find(
+                b => b.id === breadId
+            );
+
+            if (
+                bread &&
+                breadId >= 2 &&
+                breadId <= selectedBreadCount &&
+                !bread.started &&
+                !bread.completed
+            ) {
+
+                // Második és harmadik kenyér indítása
+                bread.started = true;
+
+                // Első kézi lépés kihagyása
+                bread.currentStep = 1;
+
+                // Első időzített lépés
+                bread.remainingSeconds =
+                    Number(activeWorkflow[1]?.duration || 0) * 60;
+
+                bread.stepEndTime =
+                    bread.remainingSeconds > 0
+                        ? Date.now() + bread.remainingSeconds * 1000
+                        : null;
+
+                bread.stepWarningShown = false;
 
                 saveState();
                 updateNextTask();
@@ -1902,8 +2018,37 @@ if(popupContinue){
                 refreshCards();
             }
         }
+// Sütő bekapcsolásának visszaigazolása
+if (notification?.type === "oven") {
+
+    const bread = breads.find(
+        b => b.id === notification.breadId
     );
+
+    if (bread) {
+        bread.ovenPreheatStarted = true;
+        saveState();
+        updateOvenPanel();
+    }
 }
+// Kenyér befejezésének visszaigazolása
+if (notification?.type === "complete") {
+
+    const breadId = notification.breadId;
+
+    completeBread(breadId);
+}
+        // Régi értesítési állapotok törlése
+        warningBread = null;
+        ovenWarningBread = null;
+        pendingStartBreadId = null;
+
+        // Következő várakozó értesítés
+        showNextNotification();
+
+    });
+}
+
 // ======================
 // ÚJ SÜTÉS GOMB
 // ======================
@@ -1927,9 +2072,11 @@ if (newBakingBtn) {
             }
         }
 resetAllBreads();
+resetNotifications();
 
 // Kenyérszám-választás törlése
 selectedBreadCount = 0;
+
 localStorage.removeItem("selectedBreadCount");
 updateBreadCountButtons();
 
