@@ -201,7 +201,23 @@ function selectRecipePdfFromList(recipeId, path){
 // ======================
 // MENTÉS
 // ======================
+// ======================
+// RECEPT DIAVETÍTÉS KÉPEINEK MENTÉSE
+// ======================
+function updateRecipeSlideshow(recipeId, select) {
 
+    const recipe = recipes.find(
+        r => r.id === recipeId
+    );
+
+    if (!recipe) return;
+
+    recipe.slideshowImages = Array.from(
+        select.selectedOptions
+    ).map(option => option.value);
+
+    saveRecipes();
+}
 function saveRecipes(){
 
     localStorage.setItem(
