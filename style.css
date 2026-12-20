@@ -2079,3 +2079,14 @@ grid-template-columns: 210px 170px;
         display: none;
     }
 }
+/* Következő művelet a felugró ablakban */
+.popup-next-step {
+    margin-top: 12px;
+    padding: 10px;
+    background: #dcfce7;
+    border: 2px solid #16a34a;
+    border-radius: 10px;
+    color: #166534;
+    font-size: 15px;
+    line-height: 1.5;
+}

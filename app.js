@@ -414,6 +414,12 @@ function resetNotifications() {
 }
 function showStepWarning(bread) {
 
+    const currentStep =
+        activeWorkflow[bread.currentStep];
+
+    const nextStep =
+        activeWorkflow[bread.currentStep + 1];
+
     queueNotification({
         type: "step",
         breadId: bread.id,
@@ -425,8 +431,16 @@ function showStepWarning(bread) {
             </div>
 
             <div class="popup-step">
-                ${activeWorkflow[bread.currentStep].name}
+                ⏰ Befejeződő művelet:<br>
+                <strong>${currentStep.name}</strong>
             </div>
+
+            ${nextStep ? `
+                <div class="popup-next-step">
+                    ➡️ Következő művelet:<br>
+                    <strong>${nextStep.name}</strong>
+                </div>
+            ` : ""}
 
             <div class="popup-alert">
                 ⏰ Emeld fel a segged, meló van!
@@ -435,7 +449,6 @@ function showStepWarning(bread) {
 
         buttonText: "✅ Értettem"
     });
-
 }
 function showOvenPopup(bread) {
 
