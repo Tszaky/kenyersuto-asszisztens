@@ -2065,3 +2065,17 @@ grid-template-columns: 210px 170px;
 #bread1 .bread-start-btn.started {
     display: none;
 }
+/* =====================================
+   MUNKAFÁZISOK TÖBBSOROS IGAZÍTÁSA
+   ===================================== */
+
+.bread-card .workflow > div {
+    padding-left: 2em;
+    text-indent: -3.2em;
+}
+/* Kenyérikon elrejtése mobilon */
+@media (max-width: 768px) {
+    .bread-title-icon {
+        display: none;
+    }
+}
