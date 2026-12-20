@@ -674,7 +674,7 @@ function getTotalRemainingMinutes(bread){
 
     }
 
-    return total;
+    return Math.ceil(total);
 }
 // ======================
 // MUNKAFOLYAMAT VEZÉRLÉS

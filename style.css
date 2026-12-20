@@ -1967,3 +1967,101 @@ grid-template-columns: 210px 170px;
     height: 18px;
     accent-color: #75472A;
 }
+
+/* =====================================
+   MOBILOS FELSŐ PANELEK JAVÍTÁSA
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    .right-column {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .right-column > * {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .right-column .next-task {
+        height: auto;
+        min-height: 180px;
+    }
+
+    .oven-panel {
+        width: 100%;
+        min-height: 250px;
+    }
+
+    .oven-row {
+        grid-template-columns: 150px minmax(0, 1fr);
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .oven-row span {
+        overflow-wrap: anywhere;
+    }
+}
+/* =====================================
+   MOBILOS KENYÉRKÁRTYA GOMBOK
+   ===================================== */
+
+/* =====================================
+   MOBILOS KENYÉRKÁRTYA GOMBOK
+   ===================================== */
+
+@media (max-width: 768px) {
+
+    /* Gombok helye a kártyákon */
+    #bread1 .bread-actions,
+    #bread2 .bread-actions,
+    #bread3 .bread-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+
+        width: 100%;
+        margin-top: auto;
+        align-content: end;
+        align-items: center;
+    }
+
+    /* Egységes gombméretek */
+    #bread1 .bread-actions button,
+    #bread2 .bread-actions button,
+    #bread3 .bread-actions button {
+        width: 100%;
+        min-width: 0;
+        height: 30px;
+        padding: 3px 4px;
+        margin: 0;
+
+        font-size: 11px;
+        line-height: 1.1;
+        white-space: nowrap;
+        box-sizing: border-box;
+    }
+
+    /* Indítás és Kézi tovább felül */
+    #bread1 .bread-start-btn,
+    #bread1 .manual-next-btn {
+        grid-column: 1 / -1;
+    }
+
+    /* Kész bal alul */
+    .bread-actions .bread-complete-btn {
+        grid-column: 1;
+    }
+
+    /* Reset jobb alul */
+    .bread-actions .reset-btn {
+        grid-column: 2;
+    }
+}
+/* Elindított kenyér indítógombjának elrejtése */
+#bread1 .bread-start-btn.started {
+    display: none;
+}
