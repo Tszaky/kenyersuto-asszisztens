@@ -2127,9 +2127,10 @@ function rotateSlides(){
         document.getElementById(
             "bread2Image"
         );
-
-    if(img1){
-
+	const img3 =
+		document.getElementById("bread3Image");
+		
+	if(img1){
         img1.src =
             slideshowImages[imageIndex];
 
@@ -2141,7 +2142,10 @@ function rotateSlides(){
             slideshowImages[imageIndex];
 
     }
-
+	if(img3){
+		img3.src =
+			slideshowImages[imageIndex];
+	}	
 }
 
 setInterval(
