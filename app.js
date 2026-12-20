@@ -105,11 +105,12 @@ document.addEventListener("visibilitychange", () => {
 // ======================
 // KÉPEK
 // ======================
-const slideshowImages = [
+let slideshowImages = JSON.parse(
+    localStorage.getItem("selectedBreadImages")
+) || [
     "Hajtogatas_1.png",
     "Hajtogatas_4.png",
-    "Hajtogatas_7.png",
-
+    "Hajtogatas_7.png"
 ];
 const OVEN_PREHEAT_SECONDS = 30 * 60;
 // ======================
