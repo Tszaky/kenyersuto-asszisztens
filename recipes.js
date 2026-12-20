@@ -124,9 +124,9 @@ const pendingRecipeFiles = new Map();
 
 let availableRecipeFiles = {
     images: [],
-    pdfs: []
+    pdfs: [],
+    bakingImages: []
 };
-
 async function loadAvailableRecipeFiles(){
 
     try {
@@ -350,8 +350,33 @@ ${isEditing ? `
                 `).join("")}
 
             </select>
+			
         </label>
-
+		<label>
+			🎞️ Sütésvezérlő diavetítésének képei
+			<select
+				multiple
+				size="5"
+				class="slideshow-image-select"
+				onchange="
+					updateRecipeSlideshow(
+					${recipe.id},
+					this
+				)
+			"
+		>
+			${(availableRecipeFiles.bakingImages || []).map(path => `
+				<option
+					value="${path}"
+						${(recipe.slideshowImages || []).includes(path)
+						? "selected"
+						: ""}
+					>
+						${path.split("/").pop()}
+					</option>
+				`).join("")}
+			</select>
+		</label>
     </div>
 ` : ""}
 
