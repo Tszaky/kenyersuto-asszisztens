@@ -272,6 +272,48 @@ document.getElementById("closeRecipeImagesBtn")
 
         imagePickerRecipeId = null;
     });
+	// ======================
+// RECEPTOLDALI KÉPEK MENTÉSE
+// ======================
+
+document.getElementById("saveRecipeImagesBtn")
+    ?.addEventListener("click", () => {
+
+        if (imagePickerRecipeId === null) return;
+
+        const recipe = recipes.find(
+            r => r.id === imagePickerRecipeId
+        );
+
+        if (!recipe) return;
+
+        // Kipipált képek összegyűjtése
+        const selectedImages = Array.from(
+            document.querySelectorAll(
+                "#recipeImageOptions input[type='checkbox']:checked"
+            )
+        ).map(checkbox => checkbox.value);
+
+        // Legalább egy kép szükséges
+        if (selectedImages.length === 0) {
+            alert("Válassz ki legalább egy képet!");
+            return;
+        }
+
+        // Képek hozzárendelése a recepthez
+        recipe.slideshowImages = selectedImages;
+
+        // Recept mentése
+        saveRecipes();
+
+        // Ablak bezárása
+        document.getElementById("recipeImagePanel")
+            ?.classList.add("hidden");
+
+        imagePickerRecipeId = null;
+
+        alert("✅ A recept diavetítési képei elmentve!");
+    });
 function updateRecipeSlideshow(recipeId, select) {
 
     const recipe = recipes.find(
