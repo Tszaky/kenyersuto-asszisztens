@@ -2061,6 +2061,36 @@ if (breadImageSettingsBtn && breadImagePanel) {
     });
 
 }
+// ======================
+// KIVÁLASZTOTT KÉPEK MENTÉSE
+// ======================
+const saveBreadImagesBtn =
+    document.getElementById("saveBreadImagesBtn");
+
+if (saveBreadImagesBtn && breadImagePanel) {
+    saveBreadImagesBtn.addEventListener("click", () => {
+
+        const selectedImages = Array.from(
+            document.querySelectorAll(
+                "#breadImageOptions input[type='checkbox']:checked"
+            )
+        ).map(checkbox => checkbox.value);
+
+        if (selectedImages.length === 0) {
+            alert("Válassz ki legalább egy képet!");
+            return;
+        }
+
+        localStorage.setItem(
+            "selectedBreadImages",
+            JSON.stringify(selectedImages)
+        );
+
+        breadImagePanel.classList.add("hidden");
+
+        alert("✅ Képek kiválasztása elmentve!");
+    });
+}
 // Képválasztó bezárása
 if (closeBreadImagesBtn && breadImagePanel) {
 
