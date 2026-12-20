@@ -204,6 +204,74 @@ function selectRecipePdfFromList(recipeId, path){
 // ======================
 // RECEPT DIAVETÍTÉS KÉPEINEK MENTÉSE
 // ======================
+// ======================
+// RECEPTOLDALI KÉPVÁLASZTÓ
+// ======================
+
+let imagePickerRecipeId = null;
+
+function openRecipeImagePicker(recipeId) {
+
+    const recipe = recipes.find(
+        r => r.id === recipeId
+    );
+
+    if (!recipe) return;
+
+    imagePickerRecipeId = recipeId;
+
+    const panel =
+        document.getElementById("recipeImagePanel");
+
+    const container =
+        document.getElementById("recipeImageOptions");
+
+    if (!panel || !container) return;
+
+    container.innerHTML = "";
+
+    const images =
+        availableRecipeFiles.bakingImages || [];
+
+    const selected =
+        recipe.slideshowImages || [];
+
+    images.forEach(path => {
+
+        const label = document.createElement("label");
+        label.className = "bread-image-option";
+
+        const img = document.createElement("img");
+        img.src = path;
+        img.alt = path.split("/").pop();
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.value = path;
+        checkbox.checked = selected.includes(path);
+
+        const name = document.createElement("span");
+        name.textContent = path.split("/").pop();
+
+        label.appendChild(img);
+        label.appendChild(checkbox);
+        label.appendChild(name);
+
+        container.appendChild(label);
+    });
+
+    panel.classList.remove("hidden");
+}
+
+// Mégse gomb
+document.getElementById("closeRecipeImagesBtn")
+    ?.addEventListener("click", () => {
+
+        document.getElementById("recipeImagePanel")
+            ?.classList.add("hidden");
+
+        imagePickerRecipeId = null;
+    });
 function updateRecipeSlideshow(recipeId, select) {
 
     const recipe = recipes.find(
@@ -368,31 +436,17 @@ ${isEditing ? `
             </select>
 			
         </label>
-		<label>
-			🎞️ Sütésvezérlő diavetítésének képei
-			<select
-				multiple
-				size="5"
-				class="slideshow-image-select"
-				onchange="
-					updateRecipeSlideshow(
-					${recipe.id},
-					this
-				)
-			"
-		>
-			${(availableRecipeFiles.bakingImages || []).map(path => `
-				<option
-					value="${path}"
-						${(recipe.slideshowImages || []).includes(path)
-						? "selected"
-						: ""}
-					>
-						${path.split("/").pop()}
-					</option>
-				`).join("")}
-			</select>
-		</label>
+<label>
+    🎞️ Sütésvezérlő képei
+
+    <button
+        type="button"
+        class="edit-recipe-btn"
+        onclick="openRecipeImagePicker(${recipe.id})"
+    >
+        🖼️ Képek kiválasztása
+    </button>
+</label>
     </div>
 ` : ""}
 

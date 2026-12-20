@@ -1890,3 +1890,80 @@ justify-content: center;
     font-weight: bold;
 	line-height: 1.2;
 }
+/* Receptoldali képválasztó gomb */
+.recipe-file-selectors .edit-recipe-btn {
+    width: auto;
+    padding: 3px 8px;
+    font-size: 10px;
+    border-radius: 7px;
+    white-space: nowrap;
+}
+/* Receptoldali választók vízszintes elrendezése */
+/* Receptválasztók vízszintes elrendezése */
+
+/* Három választósor egységes igazítása */
+.recipe-file-selectors label {
+    display: grid;
+grid-template-columns: 210px 170px;
+    align-items: center;
+    column-gap: 10px;
+    white-space: nowrap;
+}
+
+/* Legördülő mezők */
+.recipe-file-selectors select {
+    width: 170px;
+    min-width: 0;
+}
+
+/* Képválasztó gomb */
+.recipe-file-selectors .edit-recipe-btn {
+    width: 170px;
+    min-width: 170px;
+    justify-self: start;
+    padding: 4px 10px;
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+/* Mobilon egymás alá kerülnek */
+@media (max-width: 600px) {
+    .recipe-file-selectors label {
+        grid-template-columns: 1fr;
+    }
+}
+/* Receptoldali képek rácsa */
+#recipeImageOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+    margin-bottom: 20px;
+}
+/* Receptoldali képválasztó előnézete */
+
+#recipeImageOptions .bread-image-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px;
+    background: white;
+    border: 1px solid #E8D5B5;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#recipeImageOptions .bread-image-option img {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+#recipeImageOptions .bread-image-option input {
+    width: 18px;
+    height: 18px;
+    accent-color: #75472A;
+}
