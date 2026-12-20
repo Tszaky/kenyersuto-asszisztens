@@ -673,7 +673,7 @@ ${isEditing ? `
             <input
                 type="number"
                 min="0"
-                value="${recipe.oven?.preheatMinutes ?? 40}"
+                value="${recipe.oven?.preheatMinutes ?? 30}"
                 onchange="
                     updateOvenPreheat(
                         ${recipe.id},
@@ -683,7 +683,7 @@ ${isEditing ? `
             >
         ` : `
             <span>
-                ${recipe.oven?.preheatMinutes ?? 40}
+                ${recipe.oven?.preheatMinutes ?? 30}
             </span>
         `}
 
@@ -697,7 +697,7 @@ ${isEditing ? `
             <input
                 type="number"
                 min="0"
-                value="${recipe.oven?.temperature ?? 250}"
+                value="${recipe.oven?.temperature ?? 230}"
                 onchange="
                     updateOvenTemperature(
                         ${recipe.id},
@@ -707,7 +707,7 @@ ${isEditing ? `
             >
         ` : `
             <span>
-                ${recipe.oven?.temperature ?? 250}
+                ${recipe.oven?.temperature ?? 230}
             </span>
         `}
 
