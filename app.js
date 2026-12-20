@@ -1967,7 +1967,110 @@ if(resetAllBtn){
 // ======================
 // DIAVETÍTÉS
 // ======================
+// ======================
+// KENYÉRKÉPEK BEÁLLÍTÁSA
+// ======================
 
+const breadImageSettingsBtn =
+    document.getElementById("breadImageSettingsBtn");
+
+const breadImagePanel =
+    document.getElementById("breadImagePanel");
+
+const closeBreadImagesBtn =
+    document.getElementById("closeBreadImagesBtn");
+
+// ======================
+// KENYÉRKÉPEK BETÖLTÉSE
+// ======================
+
+async function loadBreadImageOptions() {
+
+    const container =
+        document.getElementById("breadImageOptions");
+
+    if (!container) return;
+
+    container.textContent = "Képek betöltése...";
+
+    try {
+
+        const response = await fetch("recept-fajlok.json");
+
+        if (!response.ok) {
+            throw new Error("A képlista nem érhető el.");
+        }
+
+        const data = await response.json();
+
+const images = data.bakingImages;
+
+        container.innerHTML = "";
+
+        if (!Array.isArray(images) || images.length === 0) {
+            container.textContent = "Nincsenek választható képek.";
+            return;
+        }
+
+        images.forEach(path => {
+
+            const label = document.createElement("label");
+            label.className = "bread-image-option";
+
+            const img = document.createElement("img");
+            img.src = path;
+            img.alt = path.split("/").pop();
+
+            const checkbox = document.createElement("input");
+            checkbox.type = "checkbox";
+            checkbox.value = path;
+
+            const name = document.createElement("span");
+            name.textContent = path.split("/").pop();
+
+            label.appendChild(img);
+            label.appendChild(checkbox);
+            label.appendChild(name);
+
+            container.appendChild(label);
+
+        });
+
+    } catch (error) {
+
+        container.textContent =
+            "⚠️ Nem sikerült betölteni a képeket.";
+
+        console.error("Képbetöltési hiba:", error);
+
+    }
+}
+
+// ======================
+// KÉPVÁLASZTÓ MEGNYITÁSA
+// ======================
+
+if (breadImageSettingsBtn && breadImagePanel) {
+
+    breadImageSettingsBtn.addEventListener("click", () => {
+
+        breadImagePanel.classList.remove("hidden");
+
+        loadBreadImageOptions();
+
+    });
+
+}
+// Képválasztó bezárása
+if (closeBreadImagesBtn && breadImagePanel) {
+
+    closeBreadImagesBtn.addEventListener("click", () => {
+
+        breadImagePanel.classList.add("hidden");
+
+    });
+
+}
 let imageIndex = 0;
 
 function rotateSlides(){

@@ -138,6 +138,16 @@
                     alt="Kenyér #1">
 
             </div>
+			<button
+				type="button"
+				id="breadImageSettingsBtn"
+				class="bread-image-settings-btn"
+				title="Diavetítés képeinek beállítása"
+			>
+				🔧
+			</button>
+			
+			
 </div> <!-- bread-left vége -->
 
 <div class="bread-right">
@@ -323,7 +333,35 @@
 </section>
 
 </div>
+<!-- KENYÉRKÉPEK KIVÁLASZTÁSA -->
+<div id="breadImagePanel" class="bread-image-panel hidden">
 
+    <div class="bread-image-panel-content">
+
+        <h3>🖼️ Diavetítés képei</h3>
+
+        <p>
+            Válaszd ki, mely képek jelenjenek meg
+            a kenyérkártyákon.
+        </p>
+
+        <div id="breadImageOptions"></div>
+
+        <div class="bread-image-panel-actions">
+
+            <button type="button" id="saveBreadImagesBtn">
+                💾 Mentés
+            </button>
+
+            <button type="button" id="closeBreadImagesBtn">
+                ❌ Mégse
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 <!-- FELUGRÓ TEENDŐ ABLAK -->
 <div id="taskPopup" class="task-popup hidden">
 

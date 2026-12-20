@@ -1237,7 +1237,172 @@ justify-content: center;
     align-items: stretch;
     min-height: 0;
 }
+/* Kenyérképek beállítása */
+#bread1 {
+    position: relative;
+}
 
+.bread-image-settings-btn {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+
+    width: 28px;
+    height: 28px;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+
+    font-size: 18px;
+    cursor: pointer;
+    opacity: 0.55;
+
+    z-index: 2;
+}
+/* =====================================
+   KENYÉRKÉPEK KIVÁLASZTÓ PANEL
+   ===================================== */
+
+.bread-image-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(0, 0, 0, 0.35);
+    padding: 15px;
+}
+
+/* Panel elrejtése */
+.bread-image-panel.hidden {
+    display: none;
+}
+
+/* Panel tartalma */
+.bread-image-panel-content {
+    width: 100%;
+    max-width: 480px;
+    max-height: 85vh;
+
+    overflow-y: auto;
+
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+
+    padding: 20px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+/* Cím */
+.bread-image-panel-content h3 {
+    color: #4A2B18;
+    font-size: 1.4rem;
+    margin-bottom: 12px;
+}
+
+/* Leírás */
+.bread-image-panel-content p {
+    margin-bottom: 18px;
+    line-height: 1.5;
+}
+
+/* Képek listája */
+#breadImageOptions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    max-height: 350px;
+    overflow-y: auto;
+
+    margin-bottom: 20px;
+}
+
+/* Egy választható kép */
+.bread-image-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px;
+
+    background: white;
+    border: 1px solid #E8D5B5;
+    border-radius: 10px;
+
+    cursor: pointer;
+}
+
+/* Előnézeti kép */
+.bread-image-option img {
+    width: 100%;
+    height: 100px;
+
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* Jelölőnégyzet */
+.bread-image-option input {
+    width: 18px;
+    height: 18px;
+
+    accent-color: #75472A;
+}
+
+/* Alsó gombok */
+.bread-image-panel-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.bread-image-panel-actions button {
+    padding: 10px 20px;
+
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+
+    color: #FFF4E6;
+    border: 2px solid #E8C47A;
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bread-image-panel-actions button:hover {
+    background: #91603C;
+}
+
+/* Mobilos megjelenés */
+@media (max-width: 480px) {
+    #breadImageOptions {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .bread-image-panel-content {
+        padding: 14px;
+    }
+}
+.bread-image-settings-btn:hover {
+    opacity: 1;
+    background: rgba(255, 249, 240, 0.9);
+}
 #bread1 .bread-left,
 #bread1 .bread-right {
     min-width: 0;

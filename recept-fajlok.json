@@ -6,6 +6,15 @@
     "foto/index/kenyér1.jpg",
     "foto/index/Rozsos.png"
   ],
+  
+      "bakingImages": [
+        "foto/lefutas/Hajtogatas_1.png",
+        "foto/lefutas/Hajtogatas_4.png",
+        "foto/lefutas/Hajtogatas_7.png",
+        "foto/lefutas/Pihentetes.png",
+        "foto/lefutas/Sutes_fazekban.png"
+    ],
+    
   "pdfs": [
     "receptek/Dagasztas_nelkuli_rozsos_hutos_verzio.pdf",
     "receptek/Dani.pdf",
