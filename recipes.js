@@ -11,37 +11,37 @@ const defaultRecipes = [
 
         workflow: [
             {
-                name: "1,Tészta összeállítása",
+                name: "1;Tészta összeállítása",
 				type: "manual",
   
             },
 			{
-				name: "2,Gyúrás, dagasztás",
+				name: "2;Gyúrás, dagasztás",
 				type: "timer",
 				duration: 10
 			},
             {
-                name: "3,1.Hajtogatás + Pihentetés",
+                name: "3;1.Hajtogatás + Pihentetés",
 				type: "timer",
                 duration: 35
             },
             {
-                name: "4,2.Hajtogatás + Pihentetés",
+                name: "4;2.Hajtogatás + Pihentetés",
 				type: "timer",
                 duration: 35
             },
 			{
-                name: "5,3.Hajtogatás + Pihentetés szakajtóban",
+                name: "5;3.Hajtogatás + Pihentetés szakajtóban",
 				type: "timer",
                 duration: 35
             },
 			{
-                name: "6,Sütés fedett fazékban",
+                name: "6;Sütés fedett fazékban",
 				type: "baking",
                 duration: 45
             },
 			{
-                name: "7,Sütés rácson",
+                name: "7;Sütés rácson",
 				type: "baking",
                 duration: 10
             }
