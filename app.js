@@ -105,13 +105,25 @@ document.addEventListener("visibilitychange", () => {
 // ======================
 // KÉPEK
 // ======================
-let slideshowImages = JSON.parse(
-    localStorage.getItem("selectedBreadImages")
-) || [
-    "Hajtogatas_1.png",
-    "Hajtogatas_4.png",
-    "Hajtogatas_7.png"
-];
+// ======================
+// RECEPTHEZ TARTOZÓ DIAVETÍTÉS
+// ======================
+
+const savedRecipe = JSON.parse(
+    localStorage.getItem("selectedRecipe")
+);
+
+let slideshowImages =
+    Array.isArray(savedRecipe?.slideshowImages) &&
+    savedRecipe.slideshowImages.length > 0
+        ? [...savedRecipe.slideshowImages]
+        : JSON.parse(
+            localStorage.getItem("selectedBreadImages")
+          ) || [
+            "Hajtogatas_1.png",
+            "Hajtogatas_4.png",
+            "Hajtogatas_7.png"
+          ];
 const OVEN_PREHEAT_SECONDS = 30 * 60;
 // ======================
 // MUNKAFOLYAMAT
