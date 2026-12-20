@@ -2162,7 +2162,7 @@ function rotateSlides(){
 
 setInterval(
     rotateSlides,
-    4000
+    1000
 );
 
 // ======================
