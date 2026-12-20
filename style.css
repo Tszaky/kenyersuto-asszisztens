@@ -341,11 +341,12 @@ background-color: #4A2B18;
 .task-popup {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.6);
+    background: transparent;
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
+    pointer-events: none;
 }
 
 .hidden {
@@ -361,6 +362,11 @@ background-color: #4A2B18;
     text-align: center;
     box-shadow: var(--shadow);
     line-height: 1.6;
+	position: relative;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+	pointer-events: auto;
 }
 
 .popup-bread {

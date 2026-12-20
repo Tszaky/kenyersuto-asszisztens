@@ -15,6 +15,11 @@ const defaultRecipes = [
 				type: "manual",
   
             },
+			{
+				name: "Gyúrás, dagasztás",
+				type: "timer",
+				duration: 10
+			},
             {
                 name: "1. Hajtogatás + Pihentetés",
 				type: "timer",
