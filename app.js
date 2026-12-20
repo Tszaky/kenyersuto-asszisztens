@@ -2086,7 +2086,10 @@ if (saveBreadImagesBtn && breadImagePanel) {
             "selectedBreadImages",
             JSON.stringify(selectedImages)
         );
-
+// Diavetítés frissítése a mentett képekkel
+slideshowImages = selectedImages;
+imageIndex = -1;
+rotateSlides();
         breadImagePanel.classList.add("hidden");
 
         alert("✅ Képek kiválasztása elmentve!");
