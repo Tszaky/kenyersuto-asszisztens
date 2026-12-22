@@ -2867,37 +2867,47 @@ body:has(.recipe-view-card) .return-baking-btn {
     overflow-y: hidden;
     resize: none;
     box-sizing: border-box;
-}/* =====================================
-   RECEPTSZERKESZTŐ - HÁROM BAL OLDALI PANEL
-   DINAMIKUS ELOSZTÁSA
+}
+
+/* =====================================
+   RECEPTSZERKESZTŐ - DINAMIKUS ELRENDEZÉS
    ===================================== */
 
 @media (min-width: 769px) {
 
     .editor-layout {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
         gap: 20px;
         align-items: stretch;
     }
 
+    /* Bal oldali három panel */
     .editor-left {
         display: flex;
         flex-direction: column;
         justify-content: space-between;
+        gap: 20px;
         min-height: 100%;
     }
 
+    /* Bal oldali kártyák */
     .editor-left > .recipe-card {
         margin-top: 0;
         margin-bottom: 0;
     }
 
+    /* Jobb oldali oszlop */
     .editor-right {
+        display: flex;
+        flex-direction: column;
         min-width: 0;
     }
 
+    /* Elkészítési leírás kártyája */
     .editor-right .preparation-editor {
+        flex: 1;
         margin-bottom: 0;
     }
 }
