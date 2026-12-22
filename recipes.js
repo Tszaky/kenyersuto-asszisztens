@@ -406,25 +406,77 @@ openRecipeIds.has(recipe.id)
     `}
 
 </div>
- <div class="recipe-image-wrapper">
-			<a
-                href="${recipe.pdf}"
-                target="_blank"
-                title="Recept megnyitása"
+${Array.isArray(recipe.ingredients) ? `
+
+    <!-- ÚJ TÍPUSÚ RECEPT -->
+    <div
+        class="recipe-ingredients-preview"
+        onclick="viewRecipe(${recipe.id})"
+        title="Teljes recept megtekintése"
+        role="button"
+        tabindex="0"
+        onkeydown="if(event.key==='Enter' || event.key===' '){event.preventDefault();viewRecipe(${recipe.id});}"
+    >
+
+        <h3>🥣 Hozzávalók</h3>
+
+        <ul>
+            ${recipe.ingredients.map(item => `
+                <li>
+                    <span>${item.name}</span>
+                    <strong>${item.amount} g</strong>
+                </li>
+            `).join("")}
+
+            <li>
+                <span>💧 Víz</span>
+                <strong>
+                    ${(
+                        recipe.ingredients
+                            .filter(item =>
+                                item.name.toLowerCase().includes("liszt")
+                            )
+                            .reduce((sum, item) =>
+                                sum + Number(item.amount), 0
+                            )
+                        * Number(recipe.hydration || 0) / 100
+                    ).toFixed(0)} g
+                </strong>
+            </li>
+        </ul>
+
+        <div class="recipe-hydration">
+            Hidratáció: ${recipe.hydration ?? 0}%
+        </div>
+
+        <div class="recipe-preview-link">
+            📖 Kattints a teljes recept megtekintéséhez!
+        </div>
+
+    </div>
+
+` : `
+
+    <!-- RÉGI PDF-ES RECEPT -->
+    <div class="recipe-image-wrapper">
+        <a
+            href="${recipe.pdf}"
+            target="_blank"
+            title="Recept megnyitása"
+        >
+            <img
+                src="${recipe.image}"
+                alt="${recipe.name}"
+                class="recipe-image"
             >
 
-                <img
-                    src="${recipe.image}"
-                    alt="${recipe.name}"
-                    class="recipe-image"
-                >
+            <div class="recipe-image-overlay">
+                📄 Receptért kattints a képre
+            </div>
+        </a>
+    </div>
 
-                <div class="recipe-image-overlay">
-                    📄 Receptért kattints a képre
-                </div>
-
-            </a>
-</div>		
+`}	
 ${isEditing ? `
     <div class="recipe-file-selectors">
 
@@ -478,6 +530,10 @@ ${isEditing ? `
             </select>
 			
         </label>
+		
+	
+		
+		
 <label>
     🎞️ Sütésvezérlő képei
 
@@ -489,6 +545,7 @@ ${isEditing ? `
         🖼️ Képek kiválasztása
     </button>
 </label>
+
     </div>
 ` : ""}
 
@@ -1063,21 +1120,16 @@ function resetRecipes(){
 
 
 // ======================
-// ESEMÉNYKEZELŐK
+// ÚJ RECEPT - SZERKESZTŐ MEGNYITÁSA
 // ======================
-
 const newRecipeBtn =
-    document.getElementById(
-        "newRecipeBtn"
-    );
+    document.getElementById("newRecipeBtn");
 
-if(newRecipeBtn){
-
-    newRecipeBtn.addEventListener(
-        "click",
-        addRecipe
-    );
-
+if (newRecipeBtn) {
+    newRecipeBtn.addEventListener("click", () => {
+        sessionStorage.removeItem("editingRecipeId");
+        window.location.href = "recept-szerkeszto.html";
+    });
 }
 
 
@@ -1133,20 +1185,16 @@ location.href = "sutes.html";
     location.href = "sutes.html";
 
 }
-function toggleRecipeEdit(recipeId){
+function toggleRecipeEdit(recipeId) {
 
-    const wasEditing =
-        editingRecipeId === recipeId;
+    // A szerkesztendő recept azonosítója
+    sessionStorage.setItem(
+        "editingRecipeId",
+        recipeId
+    );
 
-    if(wasEditing){
-        saveRecipes();
-        editingRecipeId = null;
-    }
-    else{
-        editingRecipeId = recipeId;
-    }
-
-    renderRecipes();
+    // Receptszerkesztő megnyitása
+    window.location.href = "recept-szerkeszto.html";
 }
 function previewRecipeImage(recipeId, file){
 
@@ -1343,3 +1391,17 @@ updateBakingStatus();
 
 // Frissítés másodpercenként
 setInterval(updateBakingStatus, 1000);
+// ======================
+// RECEPT MEGTEKINTÉSE
+// ======================
+function viewRecipe(recipeId) {
+
+    // Kiválasztott recept azonosítójának mentése
+    sessionStorage.setItem(
+        "viewRecipeId",
+        recipeId
+    );
+
+    // Receptnézet megnyitása
+    window.location.href = "recept-nezet.html";
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>📖 Recept megtekintése</title>
+    <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+<div class="recipe-container">
+
+    <!-- FEJLÉC -->
+    <div class="recipe-header"></div>
+
+    <!-- VISSZA A RECEPTEKHEZ -->
+    <div class="return-baking-bar">
+        <a href="index.html" class="return-baking-btn">
+            📖 Vissza a receptekhez
+        </a>
+    </div>
+
+<!-- RECEPT TARTALMA -->
+<div class="recipe-view-card">
+
+    <!-- RECEPT NEVE -->
+    <h2 id="viewRecipeName" class="recipe-view-title">
+        Recept betöltése...
+    </h2>
+
+    <!-- KÉTOSZLOPOS ELRENDEZÉS -->
+    <div class="recipe-view-layout">
+
+        <!-- BAL OLDAL -->
+        <div class="recipe-view-section">
+            <h3>🥣 Hozzávalók</h3>
+            <div id="viewIngredients"></div>
+        </div>
+
+        <!-- JOBB OLDAL -->
+        <div class="recipe-view-section">
+            <h3>📖 Ahogy én csinálom</h3>
+            <div id="viewInstructions"></div>
+        </div>
+<!-- SÜTŐBEÁLLÍTÁSOK -->
+<!-- SÜTŐBEÁLLÍTÁSOK -->
+<div class="recipe-view-section">
+
+    <h3>🔥 Sütőbeállítások</h3>
+
+    <p>
+        Előmelegítés:
+        <strong id="viewPreheat">-</strong> perc
+    </p>
+
+    <p>
+        Hőmérséklet:
+        <strong id="viewTemperature">-</strong> °C
+    </p>
+
+</div>
+
+<!-- MUNKAFOLYAMAT -->
+<div class="recipe-view-section">
+
+    <h3>⚙️ Munkafolyamat</h3>
+
+    <div id="viewWorkflow"></div>
+
+</div>
+
+</div> <!-- recipe-view-layout vége -->
+    </div>
+
+</div>
+
+</div>
+
+<script>
+// ======================
+// RECEPT BETÖLTÉSE
+// ======================
+function loadRecipeView() {
+
+    const recipeId =
+        sessionStorage.getItem("viewRecipeId");
+
+    const recipes = JSON.parse(
+        localStorage.getItem("recipes")
+    ) || [];
+
+    const recipe = recipes.find(
+        r => String(r.id) === recipeId
+    );
+
+    if (!recipe) {
+        document.getElementById("viewRecipeName")
+            .textContent = "Recept nem található";
+        return;
+    }
+
+    // Recept neve
+    document.getElementById("viewRecipeName")
+        .textContent = "🍞 " + recipe.name;
+
+    // Hozzávalók
+    const ingredientsContainer =
+        document.getElementById("viewIngredients");
+
+    ingredientsContainer.innerHTML = "";
+
+    if (Array.isArray(recipe.ingredients)) {
+
+        const list = document.createElement("ul");
+
+        recipe.ingredients.forEach(item => {
+            const li = document.createElement("li");
+            li.textContent =
+                `${item.name}: ${item.amount} g`;
+            list.appendChild(li);
+        });
+
+        // Víz kiszámítása
+        const totalFlour = recipe.ingredients
+            .filter(item =>
+                item.name.toLowerCase().includes("liszt")
+            )
+            .reduce((sum, item) =>
+                sum + Number(item.amount), 0
+            );
+
+        const hydration = Number(recipe.hydration) || 0;
+        const water = totalFlour * hydration / 100;
+
+        const waterItem = document.createElement("li");
+        waterItem.textContent =
+            `💧 Víz: ${water.toFixed(0)} g`;
+
+        list.appendChild(waterItem);
+        ingredientsContainer.appendChild(list);
+
+        const hydrationInfo =
+            document.createElement("p");
+
+        hydrationInfo.textContent =
+            `Hidratáció: ${hydration}%`;
+
+        ingredientsContainer.appendChild(hydrationInfo);
+    }
+
+    // Elkészítési leírás
+    document.getElementById("viewInstructions")
+        .textContent =
+            recipe.instructions || "Nincs leírás megadva.";
+			
+	// ======================
+// SÜTŐBEÁLLÍTÁSOK BETÖLTÉSE
+// ======================
+document.getElementById("viewPreheat")
+    .textContent =
+        recipe.oven?.preheatMinutes ?? 40;
+
+document.getElementById("viewTemperature")
+    .textContent =
+        recipe.oven?.temperature ?? 250;
+	
+// ======================
+// MUNKAFOLYAMAT BETÖLTÉSE
+// ======================
+const workflowContainer =
+    document.getElementById("viewWorkflow");
+
+workflowContainer.innerHTML = "";
+
+if (Array.isArray(recipe.workflow)) {
+
+    recipe.workflow.forEach(step => {
+
+        const row = document.createElement("div");
+        row.className = "recipe-view-workflow-row";
+
+        const icon =
+            step.type === "manual" ? "🔧" :
+            step.type === "baking" ? "🔥" : "⏳";
+
+        row.textContent =
+            `${icon} ${step.name} ${
+                step.type === "manual"
+                    ? ""
+                    : "(" + (step.duration ?? 0) + " perc)"
+            }`;
+
+        workflowContainer.appendChild(row);
+    });
+}	
+}
+
+// ======================
+// INDÍTÁS
+// ======================
+console.log("Receptnézet JavaScript elindult");
+
+loadRecipeView();
+
+</script>
+
+</body>
+</html>

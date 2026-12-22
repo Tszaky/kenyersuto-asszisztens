@@ -2114,3 +2114,861 @@ grid-template-columns: 210px 170px;
         margin: 0;
     }
 }
+/* =====================================
+   RECEPTSZERKESZTŐ - KÉT OSZLOP
+   ===================================== */
+
+.editor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+    align-items: start;
+}
+
+.editor-left,
+.editor-right {
+    min-width: 0;
+}
+
+.editor-left .ingredients-editor {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+/* Mobil és tablet */
+
+@media (max-width: 1024px) {
+    .editor-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - ELKÉSZÍTÉSI LEÍRÁS
+   ===================================== */
+
+.preparation-editor {
+    width: 100%;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.preparation-editor h2 {
+    color: #4A2B18;
+    margin-bottom: 15px;
+}
+
+.preparation-editor textarea {
+    width: 100%;
+    min-height: 430px;
+    flex: 1;
+    padding: 15px;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #4A2B18;
+    background: #FFF9F0;
+    border: 1px solid #E8C47A;
+    border-radius: 12px;
+    resize: vertical;
+    box-sizing: border-box;
+}
+
+.preparation-editor textarea:focus {
+    outline: 2px solid #C89542;
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - MŰVELETEK
+   ===================================== */
+.workflow-editor {
+    width: 100%;
+    margin-top: 20px;
+
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 15px;
+}
+
+.workflow-editor h2 {
+    color: #4A2B18;
+    margin-bottom: 15px;
+}
+
+.editor-workflow-row {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        65px
+        85px
+        30px
+        30px;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.editor-workflow-row input,
+.editor-workflow-row select {
+    min-width: 0;
+    padding: 5px;
+    border: 1px solid #B8A99A;
+    border-radius: 6px;
+}
+
+.editor-workflow-row button {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    background: #75472A;
+    color: white;
+    border: 2px solid #E8C47A;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .editor-workflow-row {
+        grid-template-columns: 1fr 60px 75px;
+    }
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - SÜTŐBEÁLLÍTÁSOK
+   ===================================== */
+
+.editor-oven-settings {
+    margin-top: 25px;
+    padding: 15px;
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 12px;
+}
+
+.editor-oven-settings h3 {
+    color: #4A2B18;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.editor-oven-row {
+    display: grid;
+    grid-template-columns: 190px 80px;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.editor-oven-row label {
+    font-weight: bold;
+    color: #4A2B18;
+}
+
+.editor-oven-row input {
+    width: 80px;
+    padding: 6px;
+    border: 1px solid #B8A99A;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 16px;
+}
+
+@media (max-width: 480px) {
+    .editor-oven-row {
+        grid-template-columns: 1fr 80px;
+    }
+}
+
+/* =====================================
+   MŰVELETI PANEL - BELSŐ ARANY KERET
+   ===================================== */
+
+/* Külső kártya keret nélkül */
+.workflow-editor {
+    border: none;
+    padding: 15px 20px;
+}
+
+/* Belső arany keret */
+.workflow-editor #editorWorkflowList {
+    border: 2px solid #E8C47A;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+/* Sütőbeállítások a keret folytatásaként */
+.workflow-editor .editor-oven-settings {
+    margin-top: 0;
+    border: 2px solid #E8C47A;
+    border-top: none;
+    border-radius: 0 0 14px 14px;
+    padding: 20px 15px;
+    background: transparent;
+}
+
+/* Cím a keret fölött */
+.workflow-editor h2 {
+    margin-bottom: 12px;
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - EGYSÉGES KERETEK
+   ===================================== */
+
+/* Hozzávalók belső kerete */
+.ingredients-editor .ingredients-panel {
+    border: 2px solid #E8C47A;
+    border-radius: 14px;
+    padding: 15px;
+    background: transparent;
+}
+
+/* Elkészítési leírás kerete */
+.preparation-editor textarea {
+    border: 2px solid #E8C47A;
+    border-radius: 14px;
+}
+/* =====================================
+   HOZZÁVALÓK - EGY SORBAN
+   ===================================== */
+
+.ingredients-editor .ingredient-row {
+    display: grid;
+    grid-template-columns:
+        minmax(130px, 1fr)
+        150px
+        65px
+        34px
+        34px;
+    gap: 6px;
+    align-items: center;
+    width: 100%;
+}
+
+/* Hozzávaló neve */
+.ingredients-editor .ingredient-row > input[type="text"] {
+    width: 100%;
+    min-width: 0;
+}
+
+/* Mennyiségállító */
+.ingredients-editor .ingredient-row .number-control {
+    display: flex;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ingredients-editor .ingredient-row .number-control input {
+    width: 70px;
+    min-width: 0;
+}
+
+/* Liszt jelölő */
+.ingredients-editor .ingredient-row label {
+    white-space: nowrap;
+}
+
+/* Mobilos elrendezés */
+@media (max-width: 600px) {
+    .ingredients-editor .ingredient-row {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+    }
+
+    .ingredients-editor .ingredient-row > input[type="text"] {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =====================================
+   HOZZÁVALÓK - EGYSÉGES BELSŐ KERET
+   ===================================== */
+
+/* A korábbi külön keret megszüntetése */
+.ingredients-editor .ingredients-panel {
+    border: none;
+    padding: 0;
+}
+
+/* A teljes hozzávalópanel belső kerete */
+.ingredients-editor {
+    position: relative;
+}
+
+/* Hozzávalók és hidratáció közös kerete */
+.ingredients-editor .ingredients-panel,
+.ingredients-editor .hydration-row {
+    background: transparent;
+}
+/* =====================================
+   HOZZÁVALÓK - KÖZÖS ARANY KERET
+   ===================================== */
+
+.ingredients-inner {
+    border: 2px solid #E8C47A;
+    border-radius: 14px;
+    padding: 15px;
+    background: transparent;
+}
+
+.ingredients-editor .ingredients-panel {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+/* Hidratáció és víz egymás mellett */
+
+.hydration-water-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+}
+
+.hydration-water-row .hydration-row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    padding: 10px 0;
+    margin-top: 10px;
+    background: transparent;
+}
+
+/* Mobilon egymás alá kerülnek */
+
+@media (max-width: 480px) {
+    .hydration-water-row {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   HIDRATÁCIÓ ÉS VÍZ - EGY SORBAN
+   ===================================== */
+
+.hydration-water-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: 25px;
+    flex-wrap: wrap;
+}
+
+.hydration-water-row .hydration-row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.hydration-water-row .number-control {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.hydration-water-row .number-control input {
+    width: 55px;
+    height: 25px;
+    font-size: 13px;
+}
+
+.hydration-water-row .number-control button {
+    width: 22px;
+    height: 25px;
+    padding: 0;
+    font-size: 12px;
+}
+/* =====================================
+   HOZZÁVALÓK - KOMPAKT SOROK
+   ===================================== */
+
+.ingredients-editor .ingredient-row {
+    display: grid;
+    grid-template-columns: 210px 115px 28px 28px;
+    gap: 5px;
+    justify-content: start;
+    align-items: center;
+}
+
+/* Hozzávaló neve */
+.ingredients-editor .ingredient-row > input[type="text"] {
+    width: 210px;
+}
+
+/* Mennyiségállító */
+.ingredients-editor .ingredient-row .number-control {
+    display: flex;
+    width: 115px;
+    gap: 3px;
+}
+
+.ingredients-editor .ingredient-row .number-control input {
+    width: 60px;
+    min-width: 0;
+}
+
+/* Plusz és kuka */
+.ingredients-editor .ingredient-row > button {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    padding: 0;
+    justify-self: start;
+    align-self: center;
+}
+@media (min-width: 769px) {
+    .editor-layout {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - MENTÉS GOMB
+   ===================================== */
+
+.editor-save-bar {
+    display: flex;
+    justify-content: center;
+    margin: 20px auto 30px;
+}
+/* =====================================
+   RECEPT - HOZZÁVALÓK ELŐNÉZETE
+   ===================================== */
+
+.recipe-ingredients-preview {
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    color: #4A2B18;
+    transition: box-shadow 0.2s;
+}
+
+.recipe-ingredients-preview:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.18);
+}
+
+.recipe-ingredients-preview h3 {
+    margin-bottom: 15px;
+}
+
+.recipe-ingredients-preview ul {
+    list-style: none;
+    padding: 0;
+}
+
+.recipe-ingredients-preview li {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid #E8D5B5;
+}
+
+.recipe-hydration {
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.recipe-preview-link {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 14px;
+    font-style: italic;
+    color: #91603C;
+}
+/* =====================================
+   RECEPTNÉZET - RÉGI RECEPTKÖNYV
+   ===================================== */
+
+.recipe-view-card {
+    background: #FFF9F0;
+    border-radius: 28px;
+    padding: 25px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* Recept neve */
+.recipe-view-title {
+    background: linear-gradient(
+        180deg,
+        #75472A 0%,
+        #4A2B18 100%
+    );
+    color: #FFF4E6;
+    border: 3px solid #E8C47A;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Két oszlop */
+.recipe-view-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+}
+
+/* Belső panelek */
+.recipe-view-section {
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 300px;
+}
+
+/* Panelcímek */
+.recipe-view-section h3 {
+    color: #4A2B18;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+/* Hozzávalólista */
+#viewIngredients ul {
+    list-style: none;
+    padding: 0;
+}
+
+#viewIngredients li {
+    padding: 8px 0;
+    border-bottom: 1px solid #E8D5B5;
+    font-family: Georgia, serif;
+}
+
+#viewIngredients p {
+    margin-top: 20px;
+    font-weight: bold;
+    color: #75472A;
+}
+
+/* Elkészítési leírás */
+#viewInstructions {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    color: #4A2B18;
+}
+
+/* Mobil és tablet */
+@media (max-width: 768px) {
+    .recipe-view-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .recipe-view-card {
+        padding: 15px;
+        border-radius: 0;
+    }
+
+    .recipe-view-section {
+        min-height: 0;
+    }
+
+    .recipe-view-title {
+        font-size: 22px;
+    }
+}
+/* RECEPTNÉZET - MUNKAFOLYAMAT */
+
+.recipe-view-workflow-row {
+    padding: 8px 0;
+    border-bottom: 1px solid #E8D5B5;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    color: #4A2B18;
+}
+/* =====================================
+   RECEPTNÉZET - RÉGI RECEPTKÖNYV
+   BAL OLDALI PANELEK
+   ===================================== */
+
+@media (min-width: 769px) {
+
+    .recipe-view-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        align-items: start;
+    }
+
+    /* Hozzávalók */
+    .recipe-view-layout > .recipe-view-section:nth-child(1) {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    /* Elkészítési leírás */
+    .recipe-view-layout > .recipe-view-section:nth-child(2) {
+        grid-column: 2;
+        grid-row: 1 / span 3;
+    }
+
+    /* Sütőbeállítások */
+    .recipe-view-layout > .recipe-view-section:nth-child(3) {
+        grid-column: 1;
+        grid-row: 3;
+    }
+
+    /* Munkafolyamat */
+    .recipe-view-layout > .recipe-view-section:nth-child(4) {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+}
+/* =====================================
+   RECEPTNÉZET - DINAMIKUS ELRENDEZÉS
+   ===================================== */
+
+@media (min-width: 769px) {
+
+    .recipe-view-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-areas:
+            "ingredients instructions"
+            "workflow instructions"
+            "oven instructions";
+
+        grid-template-rows:
+            auto 1fr auto;
+
+        gap: 15px;
+
+        align-items: stretch;
+    }
+
+    /* Hozzávalók - legfelül */
+    .recipe-view-layout > .recipe-view-section:nth-child(1) {
+        grid-area: ingredients;
+        align-self: start;
+    }
+
+    /* Elkészítési leírás - teljes jobb oldal */
+    .recipe-view-layout > .recipe-view-section:nth-child(2) {
+        grid-area: instructions;
+        align-self: stretch;
+    }
+
+    /* Sütőbeállítások - legalul */
+    .recipe-view-layout > .recipe-view-section:nth-child(3) {
+        grid-area: oven;
+        align-self: end;
+    }
+
+    /* Munkafolyamat - középen */
+    .recipe-view-layout > .recipe-view-section:nth-child(4) {
+        grid-area: workflow;
+        align-self: center;
+    }
+}
+/* =====================================
+   RECEPTNÉZET - KÉZÍRÁSOS LEÍRÁS
+   ===================================== */
+
+#viewInstructions {
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.9;
+    color: #4A2B18;
+}
+/* =====================================
+   RECEPTNÉZET - KÉZÍRÁSOS TARTALOM
+   ===================================== */
+
+/* Hozzávalók */
+#viewIngredients {
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    color: #4A2B18;
+}
+
+/* Munkafolyamat */
+#viewWorkflow {
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    color: #4A2B18;
+}
+
+/* Sütőbeállítások */
+.recipe-view-section p {
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.8;
+    color: #4A2B18;
+}
+/* =====================================
+   RECEPTNÉZET - VISSZA GOMB KÖZÉPRE
+   ===================================== */
+
+body:has(.recipe-view-card) .return-baking-bar {
+    justify-content: center;
+}
+
+body:has(.recipe-view-card) .return-baking-btn {
+    margin: 0;
+}
+/* =====================================
+   RECEPTNÉZET - KÉZÍRÁSOS CÍMEK
+   ===================================== */
+
+.recipe-view-title,
+.recipe-view-section h3 {
+    font-family: "Segoe Print", "Comic Sans MS", cursive;
+    font-style: italic;
+    font-weight: bold;
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - DINAMIKUS MAGASSÁG
+   ===================================== */
+
+.preparation-editor {
+    height: auto;
+    min-height: 0;
+}
+
+.preparation-editor textarea {
+    height: auto;
+    min-height: 430px;
+    overflow-y: hidden;
+    resize: none;
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - MAGASSÁG JAVÍTÁSA
+   ===================================== */
+
+.preparation-editor textarea {
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 430px;
+    max-height: none;
+    overflow-y: hidden;
+    resize: none;
+    box-sizing: border-box;
+}/* =====================================
+   RECEPTSZERKESZTŐ - HÁROM BAL OLDALI PANEL
+   DINAMIKUS ELOSZTÁSA
+   ===================================== */
+
+@media (min-width: 769px) {
+
+    .editor-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: stretch;
+    }
+
+    .editor-left {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 100%;
+    }
+
+    .editor-left > .recipe-card {
+        margin-top: 0;
+        margin-bottom: 0;
+    }
+
+    .editor-right {
+        min-width: 0;
+    }
+
+    .editor-right .preparation-editor {
+        margin-bottom: 0;
+    }
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - VÉGSŐ FINOMÍTÁSOK
+   ===================================== */
+
+/* Recept neve - középre igazítás */
+.editor-layout ~ .recipe-card .recipe-info,
+.recipe-container > .recipe-card .recipe-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 60px;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+/* Receptnév beviteli mező */
+.recipe-container > .recipe-card .recipe-info input {
+    font-size: 18px;
+    padding: 6px 10px;
+    border-radius: 8px;
+}
+
+/* Bal oldali kártyák egységes sarkai */
+.editor-left > .recipe-card {
+    border-radius: 24px;
+}
+
+/* Sütőbeállítások külön kártyája */
+.editor-left > .editor-oven-settings {
+    border-radius: 24px;
+}
+
+/* Jobb oldali kártya */
+.editor-right > .recipe-card {
+    border-radius: 24px;
+}
+/* RECEPTSZERKESZTŐ - BARNA SÁV KÖZÉPRE */
+
+.recipe-container > .recipe-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.recipe-container > .recipe-card .recipe-info {
+    margin: 0;
+}
+/* RECEPTSZERKESZTŐ - SAJÁT FEJLÉC */
+
+.recipe-header.editor-header {
+    background-image: url("design/fejlec-szerkeszto.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1536 / 308;
+}
+/* =====================================
+   RECEPTSZERKESZTŐ - SÜTŐBEÁLLÍTÁSOK
+   BELSŐ ARANYKERET
+   ===================================== */
+
+.editor-left .editor-oven-settings .editor-oven-inner {
+    border: 2px solid #E8C47A;
+    border-radius: 14px;
+    padding: 15px;
+}

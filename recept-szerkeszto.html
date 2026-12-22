@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="hu">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>📖 Receptek</title>
+
+    <link rel="stylesheet"
+          href="style.css?v=3">
+
+</head>
+
+<body>
+
+<div class="recipe-container">
+
+<div class="recipe-header editor-header">
+
+        <h1>📖 Receptek</h1>
+
+        <p>
+            Receptek, munkafolyamatok és jegyzetek.
+        </p>
+
+
+
+    </div>
+
+
+<!-- VISSZA A FOLYAMATBAN LÉVŐ SÜTÉSHEZ -->
+<!-- SÜTÉS ÁLLAPOTSÁV -->
+<div class="return-baking-bar">
+
+<a
+    href="index.html"
+    id="returnToBakingBtn"
+    class="return-baking-btn"
+>
+    📖 Receptek
+</a>
+
+
+<div
+    id="bakingStatus"
+    class="baking-status"
+    role="status"
+    aria-live="off"
+>
+    Nincs aktív kenyér
+</div>
+
+</div> <!-- return-baking-bar vége -->
+
+<!-- RECEPTSZERKESZTŐ -->
+<div class="recipe-card">
+
+    <div class="recipe-info">
+        ✏️ Recept neve:
+        <input
+            type="text"
+            id="editorRecipeName"
+            placeholder="Add meg a recept nevét"
+        >
+    </div>
+
+</div>
+<!-- RECEPTSZERKESZTŐ KÉTOSZLOPOS ELRENDEZÉS -->
+<div class="editor-layout">
+
+    <div class="editor-left">
+<!-- HOZZÁVALÓK PANEL -->
+<div class="recipe-card ingredients-editor">
+
+    <h2>🥣 Hozzávalók</h2>
+<div class="ingredients-inner">
+    <div class="ingredients-panel" id="ingredientsList"></div>
+<div class="hydration-water-row">
+    <div class="hydration-row">
+        <label>Hidratáció (%)</label>
+
+        <div class="number-control">
+            <button type="button" onclick="changeHydration(-1)">◀</button>
+
+            <input
+                type="number"
+                id="hydration"
+                value="80"
+                min="0"
+            >
+
+            <button type="button" onclick="changeHydration(1)">▶</button>
+        </div>
+    </div>
+
+    <div class="hydration-row">
+        <label>💧 Víz (g)</label>
+
+        <div class="number-control calculated">
+            <input
+                type="number"
+                id="water"
+                readonly
+            >
+        </div>
+		</div> <!-- ingredients-inner vége -->
+    </div>
+	</div>
+</div>
+<!-- MŰVELETEK ÖSSZEGZÉSE -->
+<div class="recipe-card workflow-editor">
+
+    <h2>⚙️ Műveletek összegzése</h2>
+	
+<div id="editorWorkflowList"></div>
+
+
+</div> <!-- workflow-editor vége -->
+<!-- SÜTŐBEÁLLÍTÁSOK -->
+<div class="recipe-card editor-oven-settings">
+
+    <h3>🔥 Sütőbeállítások</h3>
+<div class="editor-oven-inner">
+
+
+    <div class="editor-oven-row">
+        <label for="editorPreheat">
+            Előmelegítés (perc):
+        </label>
+
+        <input
+            type="number"
+            id="editorPreheat"
+            min="0"
+            value="40"
+        >
+    </div>
+
+    <div class="editor-oven-row">
+        <label for="editorTemperature">
+            Hőmérséklet (°C):
+        </label>
+
+        <input
+            type="number"
+            id="editorTemperature"
+            min="0"
+            value="250"
+        >
+    </div>
+	</div>
+
+</div>
+    </div> <!-- editor-left vége -->
+
+<!-- ELKÉSZÍTÉSI LEÍRÁS -->
+<div class="editor-right">
+
+    <div class="recipe-card preparation-editor">
+
+        <h2>📖 Ahogy én csinálom</h2>
+
+<textarea
+    id="recipeInstructions"
+    placeholder="Írd ide a recept elkészítésének lépéseit..."
+    oninput="autoResizeInstructions()"
+></textarea>
+
+    </div>
+
+</div>
+
+</div> <!-- editor-layout vége -->
+<!-- RECEPT MENTÉSE -->
+<div class="editor-save-bar">
+    <button
+        type="button"
+        id="saveEditorRecipeBtn"
+        class="new-recipe-btn"
+    >
+        💾 Recept mentése
+    </button>
+</div>
+<!-- RECEPTOLDALI DIAVETÍTÉS KÉPVÁLASZTÓ -->
+
+<div id="recipeImagePanel"
+     class="bread-image-panel hidden">
+
+    <div class="bread-image-panel-content">
+
+        <h3>🖼️ Diavetítés képei</h3>
+
+        <p>
+            Válaszd ki a recepthez tartozó
+            diavetítés képeit.
+        </p>
+
+        <div id="recipeImageOptions"></div>
+
+        <div class="bread-image-panel-actions">
+
+            <button type="button"
+                    id="saveRecipeImagesBtn">
+                💾 Mentés
+            </button>
+
+            <button type="button"
+                    id="closeRecipeImagesBtn">
+                ❌ Mégse
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- A receptszerkesztő saját JavaScriptje később kerül ide -->
+<script>
+
+// ======================
+// HOZZÁVALÓK ADATAI
+// ======================
+
+let ingredients = [
+    { name: "BL80 búzaliszt", amount: 500, isFlour: true },
+    { name: "Rozsliszt", amount: 500, isFlour: true },
+    { name: "Só", amount: 15, isFlour: false },
+    { name: "Friss élesztő", amount: 12.5, isFlour: false }
+];
+
+// ======================
+// HOZZÁVALÓK MEGJELENÍTÉSE
+// ======================
+
+function renderIngredients() {
+
+    const container = document.getElementById("ingredientsList");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    ingredients.forEach((ingredient, index) => {
+
+        const row = document.createElement("div");
+        row.className = "ingredient-row";
+
+        row.innerHTML = `
+            <input
+                type="text"
+                value="${ingredient.name}"
+                onchange="updateIngredientName(${index}, this.value)"
+                placeholder="Hozzávaló neve"
+            >
+
+            <div class="number-control">
+                <button type="button"
+                    onclick="changeIngredientAmount(${index}, -1)">◀</button>
+
+                <input
+                    type="number"
+                    min="0"
+                    step="0.5"
+                    value="${ingredient.amount}"
+                    onchange="updateIngredientAmount(${index}, this.value)"
+                >
+
+                <button type="button"
+                    onclick="changeIngredientAmount(${index}, 1)">▶</button>
+            </div>
+
+
+
+            <button type="button"
+                onclick="addIngredient(${index})">➕</button>
+
+            <button type="button"
+                onclick="deleteIngredient(${index})">🗑️</button>
+        `;
+
+        container.appendChild(row);
+    });
+
+    updateWater();
+}
+
+// ======================
+// HOZZÁVALÓ HOZZÁADÁSA
+// ======================
+
+function addIngredient(index) {
+
+    ingredients.splice(index + 1, 0, {
+        name: "",
+        amount: 0,
+        isFlour: false
+    });
+
+    renderIngredients();
+}
+
+// ======================
+// HOZZÁVALÓ TÖRLÉSE
+// ======================
+
+function deleteIngredient(index) {
+
+    ingredients.splice(index, 1);
+
+    renderIngredients();
+}
+
+// ======================
+// NÉV MÓDOSÍTÁSA
+// ======================
+
+function updateIngredientName(index, value) {
+
+    ingredients[index].name = value;
+
+    // Automatikus lisztfelismerés
+    ingredients[index].isFlour =
+        value.toLowerCase().includes("liszt");
+
+    // Lista és vízmennyiség frissítése
+    renderIngredients();
+}
+
+// ======================
+// MENNYISÉG MÓDOSÍTÁSA
+// ======================
+
+function updateIngredientAmount(index, value) {
+
+    ingredients[index].amount =
+        Math.max(0, Number(value) || 0);
+
+    updateWater();
+}
+
+// ======================
+// NYÍLGOMBOK
+// ======================
+
+function changeIngredientAmount(index, change) {
+
+    ingredients[index].amount = Math.max(
+        0,
+        Number(
+            (ingredients[index].amount + change).toFixed(2)
+        )
+    );
+
+    renderIngredients();
+}
+
+// ======================
+// LISZT JELÖLÉSE
+// ======================
+
+function toggleFlour(index, checked) {
+
+    ingredients[index].isFlour = checked;
+
+    updateWater();
+}
+
+// ======================
+// HIDRATÁCIÓ
+// ======================
+
+function changeHydration(change) {
+
+    const input = document.getElementById("hydration");
+
+    input.value = Math.max(
+        0,
+        (Number(input.value) || 0) + change
+    );
+
+    updateWater();
+}
+
+// ======================
+// VÍZ SZÁMÍTÁSA
+// ======================
+
+function updateWater() {
+
+    const totalFlour = ingredients
+        .filter(item =>
+			item.name.toLowerCase().includes("liszt")
+			)
+        .reduce((sum, item) => sum + item.amount, 0);
+
+    const hydration =
+        Number(document.getElementById("hydration").value) || 0;
+
+    const water = totalFlour * hydration / 100;
+
+    document.getElementById("water").value =
+        Number(water.toFixed(2));
+}
+
+// ======================
+// KÉZZEL BEÍRT HIDRATÁCIÓ
+// ======================
+
+document.getElementById("hydration")
+    .addEventListener("input", updateWater);
+
+// ======================
+// INDÍTÁS
+// ======================
+
+renderIngredients();
+// ======================
+// MŰVELETEK ADATAI
+// ======================
+
+let editorWorkflow = [
+    {
+        name: "Tészta összeállítása",
+        duration: 0,
+        type: "manual"
+    }
+];
+
+// ======================
+// MŰVELETEK MEGJELENÍTÉSE
+// ======================
+
+function renderEditorWorkflow() {
+
+    const container =
+        document.getElementById("editorWorkflowList");
+
+    if (!container) return;
+
+    container.innerHTML = "";
+
+    editorWorkflow.forEach((step, index) => {
+
+        const row = document.createElement("div");
+        row.className = "editor-workflow-row";
+
+        row.innerHTML = `
+            <input
+                type="text"
+                value="${step.name}"
+                onchange="updateEditorStepName(${index}, this.value)"
+            >
+
+            <input
+                type="number"
+                min="0"
+                value="${step.duration}"
+                onchange="updateEditorStepDuration(${index}, this.value)"
+            >
+
+            <select
+                onchange="updateEditorStepType(${index}, this.value)"
+            >
+                <option value="manual"
+                    ${step.type === "manual" ? "selected" : ""}>
+                    🔧
+                </option>
+
+                <option value="timer"
+                    ${step.type === "timer" ? "selected" : ""}>
+                    ⏳
+                </option>
+
+                <option value="baking"
+                    ${step.type === "baking" ? "selected" : ""}>
+                    🔥
+                </option>
+            </select>
+
+            <button type="button"
+                onclick="addEditorStep(${index})">➕</button>
+
+            <button type="button"
+                onclick="deleteEditorStep(${index})">🗑️</button>
+        `;
+
+        container.appendChild(row);
+    });
+}
+
+// ======================
+// ÚJ MŰVELET
+// ======================
+
+function addEditorStep(index) {
+
+    editorWorkflow.splice(index + 1, 0, {
+        name: "Új művelet",
+        duration: 0,
+        type: "timer"
+    });
+
+    renderEditorWorkflow();
+}
+
+// ======================
+// MŰVELET TÖRLÉSE
+// ======================
+
+function deleteEditorStep(index) {
+
+    if (editorWorkflow.length <= 1) {
+        alert("Legalább egy műveletnek maradnia kell!");
+        return;
+    }
+
+    editorWorkflow.splice(index, 1);
+
+    renderEditorWorkflow();
+}
+
+// ======================
+// MŰVELET NEVE
+// ======================
+
+function updateEditorStepName(index, value) {
+    editorWorkflow[index].name = value;
+}
+
+// ======================
+// MŰVELET IDŐTARTAMA
+// ======================
+
+function updateEditorStepDuration(index, value) {
+    editorWorkflow[index].duration =
+        Math.max(0, Number(value) || 0);
+}
+
+// ======================
+// MŰVELET TÍPUSA
+// ======================
+
+function updateEditorStepType(index, value) {
+    editorWorkflow[index].type = value;
+}
+
+// ======================
+// MŰVELETI PANEL INDÍTÁSA
+// ======================
+
+renderEditorWorkflow();
+
+// ======================
+// MEGLÉVŐ RECEPT BETÖLTÉSE
+// ======================
+function loadRecipeForEditing() {
+
+    // Szerkesztendő recept azonosítója
+    const editingId =
+        sessionStorage.getItem("editingRecipeId");
+
+    // Új recept esetén nincs mit betölteni
+    if (!editingId) return;
+
+    // Mentett receptek
+    const savedRecipes =
+        JSON.parse(localStorage.getItem("recipes")) || [];
+
+    // Kiválasztott recept megkeresése
+    const recipe = savedRecipes.find(
+        r => String(r.id) === editingId
+    );
+
+    if (!recipe) return;
+
+    // Recept nevének betöltése
+    document.getElementById("editorRecipeName").value =
+        recipe.name || "";
+		
+// ======================
+// MŰVELETEK BETÖLTÉSE
+// ======================
+if (Array.isArray(recipe.workflow) &&
+    recipe.workflow.length > 0) {
+
+    editorWorkflow = recipe.workflow.map(step => ({
+        name: step.name || "",
+        duration: Number(step.duration) || 0,
+        type: step.type || "timer"
+    }));
+
+    renderEditorWorkflow();
+	}	
+	// ======================
+// SÜTŐBEÁLLÍTÁSOK BETÖLTÉSE
+// ======================
+if (recipe.oven) {
+
+    document.getElementById("editorPreheat").value =
+        recipe.oven.preheatMinutes ?? 40;
+
+    document.getElementById("editorTemperature").value =
+        recipe.oven.temperature ?? 250;
+}
+// ======================
+// HOZZÁVALÓK BETÖLTÉSE
+// ======================
+if (Array.isArray(recipe.ingredients)) {
+
+    ingredients = recipe.ingredients.map(item => ({
+        name: item.name || "",
+        amount: Number(item.amount) || 0,
+        isFlour: item.isFlour === true
+    }));
+
+    renderIngredients();
+}
+
+// ======================
+// HIDRATÁCIÓ BETÖLTÉSE
+// ======================
+if (recipe.hydration !== undefined) {
+
+    document.getElementById("hydration").value =
+        recipe.hydration;
+
+    updateWater();
+}
+// ======================
+// ELKÉSZÍTÉSI LEÍRÁS BETÖLTÉSE
+// ======================
+const instructionsField =
+    document.getElementById("recipeInstructions");
+
+instructionsField.value = recipe.instructions || "";
+
+// Magasság igazítása a betöltött szöveghez
+// ======================
+// LEÍRÁS AUTOMATIKUS MAGASSÁGA
+// ======================
+
+autoResizeInstructions();
+}
+
+// ======================
+// RECEPT BETÖLTÉSÉNEK INDÍTÁSA
+// ======================
+// ======================
+// LEÍRÁS AUTOMATIKUS MAGASSÁGA
+// ======================
+function autoResizeInstructions() {
+
+    const textarea =
+        document.getElementById("recipeInstructions");
+
+    if (!textarea) return;
+
+    // Először visszaállítjuk a magasságot
+    textarea.style.height = "auto";
+
+    // A teljes szöveg magasságához igazítjuk
+    requestAnimationFrame(() => {
+        textarea.style.height =
+            textarea.scrollHeight + "px";
+    });
+}
+loadRecipeForEditing();
+
+// ======================
+// RECEPT MENTÉSE
+// ======================
+document.getElementById("saveEditorRecipeBtn")
+    .addEventListener("click", () => {
+
+    // Recept neve
+    const name = document.getElementById(
+        "editorRecipeName"
+    ).value.trim();
+
+    if (!name) {
+        alert("Add meg a recept nevét!");
+        return;
+    }
+
+    // Mentett receptek
+    const recipes = JSON.parse(
+        localStorage.getItem("recipes")
+    ) || [];
+
+    // Szerkesztett recept azonosítója
+    const editingId =
+        sessionStorage.getItem("editingRecipeId");
+
+    // Meglévő recept keresése
+    let recipe = editingId
+        ? recipes.find(r => String(r.id) === editingId)
+        : null;
+
+    // Új recept létrehozása
+    if (!recipe) {
+        recipe = {
+            id: Date.now(),
+            image: "foto/index/alap.png",
+            pdf: "",
+            slideshowImages: []
+        };
+
+        recipes.push(recipe);
+    }
+
+    // Adatok mentése
+    recipe.name = name;
+
+    recipe.ingredients = ingredients.map(item => ({
+        name: item.name,
+        amount: item.amount,
+        isFlour: item.isFlour
+    }));
+
+    recipe.hydration = Number(
+        document.getElementById("hydration").value
+    );
+
+    recipe.workflow = editorWorkflow.map(step => ({
+        name: step.name,
+        duration: step.duration,
+        type: step.type
+    }));
+
+    recipe.oven = {
+        preheatMinutes: Number(
+            document.getElementById("editorPreheat").value
+        ),
+        temperature: Number(
+            document.getElementById("editorTemperature").value
+        )
+    };
+
+    recipe.instructions =
+        document.getElementById(
+            "recipeInstructions"
+        ).value;
+
+    // Mentés a böngészőbe
+    localStorage.setItem(
+        "recipes",
+        JSON.stringify(recipes)
+    );
+
+    // Szerkesztési állapot törlése
+    sessionStorage.removeItem("editingRecipeId");
+
+    alert("✅ Recept sikeresen elmentve!");
+
+    // Vissza a receptekhez
+    window.location.href = "index.html";
+});
+</script>
+</body>
+</html>
+
