@@ -11,37 +11,37 @@ const defaultRecipes = [
 
         workflow: [
             {
-                name: "1,Tészta összeállítása",
+                name: "1;Tészta összeállítása",
 				type: "manual",
   
             },
 			{
-				name: "2,Gyúrás, dagasztás",
+				name: "2;Gyúrás, dagasztás",
 				type: "timer",
 				duration: 10
 			},
             {
-                name: "3,1.Hajtogatás + Pihentetés",
+                name: "3;1.Hajtogatás + Pihentetés",
 				type: "timer",
                 duration: 35
             },
             {
-                name: "4,2.Hajtogatás + Pihentetés",
+                name: "4;2.Hajtogatás + Pihentetés",
 				type: "timer",
                 duration: 35
             },
 			{
-                name: "5,3.Hajtogatás + Pihentetés szakajtóban",
+                name: "5;3.Hajtogatás + Pihentetés szakajtóban",
 				type: "timer",
                 duration: 35
             },
 			{
-                name: "6,Sütés fedett fazékban",
+                name: "6;Sütés fedett fazékban",
 				type: "baking",
                 duration: 45
             },
 			{
-                name: "7,Sütés rácson",
+                name: "7;Sütés rácson",
 				type: "baking",
                 duration: 10
             }
@@ -730,7 +730,7 @@ ${isEditing ? `
             <input
                 type="number"
                 min="0"
-                value="${recipe.oven?.preheatMinutes ?? 40}"
+                value="${recipe.oven?.preheatMinutes ?? 30}"
                 onchange="
                     updateOvenPreheat(
                         ${recipe.id},
@@ -740,7 +740,7 @@ ${isEditing ? `
             >
         ` : `
             <span>
-                ${recipe.oven?.preheatMinutes ?? 40}
+                ${recipe.oven?.preheatMinutes ?? 30}
             </span>
         `}
 
@@ -754,7 +754,7 @@ ${isEditing ? `
             <input
                 type="number"
                 min="0"
-                value="${recipe.oven?.temperature ?? 250}"
+                value="${recipe.oven?.temperature ?? 230}"
                 onchange="
                     updateOvenTemperature(
                         ${recipe.id},
@@ -764,7 +764,7 @@ ${isEditing ? `
             >
         ` : `
             <span>
-                ${recipe.oven?.temperature ?? 250}
+                ${recipe.oven?.temperature ?? 230}
             </span>
         `}
 
@@ -1391,6 +1391,7 @@ updateBakingStatus();
 
 // Frissítés másodpercenként
 setInterval(updateBakingStatus, 1000);
+
 // ======================
 // RECEPT MEGTEKINTÉSE
 // ======================
@@ -1405,3 +1406,5 @@ function viewRecipe(recipeId) {
     // Receptnézet megnyitása
     window.location.href = "recept-nezet.html";
 }
+
+
