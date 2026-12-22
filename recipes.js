@@ -4,48 +4,84 @@
 
 const defaultRecipes = [
     {
-        id: 1,
-        name: "Dagasztás nélküli rozsos",
-        image: "foto/index/index1.png",
-        pdf: "receptek/Dagasztas_nelkuli_rozsos_hutos_verzio.pdf",
-
-        workflow: [
+        "id": 1,
+        "slideshowImages": [],
+        "name": "Rozsos kenyér, gyenge 3 óra alatt",
+        "ingredients": [
             {
-                name: "1;Tészta összeállítása",
-				type: "manual",
-  
-            },
-			{
-				name: "2;Gyúrás, dagasztás",
-				type: "timer",
-				duration: 10
-			},
-            {
-                name: "3;1.Hajtogatás + Pihentetés",
-				type: "timer",
-                duration: 35
+                "name": "BL80 búzaliszt",
+                "amount": 500,
+                "isFlour": true
             },
             {
-                name: "4;2.Hajtogatás + Pihentetés",
-				type: "timer",
-                duration: 35
+                "name": "Rozsliszt",
+                "amount": 125,
+                "isFlour": true
             },
-			{
-                name: "5;3.Hajtogatás + Pihentetés szakajtóban",
-				type: "timer",
-                duration: 35
+            {
+                "name": "Só",
+                "amount": 15,
+                "isFlour": false
             },
-			{
-                name: "6;Sütés fedett fazékban",
-				type: "baking",
-                duration: 45
+            {
+                "name": "Friss élesztő",
+                "amount": 12.5,
+                "isFlour": false
             },
-			{
-                name: "7;Sütés rácson",
-				type: "baking",
-                duration: 10
+            {
+                "name": "2 ek olaj",
+                "amount": null,
+                "isFlour": false
+            },
+            {
+                "name": "1 közepes méretű burgonya",
+                "amount": null,
+                "isFlour": false
             }
-        ]
+        ],
+        "hydration": 72,
+        "workflow": [
+            {
+                "name": "1;Tészta összeállítása",
+                "duration": 0,
+                "type": "manual"
+            },
+            {
+                "name": "2;Gyúrás, dagasztás",
+                "duration": 10,
+                "type": "timer"
+            },
+            {
+                "name": "3;1.hajtogatás + pihentetés",
+                "duration": 32,
+                "type": "timer"
+            },
+            {
+                "name": "4;2.hajtogatás + pihentetés",
+                "duration": 32,
+                "type": "timer"
+            },
+            {
+                "name": "5;3.hajtogatás + Szakajtós kelesztés",
+                "duration": 32,
+                "type": "timer"
+            },
+            {
+                "name": "6;Sütés fedett fazékban",
+                "duration": 45,
+                "type": "baking"
+            },
+            {
+                "name": "7;Sütés rácson",
+                "duration": 10,
+                "type": "baking"
+            }
+        ],
+        "oven": {
+            "preheatMinutes": 30,
+            "temperature": 230
+        },
+        "instructions": "Fogok egy közepes méretű burgonyát, becsomagolom vizes törlőpapírba, és mehet a mikróba 4 percre. \nKimérem a langyosvizet, a keverőtálba. Belemorzsolom az élesztőt. (igen, a vízbe) \nEgy másik tálba kimérem a liszteket, és a sót, beleteszem a tört főtt burgonyát majd összekeverem. \nÖssze öntöm a kettőt a keverőtálba, majd fakanállal összekeverem. Most mehet a gépi munka. Kb. 5 percig kevertetem. \nKiöntöm a lisztezett deszkára, majd körbe gurgatom. Ezután megemelem, és mint az olaszok a pizza tésztát, kinyújtom. De lehet deszkán is. \nA kilós kenyér tésztáját kb. 60x60 cm-re, majd először 3-ba hajtom, majd mindig kicsit visszahúzva, hogy szoros legyen feltekerem, és letakarom konyharuhával. \nJön az első pihentetés, ami ~30perc Ha letelt a 30 perc, jöhet a \nmásodik nyújtás, feltekerés, és pihentetés. Ha megint letelt a 30 perc, jöhet a harmadik nyújtás, de itt már nem csak feltekerem, hanem megformázom a szakajtós kelesztéshez. \nEzután mehet a rizsliszttel kilisztezett szakajtóba. Így pihen további 30 percet. \nSütőedényt tegyük a sütőbe, kapcsoljuk be a sütőnket, és állítsuk 230°c-ra. Edénnyel együtt melegszik. Alsó-felső sütés, légekeverés nélkül. \nHa letelt a harmadik 30 perc, még a szakajtóban beszórom rizsliszttel.(Azért a rizsliszt, mert az nem sül rá) Ráterítem a sütőpapírt, majd megfordítom, így kezembe marad a tészta. \nLeteszem a deszkára, bevágom a tetejét, hogy tudjon rendesen tágulni, aztán a sütőpapír sarkait összefogva, mehet a fazékba. Lespriccelem vízzel, lefedem, és mehet 45 percre a sütőbe.\nHa letelt a 45 perc, kiöntöm a fazékból, lesöpröm róla a rizslisztet, majd még 10 percre mehet vissza a sütőbe. \nKözben egy vágódeszkára két fakanalat fektetek.\nEzekre megy majd a kenyerünk. Így át tudja járni a levegő. Letakarjuk konyharuhával, és hagyjuk kihűlni. (Mondom, hagyjuk kihűlni! Még a csücskét sem!)\nJó étvágyat\n"
     }
 ];
 
@@ -59,7 +95,29 @@ let recipes =
         localStorage.getItem("recipes")
     ) ||
     structuredClone(defaultRecipes);
+// ======================
+// ALAPRECEPT VÉDELME ÉS SORRENDJE
+// ======================
 
+// Az első recept mindig létezzen
+if (!recipes.some(recipe => recipe.id === 1)) {
+    recipes.unshift(
+        structuredClone(defaultRecipes[0])
+    );
+}
+
+// Az alaprecept mindig legfelül legyen
+recipes.sort((a, b) => {
+    if (a.id === 1) return -1;
+    if (b.id === 1) return 1;
+    return 0;
+});
+
+// A sorrend mentése
+localStorage.setItem(
+    "recipes",
+    JSON.stringify(recipes)
+);
 
 // ======================
 // DOM ELEMEK
@@ -424,7 +482,11 @@ ${Array.isArray(recipe.ingredients) ? `
             ${recipe.ingredients.map(item => `
                 <li>
                     <span>${item.name}</span>
-                    <strong>${item.amount} g</strong>
+                    <strong>
+    ${item.amount == null || item.amount === ""
+        ? ""
+        : item.amount + " g"}
+</strong>
                 </li>
             `).join("")}
 

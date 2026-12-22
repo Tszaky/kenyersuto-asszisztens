@@ -226,10 +226,11 @@
 // ======================
 
 let ingredients = [
-    { name: "BL80 búzaliszt", amount: 500, isFlour: true },
-    { name: "Rozsliszt", amount: 500, isFlour: true },
-    { name: "Só", amount: 15, isFlour: false },
-    { name: "Friss élesztő", amount: 12.5, isFlour: false }
+    {
+        name: "",
+        amount: null,
+        isFlour: false
+    }
 ];
 
 // ======================
@@ -293,13 +294,11 @@ function renderIngredients() {
 // ======================
 
 function addIngredient(index) {
-
     ingredients.splice(index + 1, 0, {
         name: "",
-        amount: 0,
+        amount: null,
         isFlour: false
     });
-
     renderIngredients();
 }
 
@@ -308,7 +307,11 @@ function addIngredient(index) {
 // ======================
 
 function deleteIngredient(index) {
-
+	    // Legalább egy hozzávalósor mindig maradjon
+if (ingredients.length <= 1) {
+    alert("🥣 Legalább egy hozzávalónak maradnia kell!");
+    return;
+}
     ingredients.splice(index, 1);
 
     renderIngredients();
@@ -335,13 +338,13 @@ function updateIngredientName(index, value) {
 // ======================
 
 function updateIngredientAmount(index, value) {
-
     ingredients[index].amount =
-        Math.max(0, Number(value) || 0);
+        value.trim() === ""
+            ? null
+            : Math.max(0, Number(value) || 0);
 
     updateWater();
 }
-
 // ======================
 // NYÍLGOMBOK
 // ======================
@@ -400,7 +403,7 @@ function updateWater() {
     const hydration =
         Number(document.getElementById("hydration").value) || 0;
 
-    const water = totalFlour * hydration / 100;
+    const water = Math.round(totalFlour * hydration / 100);
 
     document.getElementById("water").value =
         Number(water.toFixed(2));
@@ -455,13 +458,16 @@ function renderEditorWorkflow() {
                 onchange="updateEditorStepName(${index}, this.value)"
             >
 
-            <input
-                type="number"
-                min="0"
-                value="${step.duration}"
-                onchange="updateEditorStepDuration(${index}, this.value)"
-            >
-
+            ${step.type === "manual" ? `
+				<span></span>
+			` : `
+				<input
+					type="number"
+					min="0"
+					value="${step.duration}"
+					onchange="updateEditorStepDuration(${index}, this.value)"
+				>
+			`}
             <select
                 onchange="updateEditorStepType(${index}, this.value)"
             >
@@ -613,7 +619,9 @@ if (Array.isArray(recipe.ingredients)) {
 
     ingredients = recipe.ingredients.map(item => ({
         name: item.name || "",
-        amount: Number(item.amount) || 0,
+amount: item.amount == null || item.amount === ""
+    ? null
+    : Number(item.amount),
         isFlour: item.isFlour === true
     }));
 
@@ -653,19 +661,29 @@ autoResizeInstructions();
 // LEÍRÁS AUTOMATIKUS MAGASSÁGA
 // ======================
 function autoResizeInstructions() {
-
     const textarea =
         document.getElementById("recipeInstructions");
 
     if (!textarea) return;
 
-    // Először visszaállítjuk a magasságot
     textarea.style.height = "auto";
 
-    // A teljes szöveg magasságához igazítjuk
     requestAnimationFrame(() => {
         textarea.style.height =
             textarea.scrollHeight + "px";
+
+        // Gépeléskor a kurzor környéke maradjon látható
+        if (document.activeElement === textarea) {
+            const cursorAtEnd =
+                textarea.selectionStart === textarea.value.length;
+
+            if (cursorAtEnd) {
+                window.scrollTo({
+                    top: document.documentElement.scrollHeight,
+                    behavior: "instant"
+                });
+            }
+        }
     });
 }
 loadRecipeForEditing();
@@ -759,6 +777,81 @@ document.getElementById("saveEditorRecipeBtn")
     // Vissza a receptekhez
     window.location.href = "index.html";
 });
+// ======================
+// SÜTÉS ÁLLAPOTÁNAK FIGYELÉSE
+// ======================
+function updateBakingStatus() {
+
+    const status =
+        document.getElementById("bakingStatus");
+
+    if (!status) return;
+
+    const savedState =
+        localStorage.getItem("breadState");
+
+    if (!savedState) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    let breads;
+
+    try {
+        breads = JSON.parse(savedState);
+    } catch (error) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    if (!Array.isArray(breads)) return;
+
+    const activeBreads = breads.filter(bread =>
+        bread.started && !bread.completed
+    );
+
+    if (activeBreads.length === 0) {
+        status.textContent = "Nincs aktív kenyér";
+        return;
+    }
+
+    const timedBreads = activeBreads
+        .filter(bread =>
+            Number(bread.stepEndTime) > 0
+        )
+        .sort((a, b) =>
+            Number(a.stepEndTime) -
+            Number(b.stepEndTime)
+        );
+
+    if (timedBreads.length === 0) {
+        status.textContent = "🔧 Kézi műveletre vár";
+        return;
+    }
+
+    const nextBread = timedBreads[0];
+
+    const remainingSeconds = Math.max(
+        0,
+        Math.ceil(
+            (Number(nextBread.stepEndTime) - Date.now()) / 1000
+        )
+    );
+
+    const minutes = Math.floor(remainingSeconds / 60);
+    const seconds = remainingSeconds % 60;
+
+    status.textContent =
+        `🥖 Kenyér #${nextBread.id} ⏳ ` +
+        String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+}
+
+// Első frissítés
+updateBakingStatus();
+
+// Frissítés másodpercenként
+setInterval(updateBakingStatus, 1000);
 </script>
 </body>
 </html>

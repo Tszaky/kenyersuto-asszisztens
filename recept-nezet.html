@@ -117,7 +117,9 @@ function loadRecipeView() {
         recipe.ingredients.forEach(item => {
             const li = document.createElement("li");
             li.textContent =
-                `${item.name}: ${item.amount} g`;
+    item.amount == null || item.amount === ""
+        ? item.name
+        : `${item.name}: ${item.amount} g`;
             list.appendChild(li);
         });
 
