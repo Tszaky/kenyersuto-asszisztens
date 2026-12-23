@@ -34,27 +34,34 @@
 
 <!-- VISSZA A FOLYAMATBAN LÉVŐ SÜTÉSHEZ -->
 <!-- SÜTÉS ÁLLAPOTSÁV -->
+<!-- FELSŐ NAVIGÁCIÓS SÁV -->
 <div class="return-baking-bar">
 
-<a
-    href="sutes.html"
-    id="returnToBakingBtn"
-    class="return-baking-btn"
->
-    🥖 Sütöde
-</a>
+    <!-- BAL OLDAL: SÜTÖDE -->
+    <a
+        href="sutes.html"
+        id="returnToBakingBtn"
+        class="return-baking-btn">
+        🥖 Sütöde
+    </a>
 
+    <!-- KÖZÉP: IDŐSZÁMLÁLÓ -->
+    <div
+        id="bakingStatus"
+        class="baking-status"
+        role="status"
+        aria-live="off">
+        Nincs aktív kenyér
+    </div>
 
-<div
-    id="bakingStatus"
-    class="baking-status"
-    role="status"
-    aria-live="off"
->
-    Nincs aktív kenyér
+    <!-- JOBB OLDAL: PÉKMŰHELY -->
+    <a
+        href="pekmuhely.html"
+        class="return-baking-btn">
+        📖 Pékműhely
+    </a>
+
 </div>
-
-</div> <!-- return-baking-bar vége -->
 
 <div id="recipesContainer"></div>
 <div id="recipesContainer"></div>

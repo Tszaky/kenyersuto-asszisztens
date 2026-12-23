@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Pékműhely - Jegyzet szerkesztése</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="recipe-container">
+
+    <!-- FEJLÉC -->
+    <header class="recipe-header pekmuhely-header">
+        <h1>Pékműhely</h1>
+    </header>
+
+    <!-- VISSZA GOMB -->
+    <div class="return-baking-bar">
+        <a href="pekmuhely.html"
+           class="return-baking-btn">
+            ⬅️ Vissza a Pékműhelyhez
+        </a>
+    </div>
+
+    <!-- SZERKESZTŐ -->
+    <div class="recipe-card">
+
+        <div class="recipe-info">
+            📝 Jegyzet szerkesztése
+        </div>
+<div class="pekmuhely-title-editor">
+
+    <label for="noteTitle">
+        📖 Jegyzet címe:
+    </label>
+
+    <input
+        type="text"
+        id="noteTitle"
+        placeholder="Add meg a jegyzet címét..."
+    >
+
+</div>
+        <div class="pekmuhely-editor">
+
+    <!-- FORMÁZÓ ESZKÖZTÁR -->
+    <div class="pekmuhely-toolbar">
+
+        <button type="button"
+                onclick="formatNote('bold')"
+                title="Félkövér">
+            <b>F</b>
+        </button>
+
+        <button type="button"
+                onclick="formatNote('italic')"
+                title="Dőlt">
+            <i>D</i>
+        </button>
+
+        <button type="button"
+                onclick="formatNote('underline')"
+                title="Aláhúzott">
+            <u>A</u>
+        </button>
+
+        <button type="button"
+                onclick="formatNote('insertUnorderedList')"
+                title="Felsorolás">
+            ☷
+        </button>
+
+        <button type="button"
+                onclick="formatNote('insertOrderedList')"
+                title="Számozott lista">
+            1.
+        </button>
+<!-- KÉP BESZÚRÁSA -->
+<button
+    type="button"
+    id="insertImageBtn"
+    title="Kép beszúrása">
+    🖼️
+</button>
+
+<input
+    type="file"
+    id="noteImageInput"
+    accept="image/*"
+    style="display:none">
+
+    </div>
+
+    <!-- SZERKESZTHETŐ TERÜLET -->
+    <div
+        id="noteEditor"
+        contenteditable="true"
+        spellcheck="true">
+    </div>
+
+</div>
+
+    </div>
+
+    <!-- MENTÉS -->
+    <div class="editor-save-bar">
+        <button
+            id="saveNoteBtn"
+            class="new-recipe-btn">
+            💾 Jegyzet mentése
+        </button>
+    </div>
+
+</div>
+
+<script src="pekmuhely-szerkeszto.js"></script>
+
+</body>
+</html>

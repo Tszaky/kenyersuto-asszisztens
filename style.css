@@ -2982,3 +2982,148 @@ body:has(.recipe-view-card) .return-baking-btn {
     border-radius: 14px;
     padding: 15px;
 }
+/* =====================================
+   PÉKMŰHELY - SZÖVEGSZERKESZTŐ
+   ===================================== */
+
+.pekmuhely-editor {
+    width: 100%;
+    margin-top: 20px;
+}
+
+.pekmuhely-toolbar {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-radius: 12px 12px 0 0;
+}
+
+.pekmuhely-toolbar button {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #75472A;
+    color: white;
+    border: 1px solid #E8C47A;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+#noteEditor {
+    min-height: 400px;
+    padding: 20px;
+    background: #FFF9F0;
+    border: 2px solid #E8C47A;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.6;
+    outline: none;
+}
+
+/* Szerkesztőoldali kártya */
+.recipe-container > .recipe-card:has(.pekmuhely-editor) {
+    display: block;
+    width: 100%;
+}
+/* =====================================
+   PÉKMŰHELY - JEGYZET CÍME
+   ===================================== */
+
+.pekmuhely-title-editor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 10px;
+}
+
+.pekmuhely-title-editor label {
+    font-weight: bold;
+    color: #4A2B18;
+    white-space: nowrap;
+}
+
+.pekmuhely-title-editor input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    font-size: 18px;
+    border: 2px solid #E8C47A;
+    border-radius: 8px;
+    background: #FFF9F0;
+}
+/* =====================================
+   RECEPTEK - HÁROMRÉSZES NAVIGÁCIÓ
+   ===================================== */
+
+body:has(#recipesContainer) .return-baking-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 15px;
+}
+
+/* Sütöde balra */
+body:has(#recipesContainer) #returnToBakingBtn {
+    justify-self: start;
+    margin-left: 0;
+}
+
+/* Időszámláló középre */
+body:has(#recipesContainer) #bakingStatus {
+    justify-self: center;
+    margin: 0;
+}
+
+/* Pékműhely jobbra */
+body:has(#recipesContainer) .return-baking-bar a:last-child {
+    justify-self: end;
+    margin: 0;
+}
+
+/* Mobilos elrendezés */
+@media (max-width: 600px) {
+    body:has(#recipesContainer) .return-baking-bar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    body:has(#recipesContainer) #bakingStatus {
+        grid-column: 1 / -1;
+        grid-row: 1;
+    }
+}
+/* Pékműhely - navigációs gombok */
+body:has(#notesContainer) .return-baking-bar {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+body:has(#notesContainer) .return-baking-btn:first-child {
+    margin-left: 0;
+}
+
+body:has(#notesContainer) .return-baking-btn:last-child {
+    margin-right: 0;
+}
+/* =====================================
+   PÉKMŰHELY - SAJÁT FEJLÉC
+   ===================================== */
+
+.recipe-header.pekmuhely-header {
+    background-image: url("design/fejlec-pekmuhely.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+/* =====================================
+   PÉKMŰHELY - KÉPEK KÖRBEFUTTATÁSA
+   ===================================== */
+
+#noteEditor {
+    display: flow-root;
+}

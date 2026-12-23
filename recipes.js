@@ -434,6 +434,7 @@ function renderRecipes(){
 <details
     class="recipe-card"
     data-id="${recipe.id}"
+	draggable="${recipe.id !== 1}"
 ${
 openRecipeIds.has(recipe.id)
         ? "open"
@@ -441,8 +442,13 @@ openRecipeIds.has(recipe.id)
 }
 >
 <summary>
+    ${recipe.id === 1 ? "" : `
+        <span class="recipe-drag-handle"
+              title="Recept áthelyezése">
+            ☰
+        </span>
+    `}
     🍞 ${recipe.name}
-
 </summary>
     <div class="recipe-layout">
 
@@ -871,6 +877,93 @@ ${isEditing ? `
         `;
     });
 }
+// ======================
+// RECEPTEK FOGD ÉS VIDD
+// ======================
+
+let draggedRecipeId = null;
+
+// Húzás kezdete
+recipesContainer.addEventListener("dragstart", (event) => {
+    const card = event.target.closest(".recipe-card");
+
+    if (!card || Number(card.dataset.id) === 1) {
+        event.preventDefault();
+        return;
+    }
+
+    draggedRecipeId = Number(card.dataset.id);
+
+    event.dataTransfer.effectAllowed = "move";
+});
+
+// Húzás közben engedélyezzük a lerakást
+recipesContainer.addEventListener("dragover", (event) => {
+    const card = event.target.closest(".recipe-card");
+
+    if (!card || Number(card.dataset.id) === 1) {
+        return;
+    }
+
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "move";
+});
+
+// Recept lerakása
+recipesContainer.addEventListener("drop", (event) => {
+    event.preventDefault();
+
+    const targetCard = event.target.closest(".recipe-card");
+
+    if (!targetCard || draggedRecipeId === null) {
+        return;
+    }
+
+    const targetId = Number(targetCard.dataset.id);
+
+    // Az alaprecept helye nem változhat
+    if (targetId === 1 || draggedRecipeId === 1) {
+        return;
+    }
+
+    // Saját magára nem mozgatjuk
+    if (targetId === draggedRecipeId) {
+        return;
+    }
+
+    const fromIndex = recipes.findIndex(
+        recipe => recipe.id === draggedRecipeId
+    );
+
+    const toIndex = recipes.findIndex(
+        recipe => recipe.id === targetId
+    );
+
+    if (fromIndex === -1 || toIndex === -1) {
+        return;
+    }
+
+    // Kivesszük a mozgatott receptet
+    const [movedRecipe] = recipes.splice(fromIndex, 1);
+
+    // Beillesztjük az új helyére
+    recipes.splice(toIndex, 0, movedRecipe);
+
+    // Új sorrend mentése
+    saveRecipes();
+
+    // Kártyák újrarajzolása
+    renderRecipes();
+
+    draggedRecipeId = null;
+});
+
+// Húzás befejezése
+recipesContainer.addEventListener("dragend", () => {
+    draggedRecipeId = null;
+});
+
+
 
 // ======================
 // RECEPT TÖRLÉSE
