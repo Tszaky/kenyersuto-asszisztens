@@ -130,43 +130,37 @@ const OVEN_PREHEAT_SECONDS = 30 * 60;
 // percekben
 // ======================
 const workflow = [
-
     {
-        name: "1;Tészta összeállítása",
+        name: "1;Gyúrás, dagasztás",
 		type: "manual",
-        duration: 0
-    },
-    {
-        name: "2;Gyúrás, dagasztás",
-		type: "timer",
         duration: 10
     },
     {
-        name: "3;1.Hajtogatás + Pihentetés",
+        name: "2;1.Hajtogatás + Pihentetés",
 		type: "timer",
         duration: 32
     },
 
     {
-        name: "4;2.Hajtogatás + Pihentetés",
+        name: "3;2.Hajtogatás + Pihentetés",
 		type: "timer",
         duration: 32
     },
 
     {
-        name: "5;3.Hajtogatás + Formázás + Szakajtós kelesztés",
+        name: "4;3.Hajtogatás + Formázás + Szakajtós kelesztés",
 		type: "timer",
         duration: 34
     },
 
     {
-        name: "6;Sütés fedett fazékban",
+        name: "5;Sütés fedett fazékban",
 		type: "timer",
         duration: 45
     },
 
     {
-        name: "7;Kivétel fazékból + Sütés rácson",
+        name: "6;Kivétel fazékból + Sütés rácson",
 		type: "baking",
         duration: 10
     },

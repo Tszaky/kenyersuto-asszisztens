@@ -41,41 +41,46 @@ const defaultRecipes = [
         ],
         "hydration": 72,
         "workflow": [
-            {
-                "name": "1;Tészta összeállítása",
-                "duration": 0,
-                "type": "manual"
-            },
-            {
-                "name": "2;Gyúrás, dagasztás",
-                "duration": 10,
-                "type": "timer"
-            },
-            {
-                "name": "3;1.hajtogatás + pihentetés",
-                "duration": 32,
-                "type": "timer"
-            },
-            {
-                "name": "4;2.hajtogatás + pihentetés",
-                "duration": 32,
-                "type": "timer"
-            },
-            {
-                "name": "5;3.hajtogatás + Szakajtós kelesztés",
-                "duration": 32,
-                "type": "timer"
-            },
-            {
-                "name": "6;Sütés fedett fazékban",
-                "duration": 45,
-                "type": "baking"
-            },
-            {
-                "name": "7;Sütés rácson",
-                "duration": 10,
-                "type": "baking"
-            }
+    {
+        name: "1;Gyúrás, dagasztás",
+		type: "manual",
+        duration: 10
+    },
+    {
+        name: "2;1.Hajtogatás + Pihentetés",
+		type: "timer",
+        duration: 32
+    },
+
+    {
+        name: "3;2.Hajtogatás + Pihentetés",
+		type: "timer",
+        duration: 32
+    },
+
+    {
+        name: "4;3.Hajtogatás + Formázás + Szakajtós kelesztés",
+		type: "timer",
+        duration: 34
+    },
+
+    {
+        name: "5;Sütés fedett fazékban",
+		type: "timer",
+        duration: 45
+    },
+
+    {
+        name: "6;Kivétel fazékból + Sütés rácson",
+		type: "baking",
+        duration: 10
+    },
+
+    {
+        name: "Kész",
+		type: "baking",
+        duration: 0
+    }
         ],
         "oven": {
             "preheatMinutes": 30,
